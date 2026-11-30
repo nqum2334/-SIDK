@@ -1,0 +1,776 @@
+/* =====================================================
+   UTIL
+===================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function rich(t){
+  // allow limited html in meta (span.wait); data is authored here
+  return t.replace(/\[\[([^\]|]+)\|([\w-]+)\]\]/g,(m,txt,id)=>{
+    const target=(id==='p-story')?'story':id;
+    return `<a class="ref" href="#${target}">${txt}</a>`;
+  }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+}
+const img=(n)=>/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`;
+function layerChip(k){const l=LAY[k];return l?`<span class="chip"><i style="background:${l.c}"></i>${l.n}</span>`:''}
+function sealed(ch,label){
+  return `<div class="sealed"><svg class="enso" viewBox="0 0 200 150" aria-hidden="true"><path d="M100 18 C52 16 22 50 28 88 C34 124 76 138 112 130 C150 122 176 92 170 56 C166 36 148 22 126 20" fill="none" stroke="#8d8672" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M100 18 C52 16 22 50 28 88 C34 124 76 138 112 130" fill="none" stroke="#b9b19b" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg><div class="stamp"><b>${ch}</b><span>${esc(label||'이미지 대기')}</span></div></div>`;
+}
+function thumb(e){
+  if(CL[e.id])return `<div class="im clim">${cluster(e.id,'L')}</div>`;
+  if(e.img){return `<div class="im${e.ptr?' ptr':''}"><img src="${img(e.img)}" alt="${esc(e.name)}" style="${e.imgPos?`object-position:${e.imgPos}`:''}"></div>`}
+  return `<div class="im sl"><b>${e.seal||'封'}</b></div>`;
+}
+
+/* =====================================================
+   VIEWS
+===================================================== */
+function nav(active){
+  $('#nav').innerHTML=[['home','홈','']].concat(CATS.map(c=>[c.id,c.n,c.h])).map(([id,n,h])=>`<a href="#${id}" class="${active===id?'on':''}">${n}${h?`<small>${h}</small>`:''}</a>`).join('');
+}
+
+/* 족자 — 표구 천 + 상·하축. 펼쳐지는 애니메이션은 .big 에서만 */
+function scrollArt(e,v=''){
+  const k=e.scroll.replace('scroll_','');
+  return `<div class="zk ${k} ${v}"><svg class="zk-cord" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3 40 L50 4 L97 40" fill="none" stroke="#7a1f1a" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="50" cy="4" r="3" fill="none" stroke="#7a1f1a" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="zk-bar"></div><div class="zk-body"><div><div class="zk-cloth"><div class="zk-paper"><img src="${img(e.scroll)}" alt="${esc(e.name)}"></div><b class="zk-lab">${e.zk}</b></div></div></div><div class="zk-roll"></div>${v==='big'?'<div class="zk-hint">그림을 누르면 크게 볼 수 있습니다</div>':''}</div>`;
+}
+function rcard(e){
+  return `<a class="rcard" href="#${e.id}">${scrollArt(e)}<div class="tx"><div class="c">${e.code}</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}${e.alias?`<small>${e.alias}</small>`:''}</h3><p>${e.sub}</p></div></a>`;
+}
+function home(){
+  const regs=E.filter(e=>e.cat.includes('regions'));
+  const byLayer=k=>regs.filter(r=>r.layer===k);
+  const chips=k=>byLayer(k).map(r=>`<a href="#${r.id}">${r.name}${r.hanja?` ${r.hanja}`:''}</a>`).join('');
+  const route=regs.filter(r=>r.order).sort((a,b)=>a.order-b.order);
+  const mugan=BY['l-mugan'];
+  const ero=[BY['l-nakseongwon'],BY['l-sagung'],BY['l-gupum']];
+  const eroTxt=['꽃비와 저승의 기운이 아직 따로 보인다.','극락의 꽃과 썩은 줄기가 같은 자리에 핀다.','연꽃밭 전체를 썩은 줄기가 뒤덮는다. 가장 아름다운 곳이 가장 위험한 곳이 된다.'];
+  const eroLbl=['초반','중반','후반'];
+  const feats=['r-fox','r-tiger','r-spider'].map(id=>BY[id]);
+  return `
+  <section class="hero">
+    <svg class="cloud" style="right:-40px;bottom:-26px;width:560px" viewBox="0 0 170 58" aria-hidden="true">${CLOUD_IN}</svg>
+    <div class="hero-in">
+      <div class="vt" aria-hidden="true"><span>玄</span><span>輪</span></div>
+      <div class="txt">
+        <div class="k">設定 記錄所 · SETTING ARCHIVE</div>
+        <h1>극락과 지옥 사이,<br>결계를 깁는 이야기</h1>
+        <p>이승의 위아래를 감싼 하나의 결계에 금이 갔다. 위에서는 극락의 영혼이 꽃비로 떨어지고, 아래에서는 지옥의 영혼이 썩은 줄기로 솟아오른다. 여우 · 호랑이 · 거미 세 가문이 사는 이승에서, 현령은 영혼을 거두어 결계를 복구한다.</p>
+        <div class="quote">놓아야 오른다.</div>
+        <div class="btns"><a class="btn" href="#world">기록 열람</a><a class="btn ghost" href="#regions">지역 지도</a></div>
+      </div>
+      <div class="arch"><img src="${img('sindang')}" alt="신당"><div class="gate">神堂 · 結界의 心臟</div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+  <section class="sec">
+    <div class="sec-h"><span class="no">壹</span><h2>세 개의 층</h2><span class="en">Three Layers</span></div>
+    <div class="layers">
+      <div class="band gokrak"><div class="bg" style="background-image:url(${img('gupum2')})"></div><div class="ov"></div>
+        <div class="lab"><span class="big">극락</span><span class="hj">極樂</span></div>
+        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#bcd6dd"></i>영혼 · 청백색</span><span class="seal">저승</span></div>
+          <p>미련을 놓은 영혼이 오르는 곳. 연꽃, 향, 햇빛.</p><div class="rchips">${chips('gokrak')}</div></div></div>
+      <div class="barrier"><a href="#w-barrier">結　界</a></div>
+      <div class="band iseung"><div class="bg" style="background-image:url(${img('sindang')});background-position:50% 35%"></div><div class="ov"></div>
+        <div class="lab"><span class="big">이승</span><span class="hj">此世</span></div>
+        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#c88a2e"></i>영혼 · 호박색</span></div>
+          <p>세 종족이 사는 땅. 죽은 영혼이 위나 아래로 흘러가는 길목.</p><div class="rchips">${chips('iseung')}</div></div></div>
+      <div class="barrier"><a href="#w-barrier">結　界</a></div>
+      <div class="band jiok"><div class="bg" style="background-image:url(${img('cheolsan')})"></div><div class="ov"></div>
+        <div class="lab"><span class="big">지옥</span><span class="hj">地獄</span></div>
+        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#2f5a47"></i>영혼 · 흑록색</span><span class="seal">저승</span></div>
+          <p>미련과 원한에 붙잡힌 영혼이 가는 곳. 쓰레기장 같은 역할.</p><div class="rchips">${chips('jiok')}</div></div></div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--ink3)">극락과 지옥은 반대편이 아니라 같은 저승의 두 면이다. <a class="ref" href="#w-layers">자세히 보기</a></p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">貳</span><h2>진행 경로</h2><span class="en">Route</span></div>
+    <div class="route">
+      ${route.map(r=>`<a class="node ${r.layer}" href="#${r.id}"><div class="dot">${r.order}</div><b>${r.name}</b><small>${r.hanja||''}</small></a>`).join('')}
+      <a class="node hidden jiok" href="#${mugan.id}"><div class="dot">隱</div><b>${mugan.name}</b><small>${mugan.hanja} · 히든</small></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">參</span><h2>결계의 침식</h2><span class="en">Erosion</span></div>
+    <div class="erosion">
+      ${ero.map((r,i)=>`<a class="ero-card" href="#${r.id}"><div class="im"><img src="${img(r.img)}" alt="${r.name}"></div><div class="tx"><div class="st">${eroLbl[i]}</div><h3>${r.name} <small style="font-size:13px;color:var(--ink3)">${r.hanja}</small></h3><p>${eroTxt[i]}</p><div class="gauge ${i===2?'g3':''}">${[0,1,2].map(j=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div></div></a>`).join('')}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">肆</span><h2>종족</h2><span class="en">Races</span></div>
+    <div class="feat rfeat">
+      ${feats.map(rcard).join('')}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no">伍</span><h2>기록 분류</h2><span class="en">Index</span></div>
+    <div class="cat-grid">
+      ${CATS.map(c=>`<a class="cat" href="#${c.id}"><span class="hj">${c.h}</span><div class="n">${c.e}</div><h3>${c.n}</h3><p>${c.d}</p><span class="cnt">${count(c.id)}</span></a>`).join('')}
+    </div>
+  </section>
+  </div>`;
+}
+function count(id){
+  if(id==='story')return `${STORY.length} 장`;
+  if(id==='archive')return '3 부';
+  if(id==='ost')return `${OST.length} 곡`;
+  return `${E.filter(e=>e.cat.includes(id)).length} 건`;
+}
+
+const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖'];
+const CLOUD_IN='<g filter="url(#inkrough)"><path class="w1" d="M10 44 C0 34 12 22 26 27 C28 12 50 8 58 20 C68 10 90 14 88 30 C104 26 114 40 98 46 Z"/><path class="w2" d="M26 44 C20 38 28 31 36 34 C38 26 52 24 57 32 C66 28 76 34 70 42 Z"/><path class="w1" d="M96 48 C90 42 98 36 106 39 C108 31 122 30 126 37 C134 34 144 40 138 47 Z"/><path class="w2" d="M108 47 C106 43 112 41 116 43 C118 39 126 40 127 45 Z"/><path class="st" d="M30 40 C34 33 44 33 46 39 C47 44 40 46 38 42"/><path class="st" d="M62 36 C66 30 74 31 75 37"/><path class="st" d="M108 44 C111 39 118 40 119 44"/><path class="ms" d="M4 52 C40 49 70 54 110 51 C130 50 150 53 166 51"/><path class="ms" d="M30 55 C60 53 90 56 130 54"/></g>';
+const CLOUD='<svg class="cloudline" viewBox="0 0 170 58" aria-hidden="true">'+CLOUD_IN+'</svg>';
+function pageHead(c,extra=''){
+  return `<div class="page-h"><div class="in"><div class="chno" aria-hidden="true"><span>第</span><b>${NUM[CATS.indexOf(c)]}</b><span>章</span></div>${CLOUD}<div class="bighj" aria-hidden="true">${c.h}</div><div class="crumb"><a href="#home">홈</a> › ${c.n}</div><h1>${c.n}<small>${c.e}</small></h1><p>${c.d}</p>${extra}</div></div>`;
+}
+function card(e){
+  return `<a class="lcard" href="#${e.id}">
+    ${e.order?`<span class="ord">${e.order}</span>`:''}${e.layer&&e.cat.includes('regions')?`<span class="lay">${layerChip(e.layer)}</span>`:''}
+    ${thumb(e)}<div class="tx"><div class="code">${e.code}</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}${e.alias?`<small>${e.alias}</small>`:''}</h3><p>${e.sub}</p></div></a>`;
+}
+function catPage(id){
+  const c=CATS.find(x=>x.id===id);
+  const list=E.filter(e=>e.cat.includes(id));
+  let extra='';
+  if(id==='regions'){
+    list.sort((a,b)=>(a.order??99)-(b.order??99));
+  }
+  let body;
+  if(id==='races'){
+    const sc=list.filter(e=>e.scroll),ot=list.filter(e=>!e.scroll);
+    const ppl=E.filter(e=>e.cat.includes('characters')&&e.id.startsWith('c-'));
+    const heads=ppl.filter(e=>['c-hyeonryeong','c-sanun','c-spider-head'].includes(e.id));
+    const npc=ppl.filter(e=>e.small);
+    body=`<div class="group-t">三族</div><div class="feat rfeat">${sc.map(rcard).join('')}</div>
+          <div class="group-t">三家 當主</div><div class="list">${heads.map(card).join('')}</div>
+          <div class="group-t">神堂의 여우들</div><div class="list" style="grid-template-columns:repeat(4,1fr)">${npc.map(npcCard).join('')}</div>${ot.length?`<div class="group-t">그 외</div><div class="list">${ot.map(card).join('')}</div>`:''}`;
+  } else if(id==='spirits'){
+    const gr=[['저승의 영혼',list.filter(e=>e.id.startsWith('s-'))],['길을 막는 자들',list.filter(e=>e.id.startsWith('b-'))]];
+    body=gr.map(([t,l])=>`<div class="group-t">${t}</div><div class="list">${l.map(card).join('')}</div>`).join('');
+  } else if(id==='regions'){
+    body=`<div class="group-t">極樂</div><div class="list">${list.filter(e=>e.layer==='gokrak').map(card).join('')}</div>
+          <div class="group-t">此世</div><div class="list">${list.filter(e=>e.layer==='iseung').map(card).join('')}</div>
+          <div class="group-t">地獄</div><div class="list">${list.filter(e=>e.layer==='jiok').map(card).join('')}</div>`;
+    extra=`<p style="margin-top:12px;font-size:13px;color:var(--ink3);letter-spacing:.06em">진행 순서 · 신당 → 낙성원 → 흑수 나루 → 허울 공방 → 철산 → 사궁 → 구품연지 → 승천문</p>`;
+  } else {
+    body=`<div class="list">${list.map(card).join('')}</div>`;
+  }
+  if(id==='endings'){
+    extra=`<div class="intro-box" style="margin-top:22px"><b>갈림길.</b> 승천문에서 이무기 영혼체를 어떻게 하느냐에 따라 엔딩이 세 갈래로 갈린다. 이무기 안에는 현령의 친우의 영혼이 깃들어 있으므로, 어느 선택이든 친우를 향한 현령의 선택과 이어진다.</div>`;
+  }
+  return pageHead(c,'')+`<div class="wrap">${(id==='regions'||id==='endings')?extra:''}${id==='world'?worldTop():''}${body}</div>`;
+}
+function npcCard(e){
+  return `<a class="lcard" href="#${e.id}"><div class="im" style="aspect-ratio:5/6;background:var(--paper2)"><img src="${img(e.img)}" alt="${e.name}" style="object-fit:contain"></div><div class="tx"><div class="code">${e.code}</div><h3>${e.name}<small>${e.hanja}</small></h3><p>${e.sub}</p></div></a>`;
+}
+function worldTop(){
+  return `<div class="intro-box"><b>한 줄 요약.</b> 극락과 지옥은 같은 저승의 두 면이며, 이승은 그 사이의 길목이다. 이승의 위아래를 감싼 결계가 금이 가면서 두 세계가 이승 위에서 섞이기 시작했다.</div>`;
+}
+
+function block(b){
+  switch(b.t){
+    case 'p':return `<p>${rich(b.v)}</p>`;
+    case 'h':return `<h2>${rich(b.v)}</h2>`;
+    case 'ul':return `<ul>${b.v.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`;
+    case 'q':return `<div class="quote">${rich(b.v)}</div>`;
+    case 'steps':return `<div class="steps">${b.v.map(x=>`<div>${rich(x)}</div>`).join('')}</div>`;
+    case 'tb':return `<table class="tbl"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    case 'mo':return `<figure class="mo-wrap"><div class="mo">${b.items.map(x=>`<figure class="mo-f"><div class="frame"><img class="mo-i" src="${img(x.src)}" alt="${esc(x.tag+' — '+x.cap)}" loading="lazy"></div><small><b>${x.tag}</b>${x.cap}</small></figure>`).join('')}</div>${b.cap?`<small class="mo-cap">${b.cap}</small>`:''}</figure>`;
+    case 'im':return `<figure class="fig-wide"><div class="frame"><img src="${img(b.src)}" alt="${esc(b.cap)}"></div><small>${b.cap}</small></figure>`;
+  }
+  return '';
+}
+function entryPage(e){
+  const own=e.cat[0];
+  const cat=CATS.find(c=>c.id===(own==='characters'?'races':own));
+  const siblings=E.filter(x=>x.cat.includes(own));
+  if(cat.id==='regions') siblings.sort((a,b)=>(a.order??99)-(b.order??99));
+  const i=siblings.indexOf(e);
+  const prev=siblings[i-1],next=siblings[i+1];
+  const waiting=e.sealed||(!e.img&&e.seal);
+  const hasFig=true;
+  const swapBtn=(own==='endings'&&siblings.length>1)?(()=>{const nx=siblings[(i+1)%siblings.length];return `<button type="button" class="end-swap" data-to="${nx.id}" aria-label="다음 엔딩 보기: ${esc(nx.name)}" title="${esc(nx.name)}"><i class="ar" aria-hidden="true">▶</i><span class="tx">다음 엔딩</span><em>${i+1}/${siblings.length}</em></button>`})():'';
+  const fig = e.scroll ? scrollArt(e,'big') : CL[e.id]
+    ? `<figure class="frame" style="background:var(--paper3)"><div class="clbox">${cluster(e.id,'L')}</div><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`
+    : e.img
+    ? (e.small
+       ? `<figure class="frame" style="max-width:280px;background:var(--paper2)"><img src="${img(e.img)}" alt="${esc(e.name)}" style="object-fit:contain;height:auto"><figcaption>${e.name}</figcaption></figure>`
+       : `<figure class="frame"><img src="${img(e.img)}" alt="${esc(e.name)}" style="height:auto;max-height:600px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`)
+    : `<figure class="frame">${sealed(e.seal||'封',e.sealLabel)}<figcaption>${e.name} — 記錄 待機</figcaption></figure>`;
+  const second = (e.scroll&&e.img)?`<figure class="frame" style="margin-top:46px"><img src="${img(e.img)}" alt="${esc(e.name)} 설정" style="height:auto;max-height:560px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name} — 설정 컷</figcaption></figure>`:e.img2?`<figure class="frame" style="margin-top:22px"><img src="${img(e.img2)}" alt="${esc(e.name)} 2" style="height:auto"><figcaption>${e.name} — 二</figcaption></figure>`:'';
+  if(e.scroll){
+    const k=e.scroll.replace('scroll_','');
+    const mr=(e.meta||[]).map(([a,b])=>`<tr><th>${a}</th><td>${rich(b)}</td></tr>`).join('');
+    let ero='';
+    const rl=(e.rel||[]).map(id=>BY[id]).filter(Boolean);
+    return `
+  <div class="doc-bar"><div class="in"><span>DOC <b>${e.code}</b></span><span>분류 <b>${cat.n}</b></span><span>열람 등급 <b>공개</b></span><span class="${waiting?'wait':'ok'}">${waiting?'● 일부 기록 대기':'● 봉인 해제'}</span></div></div>
+  <article class="entry race ly-${e.layer}">
+    <div class="race-top rp-${k}">
+      <div class="race-bg" aria-hidden="true"></div>
+      <div class="crumb"><a href="#home">홈</a> › <a href="#${cat.id}">${cat.n}</a> › ${e.name}</div>
+      <header class="e-title">${CLOUD}
+        ${e.hanja?`<div class="hj">${e.hanja}</div>`:''}
+        <h1>${e.name}${e.alias?` <span style="font-size:.45em;color:var(--ink3);letter-spacing:.2em">${e.alias}</span>`:''}</h1>
+        <p class="sub">${e.sub}</p>
+      </header>
+      <div class="e-grid">
+        <div><figure class="frame"><img src="${img(e.img)}" alt="${esc(e.name)} 설정" style="height:auto;max-height:640px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name} — 설정 컷</figcaption></figure></div>
+        <aside class="e-side">
+          <div>${layerChip(e.layer)}</div>
+          <table class="meta">${mr}</table>
+          <div class="race-zk">${scrollArt(e,'big')}</div>
+        </aside>
+      </div>
+    </div>
+    <div class="e-body">${(e.body||[]).map(block).join('')}</div>
+    ${rl.length?`<div class="rel"><h4>RELATED · 관련 기록</h4><div class="tags">${rl.map(r=>`<a href="#${r.id}">${r.name}</a>`).join('')}</div></div>`:''}
+    <div class="pn">${prev?`<a href="#${prev.id}"><small>◀ PREV</small>${prev.name}</a>`:'<span class="ph"></span>'}${next?`<a class="nx" href="#${next.id}"><small>NEXT ▶</small>${next.name}</a>`:'<span class="ph"></span>'}</div>
+  </article>`;
+  }
+  const metaRows=(e.meta||[]).map(([k,v])=>`<tr><th>${k}</th><td>${rich(v)}</td></tr>`).join('');
+  let eroHtml='';
+  if(e.ero){
+    const lb=['','초반','중반','후반'][e.ero];
+    eroHtml=`<div class="ero-bar"><span class="lbl">침식 · ${lb}</span><div class="gauge ${e.ero===3?'g3':''}">${[1,2,3].map(j=>`<span class="${j<=e.ero?'on':''}"></span>`).join('')}</div></div>`;
+  }
+  const rel=(e.rel||[]).map(id=>BY[id]).filter(Boolean);
+  return `
+  <div class="doc-bar"><div class="in"><span>DOC <b>${e.code}</b></span><span>분류 <b>${cat.n}</b></span><span>열람 등급 <b>공개</b></span><span class="${waiting?'wait':'ok'}">${waiting?'● 일부 기록 대기':'● 봉인 해제'}</span></div></div>
+  <article class="entry ly-${e.layer}">
+    <div class="crumb"><a href="#home">홈</a> › <a href="#${cat.id}">${cat.n}</a> › ${e.name}</div>
+    <header class="e-title">${CLOUD}
+      ${e.hanja?`<div class="hj">${e.hanja}</div>`:''}
+      <h1>${e.name}${e.alias?` <span style="font-size:.45em;color:var(--ink3);letter-spacing:.2em">${e.alias}</span>`:''}</h1>
+      <p class="sub">${e.sub}</p>
+    </header>
+    <div class="e-grid">
+      <div${e.scroll?' class="nz"':''}>${fig}${second}${swapBtn}</div>
+      <aside class="e-side">
+        <div>${layerChip(e.layer)} ${e.cat.includes('regions')?'':''}</div>
+        <table class="meta">${metaRows}</table>
+        ${eroHtml}
+      </aside>
+    </div>
+    <div class="e-body">${(e.body||[]).map(block).join('')}</div>
+    ${rel.length?`<div class="rel"><h4>RELATED · 관련 기록</h4><div class="tags">${rel.map(r=>`<a href="#${r.id}">${r.name}</a>`).join('')}</div></div>`:''}
+    <div class="pn">${prev?`<a href="#${prev.id}"><small>◀ PREV</small>${prev.name}</a>`:'<span class="ph"></span>'}${next?`<a class="nx" href="#${next.id}"><small>NEXT ▶</small>${next.name}</a>`:'<span class="ph"></span>'}</div>
+  </article>`;
+}
+
+function storyPage(){
+  const c=CATS.find(x=>x.id==='story');
+  return pageHead(c)+`<div class="wrap"><div class="tl">`+STORY.map((s,i)=>{
+    const im=s.im?(s.multi?`<div class="im multi">${s.im.map(n=>`<img src="${img(n)}" alt="">`).join('')}</div>`:`<div class="im"><img src="${img(s.im[0])}" alt="" ${s.imPos?`style="object-position:${s.imPos}"`:''}></div>`):'';
+    return `<div class="ch ${s.pro?'pro':''}"><div class="no">${s.pro?'序':i}</div><div class="card ${im?'':'noimg'}"><div class="t"><div class="k">${s.k}</div><h3>${s.t}</h3><p>${rich(s.p)}</p></div>${im}</div></div>`;
+  }).join('')+`</div>
+  <div class="intro-box"><b>엔딩 분기.</b> 승천문의 이무기 영혼체를 어떻게 하느냐에 따라 세 갈래로 갈린다 — <a class="ref" href="#e-slay">처단</a> · <a class="ref" href="#e-deify">신으로 모심</a> · <a class="ref" href="#e-ascend">승천</a>.</div></div>`;
+}
+
+
+/* ---------- 자료실 ---------- */
+function archivePage(h){
+  const c=CATS.find(x=>x.id==='archive');
+  const sub=h==='archive-art'?'art':h==='archive-ref'?'ref':'gloss';
+  const tabs=`<div class="tabs"><a href="#archive" class="${sub==='gloss'?'on':''}">용어집<small>GLOSSARY</small></a><a href="#archive-art" class="${sub==='art'?'on':''}">콘셉트 아트<small>CONCEPT ART</small></a><a href="#archive-ref" class="${sub==='ref'?'on':''}">레퍼런스<small>REFERENCE</small></a></div>`;
+  let body='';
+  if(sub==='gloss'){
+    const G=buildGloss(),groups={};
+    G.forEach(x=>{(groups[initial(x.t)]=groups[initial(x.t)]||[]).push(x)});
+    const keys=Object.keys(groups).sort((a,b)=>a==='기타'?1:b==='기타'?-1:a.localeCompare(b,'ko'));
+    const link=x=>'#'+x.id;
+    body=`<div class="gl-tools"><input id="glq" type="search" placeholder="용어 검색" autocomplete="off" aria-label="용어 검색"><span class="n" id="gln">${G.length} 항목</span></div>
+    <div class="gl-idx">${keys.map(k=>`<a href="#" data-k="${k}">${k}</a>`).join('')}</div>
+    <div id="glist">${keys.map(k=>`<section class="gl-g" data-k="${k}"><h3>${k}</h3><dl>${groups[k].map(x=>`<div class="gl-i" data-s="${esc((x.t+' '+x.h+' '+x.d).toLowerCase())}"><dt>${x.t}${x.h?`<small>${x.h}</small>`:''}</dt><dd><span class="tag">${x.tag}</span>${x.d} <a class="ref" href="${link(x)}">기록 ▸</a></dd></div>`).join('')}</dl></section>`).join('')}</div>`;
+  } else if(sub==='art'){
+    const gs=['전체'].concat([...new Set(ART.map(a=>a.g))]);
+    body=`<div class="gal-f">${gs.map((g,i)=>`<button data-g="${g}" class="${i?'':'on'}">${g}</button>`).join('')}</div>
+    <div class="gal">${ART.map((a,i)=>`<button class="gi" data-i="${i}" data-g="${a.g}" aria-label="${esc(a.c)} 확대"><img src="${img(a.s)}" alt="${esc(a.c)}" loading="lazy"><div class="cap"><span>${a.c}</span><i>${a.g}</i></div></button>`).join('')}</div>
+    <p style="margin-top:6px;font-size:13px;color:var(--ink3)">이미지를 누르면 확대됩니다. ← → 로 넘기고 ESC로 닫습니다.</p>`;
+  } else {
+    body=`<div class="intro-box" style="margin-top:22px"><b>레퍼런스 보관함.</b> 아직 비어 있습니다. 게임 제작에 참고한 자료를 모아 둘 칸만 먼저 마련해 두었습니다.</div>`+
+      REF_CATS.map(([hj,n,d])=>{
+        const items=REFS.filter(r=>r.cat===n||r.cat===(n+(d?'':'')));
+        const cells=items.length?items.map(r=>`<a class="refc" href="${r.src}" target="_blank" rel="noopener"><img src="${r.src}" alt="${esc(r.title||'')}"><div>${r.title||''}${r.from?`<br><small style="color:var(--ink3)">${r.from}</small>`:''}</div></a>`).join(''):[1,2,3,4].map(()=>`<div class="slot"><b>空</b>자료 대기</div>`).join('');
+        return `<section class="ref-c"><h3><span class="hj">${hj}</span>${n}<small>${d}</small></h3><div class="ref-g">${cells}</div></section>`;
+      }).join('');
+  }
+  return pageHead(c,'')+`<div class="wrap">${tabs}${body}</div>`;
+}
+function afterRender(h){
+  if(h==='ost')ostInit();
+  document.querySelectorAll('.mo-i').forEach(i=>i.addEventListener('click',()=>openOne(i.getAttribute('src').replace(/^img\//,''),i.alt)));
+  document.querySelectorAll('.zk.big .zk-paper img').forEach(i=>i.addEventListener('click',()=>openOne(i.getAttribute('src').replace(/^img\//,'').replace(/\.jpg$/,''),i.alt)));
+  if(h==='archive'||(h.startsWith('archive')&&!['archive-art','archive-ref'].includes(h))){
+    const q=$('#glq');if(!q)return;
+    const apply=()=>{
+      const v=q.value.trim().toLowerCase();let n=0;
+      document.querySelectorAll('#glist .gl-i').forEach(el=>{const ok=!v||el.dataset.s.includes(v);el.style.display=ok?'':'none';if(ok)n++});
+      document.querySelectorAll('#glist .gl-g').forEach(g=>{g.style.display=[...g.querySelectorAll('.gl-i')].some(i=>i.style.display!=='none')?'':'none'});
+      $('#gln').textContent=n+' 항목';
+    };
+    q.addEventListener('input',apply);
+    document.querySelectorAll('.gl-idx a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const t=document.querySelector(`.gl-g[data-k="${a.dataset.k}"]`);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}));
+  }
+  if(h==='archive-art'){
+    document.querySelectorAll('.gal-f button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('.gal-f button').forEach(x=>x.classList.toggle('on',x===b));
+      const g=b.dataset.g;document.querySelectorAll('.gal .gi').forEach(el=>{el.hidden=!(g==='전체'||el.dataset.g===g)});
+    }));
+    document.querySelectorAll('.gal .gi').forEach(el=>el.addEventListener('click',()=>openLB(+el.dataset.i)));
+  }
+}
+/* lightbox */
+let lbI=0,lbList=[],lbOne=null;
+function openOne(src,cap){lbOne=1;$('#lbP').style.display=$('#lbN').style.display='none';$('#lbImg').src=img(src);$('#lbImg').alt=cap;$('#lbCap').innerHTML=cap;$('#lb').classList.add('on');document.body.style.overflow='hidden'}
+function lbVisible(){return ART.map((a,i)=>i).filter(i=>{const el=document.querySelector(`.gal .gi[data-i="${i}"]`);return !el||!el.hidden})}
+function openLB(i){lbList=lbVisible();lbI=lbList.indexOf(i);if(lbI<0){lbList=ART.map((a,k)=>k);lbI=i}showLB();$('#lb').classList.add('on');document.body.style.overflow='hidden'}
+function showLB(){
+  const a=ART[lbList[lbI]];
+  $('#lbImg').src=img(a.s);$('#lbImg').alt=a.c;
+  $('#lbCap').innerHTML=`${a.c}<a class="ref" href="#${a.id}" id="lbGo">기록 ▸</a><small>${a.g} · ${lbI+1} / ${lbList.length}</small>`;
+  $('#lbGo').addEventListener('click',closeLB);
+}
+function closeLB(){lbOne=null;$('#lbP').style.display=$('#lbN').style.display='';$('#lb').classList.remove('on');document.body.style.overflow=''}
+function stepLB(d){if(lbOne)return;lbI=(lbI+d+lbList.length)%lbList.length;showLB()}
+$('#lbX').addEventListener('click',closeLB);$('#lbP').addEventListener('click',()=>stepLB(-1));$('#lbN').addEventListener('click',()=>stepLB(1));
+$('#lb').addEventListener('click',ev=>{if(ev.target.id==='lb')closeLB()});
+document.addEventListener('keydown',ev=>{if(!$('#lb').classList.contains('on'))return;if(ev.key==='Escape')closeLB();else if(ev.key==='ArrowLeft')stepLB(-1);else if(ev.key==='ArrowRight')stepLB(1)});
+
+
+/* =====================================================
+   OST 음악집 — 재생 중에는 사이트 BGM을 잠시 멈춘다
+===================================================== */
+let ostA=null;
+function ostStop(){
+  if(!ostA)return;
+  ostA.pause();ostA.removeAttribute('src');ostA.load();ostA=null;
+  BGM.hold(false);
+}
+function ostPage(){
+  const c=CATS.find(x=>x.id==='ost');
+  const row=(o,i)=>`<button class="ot" data-i="${i}" type="button"><span class="no" aria-hidden="true">${o.no}</span><span class="tt"><b>${o.t?`${o.t}${o.h?`<small>${o.h}</small>`:''}`:'<span class="wait">제목 미정</span>'}</b><em>${o.d?esc(o.d):'<span class="wait">기록 대기</span>'}</em></span><span class="du" id="odu${i}">--:--</span></button>`;
+  return pageHead(c)+`<div class="wrap">
+  <div class="ostp" id="ostp">
+    <div class="disc" id="ostDisc" aria-hidden="true"><span class="ring">玄輪</span><span class="no" id="ostNo">壹</span></div>
+    <div class="np">
+      <div class="k">NOW PLAYING<span class="lk" id="ostLk"></span></div>
+      <h2 id="ostT"></h2>
+      <p id="ostD"></p>
+      <div class="bar"><span id="ostCur">0:00</span><input type="range" id="ostSeek" min="0" max="1000" value="0" aria-label="재생 위치"><span id="ostDur">--:--</span></div>
+      <div class="ctl">
+        <button type="button" id="ostPrev" aria-label="이전 곡">◀◀</button>
+        <button type="button" id="ostPlay" class="main" aria-label="재생">▶ 재생</button>
+        <button type="button" id="ostNext" aria-label="다음 곡">▶▶</button>
+        <label class="vol">音量<input type="range" id="ostVol" min="0" max="100" value="70" aria-label="음량"></label>
+      </div>
+    </div>
+  </div>
+  <div class="ostl" id="ostl">${OST.map(row).join('')}</div>
+  <div class="intro-box"><b>안내.</b> 이 페이지에서 곡을 재생하는 동안에는 사이트 배경음이 잠시 멈추고, 페이지를 나가거나 재생을 멈추면 다시 이어집니다.</div>
+  </div>`;
+}
+function ostInit(){
+  const a=ostA=new Audio();a.preload='metadata';
+  const bad=new Set(),dur={};
+  let cur=0;
+  const $i=id=>document.getElementById(id);
+  const fmt=s=>isFinite(s)&&s>=0?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'--:--';
+  const rows=[...document.querySelectorAll('#ostl .ot')];
+  function paintRow(i){
+    const r=rows[i];if(!r||!$i('odu'+i))return;
+    r.classList.toggle('off',bad.has(i));
+    $i('odu'+i).textContent=bad.has(i)?'音源 대기':fmt(dur[i]);
+  }
+  function show(){
+    if(!$i('ostNo'))return;   // 다른 페이지로 이동한 뒤 늦게 도착한 이벤트 무시
+    const o=OST[cur];
+    $i('ostNo').textContent=o.no;
+    $i('ostT').innerHTML=o.t?`${o.t}${o.h?`<small>${o.h}</small>`:''}`:'<span class="wait">제목 미정</span>';
+    const rf=o.ref&&BY[o.ref];$i('ostLk').innerHTML=rf?`<a class="ref" href="#${rf.id}">연결된 기록 · ${rf.name}</a>`:'';
+    $i('ostD').innerHTML=o.d?esc(o.d):'<span class="wait">기록 대기</span>';
+    rows.forEach((r,i)=>{r.classList.toggle('on',i===cur);if(i===cur)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current')});
+    $i('ostPlay').disabled=bad.has(cur);
+    $i('ostDur').textContent=bad.has(cur)?'音源 대기':fmt(dur[cur]);
+    $i('ostCur').textContent='0:00';$i('ostSeek').value=0;
+  }
+  function load(i,play){
+    cur=i;a.src=OST[i].file;show();
+    if(play&&!bad.has(i)){const p=a.play();p&&p.catch&&p.catch(()=>{})}
+  }
+  function step(d,play){
+    for(let n=1;n<=OST.length;n++){
+      const j=(cur+d*n+OST.length*n)%OST.length;
+      if(!bad.has(j)){load(j,play);return}
+    }
+  }
+  OST.forEach((o,i)=>{
+    const p=new Audio();p.preload='metadata';
+    p.addEventListener('loadedmetadata',()=>{dur[i]=p.duration;paintRow(i);if(i===cur)show()});
+    p.addEventListener('error',()=>{bad.add(i);paintRow(i);if(i===cur)show()});
+    p.src=o.file;
+  });
+  a.addEventListener('timeupdate',()=>{
+    if(!$i('ostCur'))return;
+    if(a.duration)$i('ostSeek').value=Math.round(a.currentTime/a.duration*1000);
+    $i('ostCur').textContent=fmt(a.currentTime);
+  });
+  a.addEventListener('play',()=>{BGM.hold(true);$i('ostDisc').classList.add('playing');$i('ostPlay').textContent='❚❚ 일시정지';$i('ostPlay').setAttribute('aria-label','일시정지')});
+  a.addEventListener('pause',()=>{
+    $i('ostDisc')&&$i('ostDisc').classList.remove('playing');
+    const b=$i('ostPlay');if(b){b.textContent='▶ 재생';b.setAttribute('aria-label','재생')}
+    setTimeout(()=>{if(ostA===a&&a.paused)BGM.hold(false)},250);   // 곡 전환 중의 순간 정지는 무시
+  });
+  a.addEventListener('ended',()=>{if(cur<OST.length-1)step(1,true);else load(0,false)});
+  a.addEventListener('error',()=>{if(a.getAttribute('src')){bad.add(cur);paintRow(cur);show()}});
+  $i('ostPlay').addEventListener('click',()=>{if(bad.has(cur))return;a.paused?a.play().catch(()=>{}):a.pause()});
+  $i('ostPrev').addEventListener('click',()=>{if(a.currentTime>3)a.currentTime=0;else step(-1,!a.paused)});
+  $i('ostNext').addEventListener('click',()=>step(1,!a.paused));
+  $i('ostSeek').addEventListener('input',e=>{if(a.duration)a.currentTime=a.duration*e.target.value/1000});
+  $i('ostVol').addEventListener('input',e=>{a.volume=e.target.value/100});
+  a.volume=.7;
+  rows.forEach(r=>r.addEventListener('click',()=>{const i=+r.dataset.i;if(bad.has(i))return;load(i,true)}));
+  load(0,false);
+}
+
+/* =====================================================
+   ROUTER
+===================================================== */
+/* ---------- 먹 번짐 전환 (canvas) ---------- */
+let inkTok=0;
+const INK='26,24,20';
+function inkBlob(g,x,y,r,a){if(!(r>0))return;const k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,`rgba(${INK},${a})`);k.addColorStop(.6,`rgba(${INK},${a*.75})`);k.addColorStop(1,`rgba(${INK},0)`);g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()}
+function inkIn(x,y,done){                       // 눌린 자리에서 먹이 번져 화면을 덮는다
+  const tok=++inkTok,c=$('#wash'),g=c.getContext('2d');
+  c.width=Math.ceil(innerWidth/2);c.height=Math.ceil(innerHeight/2);c.style.display='block';c.style.opacity='1';
+  const W=c.width,H=c.height,ox=x/2,oy=y/2,rnd=Math.random;
+  const maxR=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))*1.05;
+  const bl=Array.from({length:64},()=>({a:rnd()*6.2832,f:.35+rnd()*.65,s:.14+rnd()*.24}));      // 울퉁불퉁한 번짐
+  const dr=Array.from({length:30},()=>({a:rnd()*6.2832,f:.95+rnd()*.4,s:.004+rnd()*.014}));     // 튀는 먹방울
+  const sp=Array.from({length:170},()=>({a:rnd()*6.2832,f:.95+rnd()*.35,s:1+rnd()*3.5}));       // 갈필 결
+  const T=560,t0=performance.now();
+  (function step(now){
+    if(tok!==inkTok)return;
+    const p=Math.min(1,(now-t0)/T),R=maxR*(1-Math.pow(1-p,2.4));
+    g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+    inkBlob(g,ox,oy,R*.92,1);
+    bl.forEach(b=>inkBlob(g,ox+Math.cos(b.a)*R*b.f*.82,oy+Math.sin(b.a)*R*b.f*.82,R*b.s+6,.9));
+    if(p<.85)dr.forEach(d=>inkBlob(g,ox+Math.cos(d.a)*R*d.f,oy+Math.sin(d.a)*R*d.f,maxR*d.s*(1-p)+2,.85));
+    if(p<1){g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.55)';
+      sp.forEach(s=>{g.beginPath();g.arc(ox+Math.cos(s.a)*R*s.f,oy+Math.sin(s.a)*R*s.f,s.s,0,6.2832);g.fill()});
+      g.globalCompositeOperation='source-over'}
+    if(p<1)requestAnimationFrame(step);else{g.fillStyle=`rgb(${INK})`;g.fillRect(0,0,W,H);done()}
+  })(t0);
+}
+function inkOut(){                              // 먹이 여기저기서 마르듯 걷히며 새 화면이 드러난다
+  const tok=++inkTok,c=$('#wash'),g=c.getContext('2d'),W=c.width,H=c.height,rnd=Math.random;
+  const maxR=Math.hypot(W,H)*.42;
+  const hs=Array.from({length:11},()=>({x:rnd()*W,y:rnd()*H,d:rnd()*.35,lump:Array.from({length:5},()=>({a:rnd()*6.2832,f:.2+rnd()*.5,s:.5+rnd()*.5}))}));
+  const T=900,t0=performance.now();
+  (function step(now){
+    if(tok!==inkTok)return;
+    const p=Math.min(1,(now-t0)/T);
+    g.globalCompositeOperation='destination-out';
+    hs.forEach(h=>{const q=Math.max(0,(p-h.d)/(1-h.d));if(q<=0)return;const r=maxR*q*q*.9+1;
+      [{a:0,f:0,s:1}].concat(h.lump).forEach(l=>{const x=h.x+Math.cos(l.a)*r*l.f,y=h.y+Math.sin(l.a)*r*l.f,rr=Math.max(.5,r*l.s*.9+2),k=g.createRadialGradient(x,y,0,x,y,rr);
+        k.addColorStop(0,'rgba(0,0,0,.28)');k.addColorStop(.7,'rgba(0,0,0,.2)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.beginPath();g.arc(x,y,rr,0,6.2832);g.fill()})});
+    g.globalCompositeOperation='source-over';
+    c.style.opacity=p>.72?String(Math.max(0,1-(p-.72)/.28)):'1';
+    if(p<1)requestAnimationFrame(step);else{c.style.display='none';c.style.opacity='1';g.clearRect(0,0,W,H)}
+  })(t0);
+}
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let navCur=0,navFirst=true,navBusy=0,navXY=null;
+document.addEventListener('pointerdown',ev=>{navXY=[ev.clientX,ev.clientY]},true);
+const curHash=()=>(location.hash||'#home').slice(1)||'home';
+function parentOf(h){if(BY[h])return BY[h].cat[0];if(h.startsWith('archive')&&h!=='archive')return 'archive';return 'home'}
+function updateBack(){$('#back').hidden=!(navCur>0||curHash()!=='home')}
+$('#back').addEventListener('click',()=>{if(navCur>0)history.back();else location.hash='#'+parentOf(curHash())});
+const RISE='#app .page-h,#app .hero,#app .sec,#app .doc-bar,#app .entry>*,#app .list>*,#app .ch,#app .group-t,#app .tabs,#app .gal>*,#app .gl-g,#app .intro-box,#app .rfeat>*';
+/* 족자 — 모든 족자는 스크롤을 내리는 만큼 조금씩 펼쳐진다 */
+let zkList=[],zkTick=false;
+function zkMeasure(){
+  zkList.forEach(z=>{
+    const b=z.querySelector('.zk-body');
+    z.style.paddingBottom='';b.style.height='';b.style.gridTemplateRows='1fr';   // 다 펼친 높이를 재 둔다
+    z._full=z.offsetHeight;z._bf=b.offsetHeight;
+  });
+  zkUpdate();
+}
+function zkUpdate(){
+  zkTick=false;
+  const vh=innerHeight;
+  zkList.forEach(z=>{
+    const top=z.getBoundingClientRect().top;
+    const S=Math.min(vh*0.9,top+scrollY);                         // 처음부터 화면에 보이는 족자는 스크롤을 시작할 때부터 펼쳐진다
+    let p=(S-top)/(vh*0.5);p=Math.max(0,Math.min(1,p));
+    p=p*p*(3-2*p);                                                 // 시작과 끝이 부드럽게
+    z.querySelector('.zk-body').style.height=((z._bf||0)*p)+'px';
+    z.style.paddingBottom='';
+    z.style.paddingBottom=Math.max(0,(z._full||0)-z.offsetHeight)+'px';   // 아래 축은 천에 붙어 내려오고, 빈 만큼은 아래 빈 공간으로 자리만 지킨다
+  });
+}
+function initZk(){
+  zkList=REDUCE?[]:[...document.querySelectorAll('#app .zk')];
+  if(!zkList.length)return;
+  zkList.forEach(z=>{const im=z.querySelector('img');if(im&&!im.complete)im.addEventListener('load',zkMeasure,{once:true})});
+  zkMeasure();
+}
+addEventListener('scroll',()=>{if(zkList.length&&!zkTick){zkTick=true;requestAnimationFrame(zkUpdate)}},{passive:true});
+addEventListener('resize',()=>{if(zkList.length)zkMeasure()});
+function render(h){
+  ostStop();
+  if(h==='characters')h='races';
+  const app=$('#app');
+  let html,active=h;
+  if(h==='home'){html=home()}
+  else if(h==='story'){html=storyPage()}
+  else if(h==='ost'){html=ostPage()}
+  else if(h.startsWith('archive')){html=archivePage(h);active='archive'}
+  else if(CATS.some(c=>c.id===h)){html=catPage(h)}
+  else if(BY[h]){html=entryPage(BY[h]);active=BY[h].cat[0]}
+  else{html=home();active='home'}
+  if(active==='characters')active='races';
+  document.body.classList.toggle('is-race',!!(BY[h]&&BY[h].scroll));
+  app.innerHTML=html;
+  nav(active);
+  window.scrollTo({top:0,behavior:'instant'});
+  document.title=(BY[h]?BY[h].name+' · ':'')+'玄輪 · 현륜 설정 아카이브';
+  afterRender(h);
+  initZk();
+  if(!REDUCE)document.querySelectorAll(RISE).forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--k',Math.min(i,16))});
+}
+function route(){
+  const h=curHash(),st=history.state;
+  if(st&&typeof st.i==='number')navCur=st.i;                       // 앞/뒤로 이동
+  else if(navFirst){navCur=0;history.replaceState({i:0},'')}        // 첫 진입
+  else{navCur++;history.replaceState({i:navCur},'')}                // 새 링크 이동
+  const run=()=>{render(h);updateBack()};
+  if(navFirst||REDUCE){navFirst=false;run();return}
+  const my=++navBusy,xy=navXY||[innerWidth/2,innerHeight*.4];navXY=null;
+  inkIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();inkOut()});
+}
+/* 엔딩 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
+let swapBusy=false;
+function swapEnding(id){
+  const e=BY[id];if(!e||swapBusy)return;
+  const app=$('#app');
+  const apply=()=>{
+    const y=scrollY;
+    app.innerHTML=entryPage(e);
+    history.replaceState(history.state,'','#'+id);
+    document.title=e.name+' · 玄輪 · 현륜 설정 아카이브';
+    afterRender(id);updateBack();
+    window.scrollTo({top:y,behavior:'instant'});
+  };
+  if(REDUCE){apply();return}
+  swapBusy=true;
+  app.classList.add('swap-out');
+  setTimeout(()=>{
+    apply();
+    app.classList.remove('swap-out');
+    app.classList.add('swap-in');
+    const nb=app.querySelector('.end-swap');if(nb)nb.focus({preventScroll:true});
+    setTimeout(()=>{app.classList.remove('swap-in');swapBusy=false},760);
+  },360);
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.end-swap');if(b)swapEnding(b.dataset.to)});
+window.addEventListener('hashchange',route);
+
+/* search */
+const idx=E.map(e=>({e,t:[e.name,e.hanja,e.alias,e.sub,e.code,(e.body||[]).map(b=>typeof b.v==='string'?b.v:'').join(' ')].join(' ').replace(/\[\[([^\]|]+)\|[\w-]+\]\]/g,'$1').toLowerCase()}));
+buildGloss().forEach(g=>idx.push({e:{id:'archive',code:'용어집',name:g.t,hanja:g.h},t:(g.t+' '+g.h+' '+g.d).toLowerCase()}));
+OST.forEach(o=>{if(o.t)idx.push({e:{id:'ost',code:'音 · 음악집',name:o.t,hanja:o.h},t:(o.t+' '+o.h+' '+o.d).toLowerCase()})});
+const q=$('#q'),res=$('#res');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  if(!v){res.style.display='none';return}
+  const hits=idx.filter(x=>x.t.includes(v)).slice(0,10);
+  res.innerHTML=hits.length?hits.map(({e})=>`<a href="#${e.id}"><i>${e.code}</i><span>${e.name}${e.hanja?` · ${e.hanja}`:''}</span></a>`).join(''):`<div class="none">일치하는 기록이 없습니다.</div>`;
+  res.style.display='block';
+});
+res.addEventListener('click',()=>{res.style.display='none';q.value=''});
+document.addEventListener('click',ev=>{if(!ev.target.closest('.search'))res.style.display='none'});
+
+/* =====================================================
+   BGM — 인트로 입장 클릭으로 시작, 페이지 이동에도 계속 재생
+===================================================== */
+const BGM=(function(){
+  const a=document.getElementById('bgm'),btn=document.getElementById('musicBtn');
+  let muted=false,want=false,held=false,vol=.55,fadeT=null;
+  try{muted=localStorage.getItem('hr_mute')==='1'}catch(e){}
+  a.volume=0;
+  function ui(){const on=!a.paused&&!muted;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.querySelector('.tx').textContent=on?'ON':'OFF'}
+  function fade(to,ms,done){clearInterval(fadeT);const from=a.volume,t0=performance.now();
+    fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)}
+  function start(){want=true;if(muted||held)return ui();
+    const pr=a.play();(pr&&pr.then?pr:Promise.resolve()).then(()=>{fade(vol,2200);ui()}).catch(()=>{ui();armGesture()})}
+  function stop(){fade(0,500,()=>{a.pause();ui()})}
+  function setMuted(m){muted=m;try{localStorage.setItem('hr_mute',m?'1':'0')}catch(e){};m?stop():start()}
+  let armed=false;
+  function armGesture(){if(armed)return;armed=true;const go=()=>{armed=false;['pointerdown','keydown'].forEach(ev=>removeEventListener(ev,go,true));if(want&&!muted)start()};['pointerdown','keydown'].forEach(ev=>addEventListener(ev,go,true))}
+  btn.addEventListener('click',()=>setMuted(!a.paused&&!muted));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){a.pause()}else if(want&&!muted&&!held){a.play().catch(()=>{})}});
+  a.addEventListener('error',()=>{btn.style.display='none'});
+  ui();
+  function hold(v){held=v;if(v){fade(0,400,()=>{a.pause();ui()})}else if(want&&!muted){start()}}
+  return{start,hold,setMuted,isMuted:()=>muted,arm:()=>{want=true;armGesture()}};
+})();
+
+/* =====================================================
+   SFX — 파일 없이 Web Audio로 합성 (부채 펼침/접힘, 클릭)
+   음소거(音 OFF / 소리 없이 입장)와 함께 꺼진다
+===================================================== */
+const SFX=(function(){
+  let ctx=null,out=null,nbuf=null;
+  function ensure(){
+    if(BGM.isMuted())return null;
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+      ctx=new AC();out=ctx.createGain();out.gain.value=.85;out.connect(ctx.destination);
+      nbuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx;
+  }
+  const noise=t=>{const n=ctx.createBufferSource();n.buffer=nbuf;n.loop=true;n.start(t,Math.random()*.5);return n};
+  /* 종이 부딪히는 짧은 '탁' */
+  function tick(t,f,g,dur=.03,type='bandpass',q=2.5){
+    const n=noise(t),flt=ctx.createBiquadFilter(),gn=ctx.createGain();
+    flt.type=type;flt.frequency.value=f;flt.Q.value=q;
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+.003);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    n.connect(flt).connect(gn).connect(out);n.stop(t+dur+.02);
+  }
+  /* 부채 바람 가르는 '쏴아' */
+  function swoosh(t,dur,f0,f1,g){
+    const n=noise(t),flt=ctx.createBiquadFilter(),gn=ctx.createGain();
+    flt.type='bandpass';flt.Q.value=.9;
+    flt.frequency.setValueAtTime(f0,t);flt.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(g,t+dur*.35);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    n.connect(flt).connect(gn).connect(out);n.stop(t+dur+.05);
+  }
+  /* 작은 방울 '찰랑' — 종 계열 부분음 + 구슬 구르는 잡음 */
+  function bell(t,f,g,len=.45){
+    [[1,1,1],[2.76,.45,.7],[5.4,.22,.45],[8.93,.1,.3]].forEach(([m,a,d])=>{
+      const o=ctx.createOscillator(),gn=ctx.createGain();
+      o.type='sine';o.frequency.value=f*m;
+      gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g*a,t+.003);gn.gain.exponentialRampToValueAtTime(.0001,t+len*d);
+      o.connect(gn).connect(out);o.start(t);o.stop(t+len*d+.03);
+    });
+  }
+  const N=11,STEP=.04;
+  return{
+    click(){const c=ensure();if(!c)return;const t=c.currentTime,f=[2093,2349,2637,3136][Math.floor(Math.random()*4)];
+      bell(t,f,.09);bell(t+.07,f*1.12,.05,.35);tick(t,7000,.035,.05,'bandpass',1.2);tick(t+.06,7600,.025,.04,'bandpass',1.2)},
+    fanOpen(){const c=ensure();if(!c)return;const t=c.currentTime+.02;
+      swoosh(t,1.35,500,2600,.2);
+      for(let i=0;i<N;i++){const tt=t+.12+i*STEP*1.5+Math.random()*.006;tick(tt,2400+i*260,.13+i*.004,.035)}
+      tick(t+.12+N*STEP*1.5+.1,1500,.1,.06)},
+    fanClose(){const c=ensure();if(!c)return;const t=c.currentTime+.02;
+      swoosh(t,1.3,2400,420,.17);
+      for(let i=0;i<N;i++){const tt=t+.3+i*STEP*1.4+Math.random()*.006;tick(tt,4200-i*260,.11,.03)}},
+    resume(){ensure()}
+  };
+})();
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest&&ev.target.closest('a,button,.zk-paper img,.gl-idx a');
+  if(!t||t.id==='gateOff')return;
+  SFX.click();
+});
+
+/* =====================================================
+   INTRO
+===================================================== */
+(function(){
+  const intro=$('#intro'),lines=$('#introLines'),title=$('#introTitle'),fan=$('#introFan');
+  const stars=intro.querySelector('.stars');
+  for(let i=0;i<7;i++){const s=document.createElement('i');s.style.left=(10+i*13)+'%';s.style.animationDelay=(i*0.9)+'s';s.style.animationDuration=(4+i%3)+'s';stars.appendChild(s)}
+  /* 부채 SVG — 한지색 면 · 먹선 · 오방색 테두리 */
+  (function(){
+    const N=11,step=180/(N-1+1.12),h=step*.56,H=h*Math.PI/180,f=v=>v.toFixed(2);
+    const pt=(r,a)=>[100-r*Math.cos(a),100-r*Math.sin(a)];
+    const xy=p=>f(p[0])+' '+f(p[1]);
+    const col=['#2e5b86','#a8322a','#c49a2a','#f6f1e4','#161614'];
+    let g='';
+    for(let i=0;i<N;i++){
+      const o=(90-h)-i*step,c=(90-h)-i*1.2;
+      const wedge=`M100 100 L${xy(pt(100,H))} A100 100 0 0 0 ${xy(pt(100,-H))} Z`;
+      const band=`M${xy(pt(91,H))} L${xy(pt(100,H))} A100 100 0 0 0 ${xy(pt(100,-H))} L${xy(pt(91,-H))} A91 91 0 0 1 ${xy(pt(91,H))} Z`;
+      const arc=r=>`M${xy(pt(r,H))} A${r} ${r} 0 0 0 ${xy(pt(r,-H))}`;
+      g+=`<g class="pn" style="--i:${i};--n:${N-1};--o:${f(o)}deg;--c:${f(c)}deg">
+        <path d="${wedge}" fill="${i%2?'#e6dbc0':'#f1ead8'}"/>
+        <path d="${arc(70)}" fill="none" stroke="rgba(28,27,24,.22)" stroke-width=".5" stroke-dasharray="2 1.6"/>
+        <path d="${arc(52)}" fill="none" stroke="rgba(28,27,24,.18)" stroke-width=".5" stroke-dasharray="2 1.6"/>
+        <path d="${arc(34)}" fill="none" stroke="rgba(28,27,24,.14)" stroke-width=".5" stroke-dasharray="2 1.6"/>
+        <path d="${band}" fill="${col[i%5]}"/>
+        <path d="${arc(91)}" fill="none" stroke="#161614" stroke-width=".5"/>
+        <path d="${wedge}" fill="none" stroke="#161614" stroke-width=".7" stroke-linejoin="round"/>
+      </g>`;
+    }
+    fan.innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}<circle cx="100" cy="100" r="3.4" fill="#161614"/><circle cx="100" cy="100" r="1.4" fill="#c49a2a"/></svg>`;
+  })();
+  const script=[
+    '이승과 저승을 가르던 문 앞에, 한 사람이 섰다.',
+    '여우도 호랑이도 아닌 자.',
+    '어느 쪽에서도 받아들여지지 못한 자.',
+    '이무기가 소원을 들어준다는 소문 하나에, 그는 금단의 주문을 외웠다.',
+    '그리고 —　금이 갔다.'
+  ];
+  const timers=[];let done=false;
+  const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+  function end(){
+    if(done)return;done=true;timers.forEach(clearTimeout);
+    try{sessionStorage.setItem('hr_intro','1')}catch(e){}
+    intro.classList.add('gone');document.body.style.overflow='';
+    setTimeout(()=>{intro.style.display='none'},1100);
+  }
+  function showTitle(){
+    fan.classList.add('run');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{fan.classList.add('open');SFX.fanOpen()}));   // 오른쪽에서 왼쪽으로 펼침
+    later(()=>{lines.classList.add('out');title.classList.add('on');fan.classList.remove('open');SFX.fanClose()},1900); // 화면이 가려진 순간 전환 → 오른쪽으로 접힘
+    later(()=>title.classList.add('reveal'),3200);
+    later(()=>fan.classList.remove('run'),3800);
+    later(()=>title.classList.add('ready'),4300);
+  }
+  function play(){
+    done=false;intro.style.display='flex';intro.classList.remove('gone','skipping');title.className='title';lines.className='lines';fan.className='fan';lines.innerHTML='';
+    document.body.style.overflow='hidden';
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ps=script.map(t=>{const p=document.createElement('p');p.textContent=t;lines.appendChild(p);return p});
+    const groups=[[0],[1,2],[3,4]];
+    let t=600;
+    groups.forEach(g=>{
+      later(()=>{ps.forEach(p=>p.classList.remove('show'));ps.forEach((p,i)=>{p.style.display=g.includes(i)?'block':'none'});g.forEach((i,k)=>setTimeout(()=>ps[i].classList.add('show'),k*700))},t);
+      t+=g.length*700+1900;
+    });
+    later(showTitle,t+200);
+    if(reduce){timers.forEach(clearTimeout);title.classList.add('on','reveal','ready');lines.classList.add('out')}
+  }
+  function skip(){
+    if(done)return;done=true;timers.forEach(clearTimeout);
+    fan.className='fan';void fan.offsetWidth;fan.classList.add('run');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{fan.classList.add('open');SFX.fanOpen()}));   // 부채 펼침
+    later(()=>{intro.classList.add('skipping');fan.classList.remove('open');SFX.fanClose()},1750);     // 화면이 가려진 순간 → 접으며 사이트 노출
+    later(()=>{try{sessionStorage.setItem('hr_intro','1')}catch(e){}intro.style.display='none';intro.classList.remove('skipping');fan.className='fan';document.body.style.overflow=''},3500);
+  }
+  $('#introSkip').addEventListener('click',()=>REDUCE?end():skip());
+  $('#introEnter').addEventListener('click',end);
+  document.addEventListener('keydown',ev=>{if(!done&&intro.style.display!=='none'&&(ev.key==='Escape'||ev.key==='Enter'))(REDUCE?end():skip())});
+  $('#replay').addEventListener('click',()=>{window.scrollTo(0,0);play();if(!BGM.isMuted())BGM.start()});
+  let seen=false;try{seen=sessionStorage.getItem('hr_intro')==='1'}catch(e){}
+  const gate=$('#introGate');
+  function openGate(withSound){
+    BGM.setMuted(!withSound);intro.classList.remove('gating');gate.style.display='none';play();
+  }
+  $('#gateOn').addEventListener('click',()=>openGate(true));
+  $('#gateOff').addEventListener('click',()=>openGate(false));
+  if(seen){intro.style.display='none';intro.classList.remove('gating');gate.style.display='none';if(!BGM.isMuted())BGM.arm();BGM.start()}
+  else{document.body.style.overflow='hidden'}
+})();
+
+route();
