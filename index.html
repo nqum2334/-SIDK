@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玄輪 · 현륜 설정 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;900&family=Song+Myung&family=East+Sea+Dokdo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="inkrough" x="-8%" y="-12%" width="116%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/><feGaussianBlur stdDeviation=".55"/></filter></defs></svg>
+
+<!-- ============ INTRO ============ -->
+<div id="intro" class="gating" aria-label="인트로">
+  <div class="gate" id="introGate">
+    <div class="gt">玄輪</div>
+    <p>이 기록소는 음악과 함께 열립니다.<br>소리를 켜고 입장하시겠습니까?</p>
+    <button class="enter" id="gateOn">入 · 소리와 함께</button>
+    <button class="quiet" id="gateOff">소리 없이 입장</button>
+  </div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="lines" id="introLines"></div>
+  <div class="title" id="introTitle">
+    <div class="tbox"><span class="t">玄輪</span></div>
+    <div class="sub">현륜 · 設定 記錄所</div>
+    <button class="enter" id="introEnter">入</button>
+  </div>
+  <div class="fan" id="introFan" aria-hidden="true"></div>
+  <button class="skip" id="introSkip">SKIP ▸</button>
+</div>
+
+<div class="dancheong"></div>
+<header class="top">
+  <div class="top-in">
+    <button class="back" id="back" aria-label="뒤로가기" hidden><span aria-hidden="true">◀</span>뒤로</button>
+    <a class="logo" href="#home" aria-label="홈">
+      <span class="hj">玄輪</span>
+      <span class="lt"><b>현륜 아카이브</b>設定 記錄所</span>
+    </a>
+    <nav class="main" id="nav"></nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="기록 검색" autocomplete="off" aria-label="기록 검색">
+      <div class="results" id="res"></div>
+    </div>
+  </div>
+</header>
+
+<audio id="bgm" src="audio/bgm.mp3" loop preload="auto"></audio>
+<main id="app"></main>
+<canvas id="wash" aria-hidden="true"></canvas>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button class="x" id="lbX" aria-label="닫기">✕</button><button class="pv" id="lbP" aria-label="이전">◀</button><button class="nx" id="lbN" aria-label="다음">▶</button><img id="lbImg" alt=""><div class="lbcap" id="lbCap"></div></div>
+
+<button id="musicBtn" class="music" aria-label="배경음악 켜기/끄기" aria-pressed="false"><span class="ic">音</span><span class="tx">OFF</span></button>
+
+<footer>
+  <div class="in">
+    <div><span class="hj">玄輪</span>設定 記錄所 — 제작 중인 자료이며, 일부 기록은 봉인(미작성) 상태입니다. · BGM 「玄輪」</div>
+    <button id="replay">인트로 다시 보기</button>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/ost.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
