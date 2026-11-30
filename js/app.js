@@ -561,8 +561,27 @@ function zkUpdate(){
     z.style.paddingBottom=Math.max(0,(z._full||0)-z.offsetHeight)+'px';   // 아래 축은 천에 붙어 내려오고, 빈 만큼은 아래 빈 공간으로 자리만 지킨다
   });
 }
+/* 종족 상세의 족자는 들어가면 스스로 천천히 펼쳐진다 */
+function zkAuto(z){
+  const b=z.querySelector('.zk-body');
+  const go=()=>{
+    b.style.height='';z.style.paddingBottom='';
+    const full=b.offsetHeight;if(!full)return;
+    const T=1900,t0=performance.now()+350;
+    b.style.height='0px';
+    (function step(now){
+      if(!z.isConnected)return;
+      let p=Math.max(0,Math.min(1,(now-t0)/T));p=p*p*(3-2*p);
+      b.style.height=(full*p)+'px';
+      if(p<1)requestAnimationFrame(step);else b.style.height='';
+    })(performance.now());
+  };
+  const im=z.querySelector('img');
+  if(im&&!im.complete){z.querySelector('.zk-body').style.height='0px';im.addEventListener('load',go,{once:true})}else go();
+}
 function initZk(){
-  zkList=REDUCE?[]:[...document.querySelectorAll('#app .zk')];
+  if(!REDUCE)document.querySelectorAll('#app .race-zk-l .zk').forEach(zkAuto);
+  zkList=REDUCE?[]:[...document.querySelectorAll('#app .zk')].filter(z=>!z.closest('.race-zk-l'));
   if(!zkList.length)return;
   zkList.forEach(z=>{const im=z.querySelector('img');if(im&&!im.complete)im.addEventListener('load',zkMeasure,{once:true})});
   zkMeasure();
