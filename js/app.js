@@ -219,10 +219,10 @@ function entryPage(e){
   const hasFig=true;
   const swapBtn=(own==='endings'&&siblings.length>1)?(()=>{const nx=siblings[(i+1)%siblings.length];return `<button type="button" class="end-swap" data-to="${nx.id}" aria-label="다음 엔딩 보기: ${esc(nx.name)}" title="${esc(nx.name)}"><i class="ar" aria-hidden="true">▶</i><span class="tx">다음 엔딩</span><em>${i+1}/${siblings.length}</em></button>`})():'';
   const fig = e.scroll ? scrollArt(e,'big') : CL[e.id]
-    ? `<figure class="frame" style="background:var(--paper3)"><div class="clbox">${cluster(e.id,'L')}</div><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`
+    ? `<figure class="frame" style="background-color:var(--paper3)"><div class="clbox">${cluster(e.id,'L')}</div><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`
     : e.img
     ? (e.small
-       ? `<figure class="frame" style="max-width:280px;background:var(--paper2)"><img src="${img(e.img)}" alt="${esc(e.name)}" style="object-fit:contain;height:auto"><figcaption>${e.name}</figcaption></figure>`
+       ? `<figure class="frame" style="max-width:300px;background-color:#f4eedf"><img src="${img(e.img)}" alt="${esc(e.name)}" style="object-fit:contain;height:auto"><figcaption>${e.name}</figcaption></figure>`
        : `<figure class="frame"><img src="${img(e.img)}" alt="${esc(e.name)}" style="height:auto;max-height:600px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`)
     : `<figure class="frame">${sealed(e.seal||'封',e.sealLabel)}<figcaption>${e.name} — 記錄 待機</figcaption></figure>`;
   const second = (e.scroll&&e.img)?`<figure class="frame" style="margin-top:46px"><img src="${img(e.img)}" alt="${esc(e.name)} 설정" style="height:auto;max-height:560px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name} — 설정 컷</figcaption></figure>`:e.img2?`<figure class="frame" style="margin-top:22px"><img src="${img(e.img2)}" alt="${esc(e.name)} 2" style="height:auto"><figcaption>${e.name} — 二</figcaption></figure>`:'';
@@ -243,7 +243,7 @@ function entryPage(e){
         <p class="sub">${e.sub}</p>
       </header>
       <div class="e-grid">
-        <div><figure class="frame photo"><img src="${e.photo.src}" alt="${esc(e.photo.cap)}" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/${e.photo.file}?width=960" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}" referrerpolicy="no-referrer"><figcaption>${e.photo.cap}</figcaption></figure><p class="credit">${e.photo.credit}</p></div>
+        <div><figure class="frame photo"><img src="${img(e.art)}" alt="${esc(e.artCap)}"><figcaption>${e.artCap}</figcaption></figure></div>
         <aside class="e-side">
           <div>${layerChip(e.layer)}</div>
           <table class="meta">${mr}</table>
@@ -768,9 +768,9 @@ document.addEventListener('click',ev=>{
       const arc=r=>`M${xy(pt(r,H))} A${r} ${r} 0 0 0 ${xy(pt(r,-H))}`;
       g+=`<g class="pn" style="--i:${i};--n:${N-1};--o:${f(o)}deg;--c:${f(c)}deg">
         <path d="${wedge}" fill="${i%2?'#e6dbc0':'#f1ead8'}"/>
-        <path d="${arc(70)}" fill="none" stroke="rgba(28,27,24,.22)" stroke-width=".5" stroke-dasharray="2 1.6"/>
-        <path d="${arc(52)}" fill="none" stroke="rgba(28,27,24,.18)" stroke-width=".5" stroke-dasharray="2 1.6"/>
-        <path d="${arc(34)}" fill="none" stroke="rgba(28,27,24,.14)" stroke-width=".5" stroke-dasharray="2 1.6"/>
+        <path d="${arc(70)}" fill="none" stroke="rgba(28,27,24,.22)" stroke-width=".5" />
+        <path d="${arc(52)}" fill="none" stroke="rgba(28,27,24,.18)" stroke-width=".5" />
+        <path d="${arc(34)}" fill="none" stroke="rgba(28,27,24,.14)" stroke-width=".5" />
         <path d="${band}" fill="${col[i%5]}"/>
         <path d="${arc(91)}" fill="none" stroke="#161614" stroke-width=".5"/>
         <path d="${wedge}" fill="none" stroke="#161614" stroke-width=".7" stroke-linejoin="round"/>

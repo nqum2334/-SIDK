@@ -634,7 +634,7 @@ body.is-race main::before{display:none}
 .mo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .mo-f{margin:0}
 .mo .mo-f:only-child{max-width:440px}
-.mo .frame{padding:6px;background:var(--paper3)}
+.mo .frame{padding:6px;background-color:var(--paper3)}
 .mo .frame img{height:auto;object-fit:contain;image-rendering:pixelated;background:#1c1a2b;display:block;cursor:zoom-in}
 .mo-f small{display:block;margin-top:10px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
 .mo-f small b{color:var(--ink);letter-spacing:.3em;margin-right:10px}
@@ -750,7 +750,7 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 
 /* 종족 — 진짜 동물 사진 */
 .race .e-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-.frame.photo{background:var(--paper3)}
+.frame.photo{background-color:var(--paper3)}
 .frame.photo img{aspect-ratio:1/1;object-fit:cover;max-height:none!important;filter:sepia(.18) saturate(.88)}
 .credit{margin-top:14px;font-size:12.5px;color:var(--ink3);text-align:right}
 .race .e-title h1,.race .e-title .sub{text-shadow:0 0 18px #ebe3cf,0 0 8px #ebe3cf}
@@ -914,3 +914,28 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 /* 족자 세 폭 길이를 맞춰 제목이 한 줄에 오도록 */
 .zk-paper img{aspect-ratio:10/19;object-fit:cover}
 .rfeat{align-items:start}
+
+/* =====================================================
+   v7 — 동양풍 액자 · 점선 없애기
+===================================================== */
+.frame{border:0!important;padding:20px;background-color:#f4eedf;box-shadow:0 12px 28px rgba(60,45,25,.15)!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg fill='none' stroke='%239b4a3e' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M1 29V1H29'/%3E%3Cpath d='M7 22V7H22V15H14V11'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg transform='translate(30 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%239b4a3e' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M1 29V1H29'/%3E%3Cpath d='M7 22V7H22V15H14V11'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg transform='translate(0 30) scale(1 -1)'%3E%3Cg fill='none' stroke='%239b4a3e' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M1 29V1H29'/%3E%3Cpath d='M7 22V7H22V15H14V11'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg transform='translate(30 30) scale(-1 -1)'%3E%3Cg fill='none' stroke='%239b4a3e' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M1 29V1H29'/%3E%3Cpath d='M7 22V7H22V15H14V11'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#6b4a2b,#6b4a2b),linear-gradient(#6b4a2b,#6b4a2b),linear-gradient(#6b4a2b,#6b4a2b),linear-gradient(#6b4a2b,#6b4a2b),linear-gradient(rgba(107,74,43,.55),rgba(107,74,43,.55)),linear-gradient(rgba(107,74,43,.55),rgba(107,74,43,.55)),linear-gradient(rgba(107,74,43,.55),rgba(107,74,43,.55)),linear-gradient(rgba(107,74,43,.55),rgba(107,74,43,.55));background-position:left 2px top 2px,right 2px top 2px,left 2px bottom 2px,right 2px bottom 2px,left 32px top 3px,left 32px bottom 3px,left 3px top 32px,right 3px top 32px,left 12px top 10px,left 12px bottom 10px,left 10px top 12px,right 10px top 12px;background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 64px) 2px,calc(100% - 64px) 2px,2px calc(100% - 64px),2px calc(100% - 64px),calc(100% - 24px) 1px,calc(100% - 24px) 1px,1px calc(100% - 24px),1px calc(100% - 24px);background-repeat:no-repeat}
+.frame::before{content:"";position:absolute;left:-16px;top:46px;width:56px;height:26px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='26' viewBox='0 0 56 26'%3E%3Cg fill='none' stroke='%236b4a2b' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M24 3c1.5 3 4 4 8 4h12a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h32'/%3E%3Cpath d='M30 21h14'/%3E%3C/g%3E%3C/svg%3E") no-repeat;pointer-events:none}
+.frame::after{content:"";position:absolute;right:-16px;bottom:46px;left:auto;top:auto;width:56px;height:26px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='26' viewBox='0 0 56 26'%3E%3Cg fill='none' stroke='%236b4a2b' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M24 3c1.5 3 4 4 8 4h12a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h32'/%3E%3Cpath d='M30 21h14'/%3E%3C/g%3E%3C/svg%3E") no-repeat;transform:scaleX(-1);pointer-events:none}
+.frame figcaption{left:28px;bottom:28px;background:rgba(58,42,26,.86);color:#f1e8d2}
+.frame img{position:relative;z-index:1}
+.frame figcaption{z-index:2}
+.mo .frame{padding:18px}
+.npc .im,.gear-im{box-shadow:none}
+.e-grid.small .frame,.frame[style*="max-width:280px"]{padding:18px}
+/* 점선 → 실선 */
+.results a{border-bottom:1px solid var(--line)}
+.node.hidden::before{border-top:0;background:linear-gradient(90deg,var(--line2),rgba(84,66,42,.12))}
+.node.hidden .dot{border-style:solid;border-color:rgba(28,27,24,.3);background:rgba(244,238,223,.6);color:var(--ink3)}
+.cl::after{background:linear-gradient(90deg,transparent,rgba(84,66,42,.35) 20%,rgba(84,66,42,.35) 80%,transparent)}
+.slot{border:1px solid var(--line);background:rgba(244,238,223,.5)}
+.e-body .tbl td+td,.e-body .tbl th+th{border-left:1px solid var(--line)}
+.ot-go{border-left:1px solid var(--line)}
+@media(max-width:700px){.ot-go{border-left:0;border-top:1px solid var(--line)}}
+.tl::before{width:1.5px;background:linear-gradient(180deg,transparent,var(--line2) 4%,var(--line2) 96%,transparent)}
+.gl-i{border-bottom:1px solid var(--line)}

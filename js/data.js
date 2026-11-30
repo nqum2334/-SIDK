@@ -80,7 +80,7 @@ const E=[
 
 /* ================= 종족 ================= */
 {id:'r-fox',cat:['races'],scroll:'scroll_fox',zk:'狐',code:'HR-R-001',name:'여우',hanja:'',alias:'매구',sub:'주술사 — 신당을 지은 결계의 수호자',layer:'iseung',img:'hyeonryeong',imgPos:'12% 40%',ptr:true,
- photo:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Vulpes_vulpes_ssp_fulvus.jpg/960px-Vulpes_vulpes_ssp_fulvus.jpg',file:'Vulpes_vulpes_ssp_fulvus.jpg',cap:'붉은여우 Vulpes vulpes',credit:'사진 Joanne Redwood · CC0 · Wikimedia Commons'},
+ art:'race_fox',artCap:'여우 狐',
  meta:[['호칭','매구'],['역할','주술사'],['거점','[[신당|l-sindang]]'],['당주','[[현령|c-hyeonryeong]]'],['특징','꼬리 수 = 연륜과 영력의 성취']],
  body:[
   P('여우 종족은 중심 전각인 신당을 지었고, 신당은 결계의 심장이다. 주인공의 종족이며, 직접 움직이는 입장이다. 그 밖의 여우들은 신당에 머물며 결계가 무너지지 않도록 계속 보수한다.'),
@@ -92,7 +92,7 @@ const E=[
  ],rel:['c-hyeonryeong','l-sindang','w-barrier','r-tiger']},
 
 {id:'r-tiger',cat:['races'],scroll:'scroll_tiger',zk:'虎',code:'HR-R-002',name:'호랑이',hanja:'山君',alias:'산군',sub:'퇴마사 — 해치는 영혼만 베는 칼',layer:'iseung',img:'sanun',imgPos:'12% 35%',ptr:true,
- photo:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Panthera_tigris_altaica_13_-_Buffalo_Zoo.jpg/960px-Panthera_tigris_altaica_13_-_Buffalo_Zoo.jpg',file:'Panthera_tigris_altaica_13_-_Buffalo_Zoo.jpg',cap:'시베리아호랑이(한국호랑이) Panthera tigris altaica',credit:'사진 Dave Pape · 퍼블릭 도메인 · Wikimedia Commons'},
+ art:'race_tiger',artCap:'호랑이 虎',
  meta:[['호칭','산군(山君)'],['역할','퇴마사'],['당주','[[산운|c-sanun]]'],['기운','금(金)']],
  body:[
   P('호랑이 종족은 퇴마사다. 지옥 영혼은 거침없이 베지만, 극락 영혼 앞에서는 망설인다. 퇴마사는 다른 존재를 해치는 영혼만 퇴마하는데, 극락 영혼은 누구도 해치지 않기 때문이다.'),
@@ -102,7 +102,7 @@ const E=[
  ],rel:['c-sanun','s-gokrak','s-jiok','r-fox']},
 
 {id:'r-spider',cat:['races'],scroll:'scroll_spider',zk:'蛛',code:'HR-R-003',name:'거미',hanja:'',alias:'유라',sub:'인형술사 — 영혼을 붙잡는 줄',layer:'iseung',img:'yura',imgPos:'15% 45%',ptr:true,
- photo:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Spider_Nephila_clavata_0911.jpg/960px-Spider_Nephila_clavata_0911.jpg',file:'Spider_Nephila_clavata_0911.jpg',cap:'무당거미 Trichonephila clavata',credit:'사진 池田正樹(Masaki Ikeda) · CC BY-SA · Wikimedia Commons'},
+ art:'race_spider',artCap:'거미 蛛',
  meta:[['호칭','유라'],['역할','인형술사'],['당주','[[이름 미정|c-spider-head]]'],['관련 지역','[[사궁|l-sagung]], [[허울 공방|l-heoul]]']],
  body:[
   P('거미 종족은 인형술사다. 영혼을 인형에 붙잡아 이승에 떠돌게 한다. 이는 극락행을 막고 지옥을 만드는 일이지만, 거미는 이를 모른다.'),
