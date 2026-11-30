@@ -939,3 +939,10 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 @media(max-width:700px){.ot-go{border-left:0;border-top:1px solid var(--line)}}
 .tl::before{width:1.5px;background:linear-gradient(180deg,transparent,var(--line2) 4%,var(--line2) 96%,transparent)}
 .gl-i{border-bottom:1px solid var(--line)}
+/* 종족 상세: 족자를 왼쪽 그림 자리로 */
+.race .e-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.race-zk-l{margin-top:0;padding-top:0}
+.race-zk-l .zk.big{--w:440px}
+.zk-paper img{aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+.zk.tiger .zk-paper img{object-position:62% 50%}
+@media(max-width:900px){.race-zk-l .zk.big{--w:340px}}

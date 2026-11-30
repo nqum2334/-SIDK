@@ -243,11 +243,10 @@ function entryPage(e){
         <p class="sub">${e.sub}</p>
       </header>
       <div class="e-grid">
-        <div><figure class="frame photo"><img src="${img(e.art)}" alt="${esc(e.artCap)}"><figcaption>${e.artCap}</figcaption></figure></div>
+        <div class="race-zk race-zk-l">${scrollArt(e,'big')}</div>
         <aside class="e-side">
           <div>${layerChip(e.layer)}</div>
           <table class="meta">${mr}</table>
-          <div class="race-zk">${scrollArt(e,'big')}</div>
         </aside>
       </div>
     </div>
