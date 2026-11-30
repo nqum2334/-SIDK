@@ -375,14 +375,14 @@ const STORY=[
 ===================================================== */
 const CL={
  'c-hyeonryeong':{k:'hr',hj:'玄',
-  L:{main:'height:90%;left:50%;bottom:4%;transform:translateX(-50%)'},
-  P:{main:'height:84%;left:50%;bottom:4%;transform:translateX(-50%)'}},
+  L:{main:'height:90%;left:50%;bottom:4%;transform:translateX(-45.9%)'},
+  P:{main:'height:84%;left:50%;bottom:4%;transform:translateX(-45.9%)'}},
  'c-sanun':{k:'sn',hj:'山',
-  L:{main:'height:90%;left:50%;bottom:4%;transform:translateX(-50%)'},
-  P:{main:'height:84%;left:50%;bottom:4%;transform:translateX(-50%)'}},
+  L:{main:'height:90%;left:50%;bottom:4%;transform:translateX(-46.3%)'},
+  P:{main:'height:84%;left:50%;bottom:4%;transform:translateX(-46.3%)'}},
  'c-spider-head':{k:'yr',hj:'絲',
-  L:{main:'height:90%;left:50%;bottom:4%;transform:translateX(-50%)'},
-  P:{main:'height:84%;left:50%;bottom:4%;transform:translateX(-50%)'}}
+  L:{main:'height:90%;left:50%;bottom:4%;transform:translateX(-53.6%)'},
+  P:{main:'height:84%;left:50%;bottom:4%;transform:translateX(-53.6%)'}}
 };
 const CLK={hr:['main'],sn:['main'],yr:['main']};
 function cluster(id,mode){

@@ -555,6 +555,8 @@ function zkUpdate(){
     const S=Math.min(vh*0.9,top+scrollY);                         // 처음부터 화면에 보이는 족자는 스크롤을 시작할 때부터 펼쳐진다
     let p=(S-top)/(vh*0.72);p=Math.max(0,Math.min(1,p));
     p=p*p*(3-2*p);                                                 // 시작과 끝이 부드럽게
+    if(p>=.999)z._done=true;                                       // 끝까지 펼쳐지면 그대로 고정 (다른 화면에 다녀오면 새로 시작)
+    if(z._done)p=1;
     z.querySelector('.zk-body').style.height=((z._bf||0)*p)+'px';
     z.style.paddingBottom='';
     z.style.paddingBottom=Math.max(0,(z._full||0)-z.offsetHeight)+'px';   // 아래 축은 천에 붙어 내려오고, 빈 만큼은 아래 빈 공간으로 자리만 지킨다
