@@ -892,7 +892,7 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 ===================================================== */
 .e-grid>div:first-child::before{display:none!important}
 /* 이승 띠: 신목이 띠 한가운데 오도록 */
-.band.iseung .bg{background-size:135% auto!important;background-position:93% 50%!important}
+.band.iseung .bg{background-position:50% 55%!important}
 /* 진행 경로 — 더 크게 */
 .route{padding:44px 4px 30px}
 .node{width:150px}

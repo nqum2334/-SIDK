@@ -10,7 +10,8 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const img=(n)=>/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`;
+const IMGV='?v=20261201g';
+const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
 const isBoss=e=>e&&e.id.startsWith('b-');
@@ -344,8 +345,8 @@ function archivePage(h){
 }
 function afterRender(h){
   if(h==='ost')ostInit();
-  document.querySelectorAll('.mo-i').forEach(i=>i.addEventListener('click',()=>openOne(i.getAttribute('src').replace(/^img\//,''),i.alt)));
-  document.querySelectorAll('.zk.big .zk-paper img').forEach(i=>i.addEventListener('click',()=>openOne(i.getAttribute('src').replace(/^img\//,'').replace(/\.jpg$/,''),i.alt)));
+  document.querySelectorAll('.mo-i').forEach(i=>i.addEventListener('click',()=>openOne(i.getAttribute('src').replace(/^img\//,'').replace(/\?v=.*$/,''),i.alt)));
+  document.querySelectorAll('.zk.big .zk-paper img').forEach(i=>i.addEventListener('click',()=>openOne(i.getAttribute('src').replace(/^img\//,'').replace(/\?v=.*$/,'').replace(/\.jpg$/,''),i.alt)));
   if(h==='archive'){
     const q=$('#glq');if(!q)return;
     let tag='';
