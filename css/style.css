@@ -946,3 +946,6 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 .zk-paper img{aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
 .zk.tiger .zk-paper img{object-position:62% 50%}
 @media(max-width:900px){.race-zk-l .zk.big{--w:340px}}
+/* 족자: 그림 원래 비율 그대로 — 왼쪽(여우)일수록 길게 */
+.zk-paper img{aspect-ratio:auto!important;height:auto;object-fit:fill}
+.rfeat{align-items:start}
