@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261201j';
+const IMGV='?v=20261201k';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -563,13 +563,16 @@ function zkUpdate(){
   });
 }
 /* 종족 상세의 족자는 들어가면 스스로 천천히 펼쳐진다 */
-function zkAuto(z){
+/* 족자: 화면에 들어오면 스스로 천천히 펼쳐진다 (자리를 미리 잡아 글·배경이 밀리지 않음) */
+function zkPrep(z){
   const b=z.querySelector('.zk-body');
   b.style.height='';z.style.paddingBottom='';z.style.minHeight='';
-  const full=b.offsetHeight,zh=z.offsetHeight;if(!full)return;
-  z.style.minHeight=zh+'px';          // 다 펼친 자리를 미리 잡아 두어 글·배경이 밀리지 않게
-  b.style.height='0px';
-  const T=1900,t0=performance.now()+350;
+  const full=b.offsetHeight,zh=z.offsetHeight;if(!full)return false;
+  z._full=full;z.style.minHeight=zh+'px';b.style.height='0px';return true;
+}
+function zkPlay(z,delay){
+  const b=z.querySelector('.zk-body'),full=z._full;if(!full)return;
+  const T=1900,t0=performance.now()+delay;
   (function step(now){
     if(!z.isConnected)return;
     let p=Math.max(0,Math.min(1,(now-t0)/T));p=p*p*(3-2*p);
@@ -577,12 +580,21 @@ function zkAuto(z){
     if(p<1)requestAnimationFrame(step);else b.style.height='';
   })(performance.now());
 }
+let zkIO=null;
 function initZk(){
-  if(!REDUCE)document.querySelectorAll('#app .race-zk-l .zk').forEach(zkAuto);
-  zkList=REDUCE?[]:[...document.querySelectorAll('#app .zk')].filter(z=>!z.closest('.race-zk-l'));
-  if(!zkList.length)return;
-  zkList.forEach(z=>{const im=z.querySelector('img');if(im&&!im.complete)im.addEventListener('load',zkMeasure,{once:true})});
-  zkMeasure();
+  zkList=[];
+  if(zkIO){zkIO.disconnect();zkIO=null}
+  if(REDUCE)return;
+  const io=zkIO=new IntersectionObserver(ents=>{
+    const shown=ents.filter(en=>en.isIntersecting).map(en=>en.target);
+    shown.forEach((z,i)=>{io.unobserve(z);zkPlay(z,300+i*260)});   // 나란히 보이면 왼쪽부터 차례로
+  },{threshold:.18});
+  document.querySelectorAll('#app .zk').forEach(z=>{
+    const b=z.querySelector('.zk-body');b.style.height='0px';         // 그림이 오기 전에도 말린 상태로
+    const go=()=>{if(z.isConnected&&zkPrep(z))io.observe(z)};
+    const im=z.querySelector('img');
+    if(im&&!im.complete){im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true})}else go();
+  });
 }
 addEventListener('scroll',()=>{if(zkList.length&&!zkTick){zkTick=true;requestAnimationFrame(zkUpdate)}},{passive:true});
 addEventListener('resize',()=>{if(zkList.length)zkMeasure()});
