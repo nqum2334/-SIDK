@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261201m';
+const IMGV='?v=20261201o';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -654,18 +654,20 @@ function swapEnding(id){
   };
   if(REDUCE){apply();return}
   swapBusy=true;
-  app.style.minHeight=app.offsetHeight+'px';                     // 높이가 출렁이지 않게 잠시 고정
-  // 다음 그림을 먼저 받아 두고 나서 넘긴다 — 빈 칸이 번쩍이지 않도록
-  Promise.all([preload(e.img?img(e.img):null),new Promise(r=>requestAnimationFrame(r))]).then(()=>{
-    app.classList.add('swap-out');
-    setTimeout(()=>{
-      apply();
-      app.classList.remove('swap-out');
-      void app.offsetWidth;
-      app.classList.add('swap-in');
-      const nb=app.querySelector('.end-swap');if(nb)nb.focus({preventScroll:true});
-      setTimeout(()=>{app.classList.remove('swap-in');app.style.minHeight='';swapBusy=false},820);
-    },340);
+  // 다음 그림을 먼저 받아 두고, 지금 장면을 한 장 그대로 떠서 위에 얹은 뒤 책장처럼 넘긴다
+  preload(e.img?img(e.img):null).then(()=>{
+    const r=app.getBoundingClientRect();
+    const ghost=app.cloneNode(true);
+    ghost.removeAttribute('id');ghost.className='swap-ghost';ghost.setAttribute('aria-hidden','true');
+    ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    ghost.style.cssText=`position:absolute;left:${r.left+scrollX}px;top:${r.top+scrollY}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:40;pointer-events:none`;
+    document.body.appendChild(ghost);
+    app.style.minHeight=r.height+'px';
+    apply();
+    app.classList.add('swap-under');
+    requestAnimationFrame(()=>ghost.classList.add('go'));
+    const nb=app.querySelector('.end-swap');if(nb)nb.focus({preventScroll:true});
+    setTimeout(()=>{ghost.remove();app.classList.remove('swap-under');app.style.minHeight='';swapBusy=false},1050);
   });
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.end-swap');if(b)swapEnding(b.dataset.to)});

@@ -964,3 +964,23 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 @keyframes es-img-in{from{opacity:0;transform:translateX(18px) scale(.985);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 @keyframes es-txt-out{to{opacity:0}}
 @keyframes es-txt-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* 엔딩 넘기기 v3 — 앨범 한 장을 넘기듯: 지금 그림이 왼쪽 모서리를 축으로 넘어가고, 다음 그림은 이미 밑에 깔려 있다 */
+.swap-ghost .e-grid>div:first-child{perspective:1800px}
+.swap-ghost .e-grid>div:first-child .frame{transform-origin:0 50%;backface-visibility:hidden;will-change:transform}
+.swap-ghost.go .e-grid>div:first-child .frame{animation:pg-turn .9s cubic-bezier(.5,.05,.25,1) forwards}
+.swap-ghost .e-title,.swap-ghost .e-side,.swap-ghost .e-body,.swap-ghost .rel,.swap-ghost .pn,.swap-ghost .doc-bar,.swap-ghost .crumb,.swap-ghost .end-swap,.swap-ghost .chnav{transition:opacity .32s ease}
+.swap-ghost.go .e-title,.swap-ghost.go .e-side,.swap-ghost.go .e-body,.swap-ghost.go .rel,.swap-ghost.go .pn,.swap-ghost.go .doc-bar,.swap-ghost.go .crumb,.swap-ghost.go .end-swap,.swap-ghost.go .chnav{opacity:0}
+.swap-ghost .rise{animation:none}
+/* 밑에 깔린 새 장면: 그림은 넘어가는 종이 그늘에서 서서히 밝아지고, 글은 조금 늦게 번져 나온다 */
+#app.swap-under .e-grid>div:first-child .frame{animation:pg-under .9s cubic-bezier(.5,.05,.25,1) both}
+#app.swap-under .e-title,#app.swap-under .e-side,#app.swap-under .e-body,#app.swap-under .rel,#app.swap-under .pn,#app.swap-under .crumb{animation:pg-txt .55s ease .16s both}
+#app.swap-under .e-side{animation-delay:.24s}
+#app.swap-under .e-body{animation-delay:.32s}
+#app.swap-under .e-grid>div:first-child::before{animation:none}
+@keyframes pg-turn{
+  0%{transform:rotateY(0);filter:brightness(1);box-shadow:0 12px 28px rgba(60,45,25,.15)}
+  60%{filter:brightness(.88);box-shadow:-30px 20px 40px rgba(40,28,14,.28)}
+  85%{opacity:1}
+  100%{transform:rotateY(-98deg);filter:brightness(.7);opacity:0;box-shadow:-40px 20px 50px rgba(40,28,14,0)}}
+@keyframes pg-under{from{filter:brightness(.78) saturate(.9)}to{filter:none}}
+@keyframes pg-txt{from{opacity:0}to{opacity:1}}
