@@ -949,3 +949,18 @@ nav.main a.on{color:var(--zhu);font-weight:600}
 /* 족자: 그림 원래 비율 그대로 — 왼쪽(여우)일수록 길게 */
 .zk-paper img{aspect-ratio:auto!important;height:auto;object-fit:fill}
 .rfeat{align-items:start}
+/* 엔딩 넘기기 — 회전·튀는 움직임 없이 살짝 밀려나며 겹쳐 사라지고 나타나게 */
+#app.swap-out .e-grid>div:first-child .frame{animation:es-img-out .34s cubic-bezier(.4,0,.2,1) forwards}
+#app.swap-in .e-grid>div:first-child .frame{animation:es-img-in .72s cubic-bezier(.22,.61,.36,1) both}
+#app.swap-out .e-grid>div:first-child::before,#app.swap-in .e-grid>div:first-child::before{animation:none}
+#app.swap-out .e-title,#app.swap-out .e-side,#app.swap-out .e-body,#app.swap-out .rel,#app.swap-out .pn,#app.swap-out .doc-bar{animation:es-txt-out .3s cubic-bezier(.4,0,.2,1) forwards}
+#app.swap-in .e-title,#app.swap-in .e-side,#app.swap-in .e-body,#app.swap-in .rel,#app.swap-in .pn,#app.swap-in .doc-bar{animation:es-txt-in .6s cubic-bezier(.22,.61,.36,1) both}
+#app.swap-in .e-title{animation-delay:.06s}
+#app.swap-in .e-side{animation-delay:.12s}
+#app.swap-in .e-body{animation-delay:.18s}
+#app.swap-in .rel,#app.swap-in .pn{animation-delay:.22s}
+#app.swap-out .end-swap,#app.swap-in .end-swap{transition:none}
+@keyframes es-img-out{to{opacity:0;transform:translateX(-18px) scale(.985);filter:blur(2px)}}
+@keyframes es-img-in{from{opacity:0;transform:translateX(18px) scale(.985);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes es-txt-out{to{opacity:0}}
+@keyframes es-txt-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}

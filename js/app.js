@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261201l';
+const IMGV='?v=20261201m';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -639,6 +639,7 @@ function route(){
 }
 /* 엔딩 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
 let swapBusy=false;
+const preload=src=>new Promise(r=>{if(!src)return r();const im=new Image();let done=false;const f=()=>{if(!done){done=true;r()}};im.onload=im.onerror=f;im.src=src;setTimeout(f,700)});
 function swapEnding(id){
   const e=BY[id];if(!e||swapBusy)return;
   const app=$('#app');
@@ -648,18 +649,24 @@ function swapEnding(id){
     history.replaceState(history.state,'','#'+id);
     document.title=e.name+' · 玄輪 · 현륜 설정 아카이브';
     afterRender(id);updateBack();
+    app.querySelectorAll('.rise').forEach(el=>el.classList.remove('rise'));   // 등장 효과가 겹치지 않게
     window.scrollTo({top:y,behavior:'instant'});
   };
   if(REDUCE){apply();return}
   swapBusy=true;
-  app.classList.add('swap-out');
-  setTimeout(()=>{
-    apply();
-    app.classList.remove('swap-out');
-    app.classList.add('swap-in');
-    const nb=app.querySelector('.end-swap');if(nb)nb.focus({preventScroll:true});
-    setTimeout(()=>{app.classList.remove('swap-in');swapBusy=false},760);
-  },360);
+  app.style.minHeight=app.offsetHeight+'px';                     // 높이가 출렁이지 않게 잠시 고정
+  // 다음 그림을 먼저 받아 두고 나서 넘긴다 — 빈 칸이 번쩍이지 않도록
+  Promise.all([preload(e.img?img(e.img):null),new Promise(r=>requestAnimationFrame(r))]).then(()=>{
+    app.classList.add('swap-out');
+    setTimeout(()=>{
+      apply();
+      app.classList.remove('swap-out');
+      void app.offsetWidth;
+      app.classList.add('swap-in');
+      const nb=app.querySelector('.end-swap');if(nb)nb.focus({preventScroll:true});
+      setTimeout(()=>{app.classList.remove('swap-in');app.style.minHeight='';swapBusy=false},820);
+    },340);
+  });
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.end-swap');if(b)swapEnding(b.dataset.to)});
 window.addEventListener('hashchange',route);
