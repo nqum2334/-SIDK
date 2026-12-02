@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261201o';
+const IMGV='?v=20261202a';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -839,15 +839,13 @@ document.addEventListener('click',ev=>{
     }
     later(()=>{phase='title';showTitle()},t+200);
   }
+  let openedAt=0;
   function advance(){                       // 화면을 누르면 다음 문장으로
-    if(done)return;
+    if(done||performance.now()-openedAt<800)return;
     if(phase==='lines'){
       timers.forEach(clearTimeout);timers.length=0;
       if(gi<groups.length-1)schedule(gi+1,0,true);
       else{phase='title';showTitle()}
-    }else if(phase==='title'&&!title.classList.contains('ready')){
-      timers.forEach(clearTimeout);timers.length=0;
-      fan.classList.remove('run','open');lines.classList.add('out');title.classList.add('on','reveal','ready');
     }
   }
   intro.addEventListener('click',ev=>{if(ev.target.closest('button'))return;advance()});
@@ -859,6 +857,7 @@ document.addEventListener('click',ev=>{
     setTimeout(()=>{intro.style.display='none'},1100);
   }
   function showTitle(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){lines.classList.add('out');title.classList.add('on','reveal');later(()=>title.classList.add('ready'),600);return}
     fan.classList.add('run');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{fan.classList.add('open');SFX.fanOpen()}));   // 오른쪽에서 왼쪽으로 펼침
     later(()=>{lines.classList.add('out');title.classList.add('on');fan.classList.remove('open');SFX.fanClose()},1900); // 화면이 가려진 순간 전환 → 오른쪽으로 접힘
@@ -873,7 +872,6 @@ document.addEventListener('click',ev=>{
     ps=script.map(t=>{const p=document.createElement('p');p.textContent=t;lines.appendChild(p);return p});
     gi=-1;phase='lines';
     schedule(0,600);
-    if(reduce){timers.forEach(clearTimeout);phase='title';title.classList.add('on','reveal','ready');lines.classList.add('out')}
   }
   function skip(){
     if(done)return;done=true;timers.forEach(clearTimeout);
@@ -886,10 +884,11 @@ document.addEventListener('click',ev=>{
   $('#introEnter').addEventListener('click',end);
   document.addEventListener('keydown',ev=>{if(!done&&intro.style.display!=='none'&&(ev.key==='Escape'||ev.key==='Enter'))(REDUCE?end():skip())});
   $('#replay').addEventListener('click',()=>{window.scrollTo(0,0);play();if(!BGM.isMuted())BGM.start()});
-  let seen=false;try{seen=sessionStorage.getItem('hr_intro')==='1'}catch(e){}
+  const h0=location.hash.replace('#','');
+  const seen=!!h0&&h0!=='home';                 // 기록 주소로 바로 들어오면 인트로 생략
   const gate=$('#introGate');
   function openGate(withSound){
-    BGM.setMuted(!withSound);intro.classList.remove('gating');gate.style.display='none';play();
+    BGM.setMuted(!withSound);intro.classList.remove('gating');gate.style.display='none';openedAt=performance.now();play();
   }
   $('#gateOn').addEventListener('click',()=>openGate(true));
   $('#gateOff').addEventListener('click',()=>openGate(false));
