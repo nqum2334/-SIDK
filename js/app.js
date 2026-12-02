@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261202a';
+const IMGV='?v=20261202d';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -529,7 +529,7 @@ function inkOut(){                              // 먹이 여기저기서 마르
     if(p<1)requestAnimationFrame(step);else{c.style.display='none';c.style.opacity='1';g.clearRect(0,0,W,H)}
   })(t0);
 }
-const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCE=false;   // 이 사이트는 연출이 핵심이라 기기의 '애니메이션 줄이기' 설정과 관계없이 움직임을 보여 준다
 let navCur=0,navFirst=true,navBusy=0,navXY=null;
 document.addEventListener('pointerdown',ev=>{navXY=[ev.clientX,ev.clientY]},true);
 const curHash=()=>(location.hash||'#home').slice(1)||'home';
@@ -857,7 +857,6 @@ document.addEventListener('click',ev=>{
     setTimeout(()=>{intro.style.display='none'},1100);
   }
   function showTitle(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){lines.classList.add('out');title.classList.add('on','reveal');later(()=>title.classList.add('ready'),600);return}
     fan.classList.add('run');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{fan.classList.add('open');SFX.fanOpen()}));   // 오른쪽에서 왼쪽으로 펼침
     later(()=>{lines.classList.add('out');title.classList.add('on');fan.classList.remove('open');SFX.fanClose()},1900); // 화면이 가려진 순간 전환 → 오른쪽으로 접힘
@@ -868,7 +867,6 @@ document.addEventListener('click',ev=>{
   function play(){
     done=false;intro.style.display='flex';intro.classList.remove('gone','skipping');title.className='title';lines.className='lines';fan.className='fan';lines.innerHTML='';
     document.body.style.overflow='hidden';
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     ps=script.map(t=>{const p=document.createElement('p');p.textContent=t;lines.appendChild(p);return p});
     gi=-1;phase='lines';
     schedule(0,600);
