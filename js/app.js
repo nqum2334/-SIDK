@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261202f';
+const IMGV='?v=20261202g';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -200,6 +200,21 @@ function block(b){
   }
   return '';
 }
+/* 기밀 문서 — 본문의 이름과 수치를 먹줄로 가린다. 마우스를 올리거나 누르면 드러남 */
+function redact(html){
+  const RD=x=>`<span class="rd" tabindex="0" role="button" aria-label="가려진 낱말, 눌러서 보기">${x}</span>`;
+  return html.split(/(<a class="ref"[^>]*>[\s\S]*?<\/a>|<[^>]+>)/).map(seg=>{
+    if(seg.startsWith('<a class="ref"'))return RD(seg);
+    if(seg.startsWith('<'))return seg;
+    return seg.replace(/[+-]?\d+(?:\.\d+)?(?:%|초|스택|미터|회|개)?/g,m=>RD(m));
+  }).join('');
+}
+/* 엔딩 봉인 — 결말 기록 위에 부적을 붙여 두고, 눌러서 떼면 드러난다 (한 번 뗀 엔딩은 이 브라우저에서 계속 열림) */
+const UNSEAL_KEY='hr_unsealed';
+const unsealed=()=>{try{return new Set(JSON.parse(localStorage.getItem(UNSEAL_KEY)||'[]'))}catch(e){return new Set()}};
+function markUnsealed(id){try{const s=unsealed();s.add(id);localStorage.setItem(UNSEAL_KEY,JSON.stringify([...s]))}catch(e){}}
+const isEnding=e=>e&&e.cat.includes('endings');
+function charm(){return `<button type="button" class="charm" aria-label="결말 봉인 부적 — 눌러서 떼기"><span class="ch-l"><b>封</b><i>結末</i></span><span class="ch-r"><b>印</b><i>記錄</i></span><em>눌러서 봉인 떼기</em></button>`}
 function docBar(e,cat,waiting){
   if(isBoss(e))return `<div class="doc-bar secret"><div class="in"><span>문서 <b>${codeKo(e.code)}</b></span><span>분류 <b>${cat.n}</b></span><span>열람 등급 <b>기밀</b></span><span class="wait">● 그림 자료 비공개</span></div></div>`;
   return `<div class="doc-bar"><div class="in"><span>문서 <b>${codeKo(e.code)}</b></span><span>분류 <b>${cat.n}</b></span><span>열람 등급 <b>공개</b></span><span class="${waiting?'wait':'ok'}">${waiting?'● 일부 기록 대기':'● 봉인 해제'}</span></div></div>`;
@@ -279,14 +294,15 @@ function entryPage(e){
       </header>
       <p class="sd-note">이 존재의 모습은 기록소의 결정에 따라 그림으로 남기지 않는다. 아래의 글로만 전한다.</p>
       <table class="meta">${metaRows}</table>
-      <div class="e-body">${(e.body||[]).map(block).join('')}</div>
+      <div class="e-body">${redact((e.body||[]).map(block).join(''))}</div>
+      <p class="sd-hint">검게 가린 부분은 마우스를 올리거나 눌러서 볼 수 있다.</p>
     </div>
     ${relBlock(rel)}
     ${pnBlock(prev,next)}
   </article>`;
   return `
   ${docBar(e,cat,waiting)}
-  <article class="entry ly-${e.layer}">
+  <article class="entry ly-${e.layer}${isEnding(e)&&!unsealed().has(e.id)?' seal-on':''}">
     <div class="crumb"><a href="#home">홈</a> › <a href="#${cat.id}">${cat.n}</a> › ${e.name}</div>
     <header class="e-title">${CLOUD}
       ${e.hanja?`<div class="hj">${e.hanja}</div>`:''}
@@ -296,6 +312,7 @@ function entryPage(e){
     <div class="e-grid${e.small?' small':''}">
       <div${e.scroll?' class="nz"':''}>${fig}${second}${swapBtn}</div>
       <aside class="e-side">
+        ${isEnding(e)&&!unsealed().has(e.id)?charm():''}
         <div>${layerChip(e.layer)} ${e.cat.includes('regions')?'':''}</div>
         <table class="meta">${metaRows}</table>
         ${eroHtml}
@@ -674,6 +691,21 @@ function swapEnding(id){
   });
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.end-swap');if(b)swapEnding(b.dataset.to)});
+/* 봉인 부적 떼기 */
+document.addEventListener('click',ev=>{
+  const c=ev.target.closest&&ev.target.closest('.charm');if(!c||c.classList.contains('tear'))return;
+  const art=c.closest('.entry');const id=curHash();
+  c.classList.add('tear');SFX&&SFX.fanClose&&SFX.fanClose();
+  setTimeout(()=>art&&art.classList.remove('seal-on'),380);
+  setTimeout(()=>c.remove(),1100);
+  markUnsealed(id);
+});
+/* 가린 낱말: 누르면 드러나고, 드러난 뒤에야 링크로 이동 */
+document.addEventListener('click',ev=>{
+  const r=ev.target.closest&&ev.target.closest('.rd');if(!r)return;
+  if(!r.classList.contains('on')){ev.preventDefault();ev.stopPropagation();r.classList.add('on')}
+},true);
+document.addEventListener('keydown',ev=>{const r=ev.target.closest&&ev.target.closest('.rd');if(r&&(ev.key==='Enter'||ev.key===' ')&&!r.classList.contains('on')){ev.preventDefault();r.classList.add('on')}});
 window.addEventListener('hashchange',route);
 
 /* search */
