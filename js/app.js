@@ -10,10 +10,13 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261202e';
+const IMGV='?v=20261202f';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
+/* 게임 화면(도트) 그림 — 나무 창살 액자로 구분 */
+const SCR=new Set(['sindang','nakseongwon','heuksu','heoul','cheolsan','sagung','gupum1','gupum2','ascension','mugan','w_layers','w_tree']);
+const isScr=e=>!!e&&SCR.has(e.img);
 const isBoss=e=>e&&e.id.startsWith('b-');
 function layerChip(k){const l=LAY[k];return l?`<span class="chip"><i style="background:${l.c}"></i>${l.n}</span>`:''}
 function sealed(ch,label){
@@ -134,7 +137,7 @@ function pageHead(c,extra=''){
 }
 function card(e){
   if(isBoss(e))return `<a class="lcard secret" href="#${e.id}"><span class="stampk" aria-hidden="true">機密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}</h3><p>${e.sub}</p><div class="redact" aria-hidden="true"><i></i><i></i><i></i></div></div></a>`;
-  return `<a class="lcard" href="#${e.id}">
+  return `<a class="lcard${isScr(e)?' scr':''}" href="#${e.id}">
     ${e.order?`<span class="ord">${e.order}</span>`:''}${e.layer&&e.cat.includes('regions')?`<span class="lay">${layerChip(e.layer)}</span>`:''}
     ${thumb(e)}<div class="tx"><div class="code">${codeKo(e.code)}</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}${e.alias?`<small>${e.alias}</small>`:''}</h3><p>${e.sub}</p></div></a>`;
 }
@@ -224,7 +227,7 @@ function entryPage(e){
     : e.img
     ? (e.small
        ? `<figure class="frame" style="max-width:300px;background-color:#f4eedf"><img src="${img(e.img)}" alt="${esc(e.name)}" style="object-fit:contain;height:auto"><figcaption>${e.name}</figcaption></figure>`
-       : `<figure class="frame"><img src="${img(e.img)}" alt="${esc(e.name)}" style="height:auto;max-height:600px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`)
+       : `<figure class="frame${isScr(e)?' scr':''}"><img src="${img(e.img)}" alt="${esc(e.name)}" style="height:auto;max-height:600px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`)
     : `<figure class="frame">${sealed(e.seal||'封',e.sealLabel)}<figcaption>${e.name} — 記錄 待機</figcaption></figure>`;
   const second = (e.scroll&&e.img)?`<figure class="frame" style="margin-top:46px"><img src="${img(e.img)}" alt="${esc(e.name)} 설정" style="height:auto;max-height:560px;object-fit:contain;background:var(--heuk)"><figcaption>${e.name} — 설정 컷</figcaption></figure>`:e.img2?`<figure class="frame" style="margin-top:22px"><img src="${img(e.img2)}" alt="${esc(e.name)} 2" style="height:auto"><figcaption>${e.name} — 설정화</figcaption></figure>`:'';
   if(e.scroll){
