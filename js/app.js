@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204m';
+const IMGV='?v=20261204n';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -407,7 +407,7 @@ function archivePage(h){
     body=`<p class="sec-lead" style="margin-top:22px">게임을 만들며 참고한 자료입니다. 그림을 누르면 크게 볼 수 있습니다.</p>`+
       REF_CATS.map(([hj,n,d])=>{
         const items=REFS.filter(r=>r.cat===n);if(!items.length)return '';
-        return `<section class="ref-c"><h3>${n}<span class="rhj">${hj}</span><small>${d}</small></h3><div class="ref-g">${items.map(r=>`<button type="button" class="refc" data-src="${r.src}${IMGV}" data-cap="${esc(r.title)}"><span class="ri"><img src="${r.src}${IMGV}" alt="${esc(r.title)}" loading="lazy"></span><span class="rt2">${r.title}</span></button>`).join('')}</div></section>`;
+        return `<section class="ref-c"><h3>${n}<span class="rhj">${hj}</span><small>${d}</small></h3><div class="ref-g">${items.map(r=>`<button type="button" class="refc" data-src="${r.src}${IMGV}" data-cap="${esc(r.title)}"><span class="ri"><img src="${r.src}${IMGV}" alt="${esc(r.title)}" loading="lazy"></span></button>`).join('')}</div></section>`;
       }).join('');
   }
   return pageHead(c,'')+`<div class="wrap">${tabs}${body}${chapterNext(c)}</div>`;

@@ -1360,3 +1360,4 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .refc .ri img{width:100%;height:100%;object-fit:cover;display:block}
 .refc .rt2{padding:10px 12px;font-size:14.5px}
 .ref-c{margin-top:34px}
+.refc .ri{border-bottom:0}
