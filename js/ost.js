@@ -11,7 +11,7 @@ const OST=[
   {no:'壹', t:'현륜', h:'玄輪', file:'audio/bgm.mp3', ref:'w-layers',
    d:'설정 기록소의 문이 열릴 때 흐르는 대표곡. (임시 설명)'},
   {no:'貳', t:'신당', h:'神堂', file:'audio/ost02.mp3', ref:'l-sindang',
-   d:'여우가 지은 중심 당집, 결계의 심장이자 여정의 거점. 신목 앞에서 흐르는 쉼터의 곡.'},
+   d:'매구가 지은 중심 당집, 결계의 심장이자 여정의 거점. 신목 앞에서 흐르는 쉼터의 곡.'},
   {no:'參', t:'낙성', h:'落星', file:'audio/ost03.mp3', ref:'l-nakseongwon',
    d:'별똥별과 꽃비가 떨어지는 들판. 첫 보스 수집자가 기다리는 낙성원의 곡.'},
   {no:'肆', t:'흑수나루', h:'黑水', file:'audio/ost04.mp3', ref:'l-heuksu',

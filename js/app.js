@@ -3,14 +3,33 @@
 ===================================================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function rich(t){
+/* 기술 — 현령의 기술 표에서 읽어 와, 본문에 기술 이름이 나오면 누를 수 있게 한다 */
+let SKILLS=null;
+function skills(){
+  if(SKILLS)return SKILLS;SKILLS={};
+  const e=(typeof BY!=='undefined')&&BY['c-hyeonryeong'];
+  (e&&e.body||[]).forEach(b=>{if(b.t==='tb'&&b.head[0]==='기술')b.rows.forEach(([n,inp,d])=>{const [k,h]=n.split(' ');SKILLS[k]={k,h:h||'',inp,d,who:'현령'}})});
+  return SKILLS;
+}
+const SK_RE=/(파문|수막|거둠|흡령|파랑|정수)/g;
+function linkSkills(html){
+  const S=skills();let inA=0;
+  return html.split(/(<[^>]+>)/).map(seg=>{
+    if(seg.startsWith('<')){if(/^<a\b/.test(seg)||/^<button\b/.test(seg))inA++;else if(/^<\/(a|button)>/.test(seg))inA=Math.max(0,inA-1);return seg}
+    return inA?seg:seg.replace(SK_RE,m=>S[m]?`<button type="button" class="skl" data-sk="${m}">${m}</button>`:m);
+  }).join('');
+}
+function rich(t,noSk){
   // allow limited html in meta (span.wait); data is authored here
+  const out=rich0(t);return noSk?out:linkSkills(out);
+}
+function rich0(t){
   return t.replace(/\[\[([^\]|]+)\|([\w-]+)\]\]/g,(m,txt,id)=>{
     const target=(id==='p-story')?'story':id;
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203o';
+const IMGV='?v=20261203q';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -68,7 +87,7 @@ function home(){
       <div class="txt">
         <div class="k">設定 記錄所 · 현륜 설정 기록소</div>
         <h1>극락과 지옥 사이,<br>결계를 깁는 이야기</h1>
-        <p>이승의 위아래를 감싼 하나의 결계에 금이 갔다. 위에서는 극락의 영혼이 꽃비로 떨어지고, 아래에서는 지옥의 영혼이 썩은 줄기로 솟아오른다. 여우 · 호랑이 · 거미 세 가문이 사는 이승에서, 현령은 영혼을 거두어 결계를 복구한다.</p>
+        <p>이승의 위아래를 감싼 하나의 결계에 금이 갔다. 위에서는 극락의 영혼이 꽃비로 떨어지고, 아래에서는 지옥의 영혼이 썩은 줄기로 솟아오른다. 매구 · 산군 · 유라 세 가문이 사는 이승에서, 현령은 영혼을 거두어 결계를 복구한다.</p>
         <div class="btns"><a class="btn" href="#world">기록 열람</a><a class="btn ghost" href="#regions">지역 지도</a></div>
       </div>
       <div class="arch"><img src="${img('sindang')}" alt="신당"><div class="gate">神堂 · 結界의 心臟</div></div>
@@ -161,7 +180,7 @@ function catPage(id){
     const heads=ppl.filter(e=>['c-hyeonryeong','c-sanun','c-spider-head'].includes(e.id));
     body=`<div class="group-t">세 종족 <span class="kr">種族</span></div><div class="feat rfeat">${sc.map(rcard).join('')}</div>
           <div class="group-t">세 가문의 당주 <span class="kr">當主</span></div><div class="list">${heads.map(card).join('')}</div>
-          <p class="sec-lead">신당의 네 여우(청령 · 적령 · 황령 · 백령)는 <a class="ref" href="#r-fox">여우</a> 기록 안에 함께 실려 있습니다.</p>${ot.length?`<div class="group-t">그 외</div><div class="list">${ot.map(card).join('')}</div>`:''}`;
+          <p class="sec-lead">신당의 네 매구(청령 · 적령 · 황령 · 백령)는 <a class="ref" href="#r-fox">매구</a> 기록 안에 함께 실려 있습니다.</p>${ot.length?`<div class="group-t">그 외</div><div class="list">${ot.map(card).join('')}</div>`:''}`;
   } else if(id==='spirits'){
     const gr=[['저승의 영혼',list.filter(e=>e.id.startsWith('s-'))],['길을 막는 자들 · 기밀 機密',list.filter(e=>e.id.startsWith('b-'))]];
     body=gr.map(([t,l],i)=>`<div class="group-t">${t}</div>${i?'<p class="sec-lead">보스 기록은 기밀 문서로 분류되어 그림 없이 문서로만 열람할 수 있습니다.</p>':''}<div class="list">${l.map(card).join('')}</div>`).join('');
@@ -200,7 +219,7 @@ function block(b){
     case 'fold':return `<details class="fold"><summary><span class="ft">${b.title}</span>${b.sum?`<em>${b.sum}</em>`:''}<span class="tg" aria-hidden="true"></span></summary><div class="fold-in">${b.v.map(block).join('')}</div></details>`;
     case 'gear':return `<div class="gear"><div class="gear-im"><img src="${img(b.src)}" alt="법구" loading="lazy"></div><dl>${b.items.map(([n,h,d])=>`<div><dt>${n}${h?`<small>${h}</small>`:''}</dt><dd>${rich(d)}</dd></div>`).join('')}</dl></div>`;
     case 'npc':return `<div class="npc-row">${b.ids.map(id=>BY[id]).filter(Boolean).map(npcCard).join('')}</div>`;
-    case 'tb':return `<div class="tbl-w"><table class="tbl"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'tb':return `<div class="tbl-w"><table class="tbl"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,ci)=>`<td>${rich(c,ci===0&&b.head[0]==='기술')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'mo':return `<figure class="mo-wrap"><div class="mo">${b.items.map(x=>`<figure class="mo-f"><div class="frame"><img class="mo-i" src="${img(x.src)}" alt="${esc(x.tag+' — '+x.cap)}" loading="lazy"></div><small><b>${x.tag}</b>${x.cap}</small></figure>`).join('')}</div>${b.cap?`<small class="mo-cap">${b.cap}</small>`:''}</figure>`;
     case 'im':return `<figure class="fig-wide"><div class="frame"><img src="${img(b.src)}" alt="${esc(b.cap)}"></div><small>${b.cap}</small></figure>`;
   }
@@ -227,8 +246,8 @@ function docBar(e,cat,waiting){
 }
 function relBlock(list){
   if(!list.length)return '';
-  const th=r=>isBoss(r)?`<span class="rt sk">密</span>`:r.img?`<span class="rt"><img src="${img(r.img)}" alt="" loading="lazy"></span>`:`<span class="rt sk">${r.seal||'封'}</span>`;
-  return `<div class="rel"><h4>이어지는 기록</h4><div class="rel-g">${list.map(r=>`<a href="#${r.id}">${th(r)}<span class="rx"><b>${r.name}</b><small>${r.sub}</small></span></a>`).join('')}</div></div>`;
+  const th=r=>{if(isBoss(r))return `<span class="rt sk">密</span>`;const src=r.scroll?img(r.scroll):(CL[r.id]?`img/cut/${CL[r.id].k}_main.jpg${IMGV}" class="cut`:(r.img?img(r.img):''));return src?`<span class="rt"><img src="${src}" alt="" loading="lazy"></span>`:`<span class="rt sk">${r.seal||'封'}</span>`};
+  return `<div class="rel"><h4>이어지는 기록</h4><div class="rel-g">${list.map(r=>`<a href="#${r.id}">${th(r)}<span class="rx"><b>${nm(r).n}</b><small>${r.sub}</small></span></a>`).join('')}</div></div>`;
 }
 function pnBlock(prev,next){
   return `<div class="pn">${prev?`<a href="#${prev.id}"><small>◀ 이전 기록</small>${prev.name}</a>`:'<span class="ph"></span>'}${next?`<a class="nx" href="#${next.id}"><small>다음 기록 ▶</small>${next.name}</a>`:'<span class="ph"></span>'}</div>`;
@@ -300,8 +319,7 @@ function entryPage(e){
       </header>
       <p class="sd-note">이 존재의 모습은 기록소의 결정에 따라 그림으로 남기지 않는다. 아래의 글로만 전한다.</p>
       <table class="meta">${metaRows}</table>
-      <div class="e-body">${redact((e.body||[]).map(block).join(''))}</div>
-      <p class="sd-hint">검게 가린 부분은 마우스를 올리거나 눌러서 볼 수 있다.</p>
+      <div class="e-body">${(e.body||[]).map(block).join('')}</div>
     </div>
     ${relBlock(rel)}
     ${pnBlock(prev,next)}
@@ -424,6 +442,26 @@ function afterRender(h){
 }
 /* lightbox */
 let lbI=0,lbList=[],lbOne=null;
+function openSrc(src,cap){lbOne=1;$('#lbP').style.display=$('#lbN').style.display='none';$('#lbImg').src=src;$('#lbImg').alt=cap||'';$('#lbCap').innerHTML=cap||'';$('#lb').classList.add('on');document.body.style.overflow='hidden'}
+/* 4) 본문의 그림은 눌러서 크게 본다 (카드 링크 안의 그림은 제외) */
+document.addEventListener('click',ev=>{
+  const im=ev.target.closest&&ev.target.closest('#app img');if(!im)return;
+  if(im.closest('a,button,.gal,.mo,.zk.big,.npv,.rt'))return;
+  if(!im.closest('.frame,.gear-im,.fig-wide,.clbox,.zk-paper,.e-body figure'))return;
+  const fig=im.closest('figure');const cap=(fig&&fig.querySelector('figcaption')&&fig.querySelector('figcaption').textContent)||im.alt||'';
+  openSrc(im.currentSrc||im.src,cap);
+});
+/* 6) 기술 창 */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('.skl');
+  const box=document.getElementById('skp');
+  if(!b){if(box&&box.classList.contains('on')&&(ev.target===box||ev.target.closest('.skp-x')))box.classList.remove('on');return}
+  ev.preventDefault();const k=skills()[b.dataset.sk];if(!k)return;
+  box.querySelector('.skp-in').innerHTML=`<button type="button" class="skp-x" aria-label="닫기">✕</button><small>${k.who}의 기술</small><h4>${k.k}${k.h?`<span>${k.h}</span>`:''}</h4><div class="skp-inp">입력 · ${k.inp}</div><p>${rich(k.d,true)}</p><a class="ref" href="#c-hyeonryeong">현령 기록에서 기술 모두 보기 ▸</a>`;
+  box.classList.add('on');box.querySelector('.skp-x').focus({preventScroll:true});
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){const b=document.getElementById('skp');if(b)b.classList.remove('on')}});
+window.addEventListener('hashchange',()=>{const b=document.getElementById('skp');if(b)b.classList.remove('on')});
 function openOne(src,cap){lbOne=1;$('#lbP').style.display=$('#lbN').style.display='none';$('#lbImg').src=img(src);$('#lbImg').alt=cap;$('#lbCap').innerHTML=cap;$('#lb').classList.add('on');document.body.style.overflow='hidden'}
 function lbVisible(){return ART.map((a,i)=>i).filter(i=>{const el=document.querySelector(`.gal .gi[data-i="${i}"]`);return !el||!el.hidden})}
 function openLB(i){lbList=lbVisible();lbI=lbList.indexOf(i);if(lbI<0){lbList=ART.map((a,k)=>k);lbI=i}showLB();$('#lb').classList.add('on');document.body.style.overflow='hidden'}
@@ -751,7 +789,7 @@ window.addEventListener('hashchange',route);
 /* search */
 const idx=E.map(e=>({e,t:[e.name,e.hanja,e.alias,e.sub,e.code,(e.body||[]).map(b=>typeof b.v==='string'?b.v:'').join(' ')].join(' ').replace(/\[\[([^\]|]+)\|[\w-]+\]\]/g,'$1').toLowerCase()}));
 buildGloss().forEach(g=>idx.push({e:{id:'archive',code:'용어집',name:g.t,hanja:g.h},t:(g.t+' '+g.h+' '+g.d).toLowerCase()}));
-OST.forEach(o=>{if(o.t)idx.push({e:{id:'ost',code:'현륜의 소리',name:o.t,hanja:o.h},t:(o.t+' '+o.h+' '+o.d).toLowerCase()})});
+OST.forEach(o=>{if(o.t)idx.push({e:{id:'ost',code:'악장',name:o.t,hanja:o.h},t:(o.t+' '+o.h+' '+o.d).toLowerCase()})});
 const q=$('#q'),res=$('#res');
 q.addEventListener('input',()=>{
   const v=q.value.trim().toLowerCase();
@@ -892,7 +930,7 @@ document.addEventListener('click',ev=>{
   })();
   const script=[
     '이승과 저승을 가르던 문 앞에, 한 사람이 섰다.',
-    '여우도 호랑이도 아닌 자.',
+    '매구도 산군도 아닌 자.',
     '어느 쪽에서도 받아들여지지 못한 자.',
     '이무기가 소원을 들어준다는 소문 하나에, 그는 금단의 주문을 외웠다.',
     '그리고 —　금이 갔다.'
