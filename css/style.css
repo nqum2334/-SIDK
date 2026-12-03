@@ -1169,3 +1169,12 @@ a.ref:hover{background:rgba(155,74,62,.09);color:var(--zhu)}
 .env .b2{left:calc(44% + 58px);top:112px}
 .env .str{left:calc(44% + 22px);top:92px;width:58px;height:42px}
 .lcard.secret.env .tx{padding:0 22px 20px}
+/* 한자 = 한글 낱말에 맞는 한자만 (v12) */
+.gl-g h3 small{font-size:15px;color:var(--ink3);margin-left:10px;letter-spacing:.06em}
+.gl-g h3 span{display:none}
+.br-leaf .sgh{font-family:var(--disp);font-size:15px;color:var(--zhu);letter-spacing:.08em;margin-top:-4px}
+.br-leaf[aria-expanded="true"] .sgh{color:#e3b9a8}
+.gear dt small{font-size:14px;color:var(--ink3);margin-left:8px;font-family:var(--disp)}
+.gear dd{margin-left:0}
+.group-t .kr{font-size:.6em;margin-left:.5em;letter-spacing:.08em}
+.ref-c h3 .rhj{font-family:var(--disp);font-size:15px;color:var(--ink3);margin-left:10px;letter-spacing:.06em}
