@@ -10,12 +10,12 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203h';
+const IMGV='?v=20261203j';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
  '世界觀':'세계관','地域':'지역','種族':'종족','靈魂':'영혼','敍事':'서사','結末':'결말','音樂':'음악','資料':'자료','機密':'기밀'};
-const hk=h=>`${h}<span class="kr">${HJ_KR[h]||''}</span>`;
+const hk=(h,title)=>{const r=HJ_KR[h]||'';return (!r||(title&&title.replace(/\s/g,'').includes(r)))?h:`${h}<span class="kr">${r}</span>`};
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
 /* 게임 화면(도트) 그림 — 나무 창살 액자로 구분 */
@@ -75,7 +75,7 @@ function home(){
 
   <div class="wrap">
   <section class="sec">
-    <div class="sec-h"><span class="no">壹</span><h2>세 개의 세상</h2><span class="en">${hk('三界')}</span></div>
+    <div class="sec-h"><span class="no">壹</span><h2>세 개의 세상</h2><span class="en">${hk('三界','세 개의 세상')}</span></div>
     <div class="layers">
       <div class="band gokrak"><div class="bg" style="background-image:url(${img('gupum2')})"></div><div class="ov"></div>
         <div class="lab"><span class="big">극락</span><span class="hj">極樂</span></div>
@@ -96,7 +96,7 @@ function home(){
   </section>
 
   <section class="sec">
-    <div class="sec-h"><span class="no">貳</span><h2>여정</h2><span class="en">${hk('旅程')}</span></div>
+    <div class="sec-h"><span class="no">貳</span><h2>여정</h2><span class="en">${hk('旅程','여정')}</span></div>
     <div class="route">
       ${route.map(r=>`<a class="node ${r.layer}" href="#${r.id}"><span class="npv" aria-hidden="true"><img src="${img(r.img)}" alt="" loading="lazy"></span><div class="dot"><span>${NUM[r.order-1]}</span></div><b>${r.name}</b><small>${r.hanja||''}</small></a>`).join('')}
       <a class="node hidden jiok" href="#${mugan.id}"><span class="npv" aria-hidden="true"><img src="${img(mugan.img)}" alt="" loading="lazy"></span><div class="dot"><span>隱</span></div><b>${mugan.name}</b><small>${mugan.hanja} · 히든</small></a>
@@ -104,21 +104,21 @@ function home(){
   </section>
 
   <section class="sec">
-    <div class="sec-h"><span class="no">參</span><h2>결계의 침식</h2><span class="en">${hk('浸蝕')}</span></div>
+    <div class="sec-h"><span class="no">參</span><h2>결계의 침식</h2><span class="en">${hk('浸蝕','결계의 침식')}</span></div>
     <div class="erosion">
       ${ero.map((r,i)=>`<a class="ero-card e${i+1}" href="#${r.id}"><span class="crack" aria-hidden="true"></span><div class="im"><img src="${img(r.img)}" alt="${r.name}"></div><div class="tx"><div class="st">${eroLbl[i]}</div><h3>${r.name} <small style="font-size:13px;color:var(--ink3)">${r.hanja}</small></h3><p>${eroTxt[i]}</p><div class="gauge ${i===2?'g3':''}">${[0,1,2].map(j=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div></div></a>`).join('')}
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-h"><span class="no">肆</span><h2>종족</h2><span class="en">${hk('三族')}</span></div>
+    <div class="sec-h"><span class="no">肆</span><h2>종족</h2><span class="en">${hk('三族','종족')}</span></div>
     <div class="feat rfeat">
       ${feats.map(rcard).join('')}
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-h"><span class="no">伍</span><h2>기록 분류</h2><span class="en">${hk('分類')}</span></div>
+    <div class="sec-h"><span class="no">伍</span><h2>기록 분류</h2><span class="en">${hk('分類','기록 분류')}</span></div>
     <p class="sec-lead">아래 여덟 갈래의 기록은 장(章) 순서대로 이어져 있습니다. 어느 곳에서 시작해도 끝에서 다음 장으로 넘어갈 수 있습니다.</p>
     <div class="cat-grid">
       ${CATS.map(c=>`<a class="cat book" href="#${c.id}"><span class="bind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="slip${c.n.length>4?' long':''}"><b>${c.n}</b><small>${c.e}</small></span><div class="cv"><div class="n">第${NUM[CATS.indexOf(c)]}章</div><p>${c.d}</p><span class="cnt">${count(c.id)}</span></div><span class="hj" aria-hidden="true">${c.h}</span></a>`).join('')}
@@ -137,10 +137,10 @@ const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖'];
 const CLOUD_IN='<g filter="url(#inkrough)"><path class="w1" d="M10 44 C0 34 12 22 26 27 C28 12 50 8 58 20 C68 10 90 14 88 30 C104 26 114 40 98 46 Z"/><path class="w2" d="M26 44 C20 38 28 31 36 34 C38 26 52 24 57 32 C66 28 76 34 70 42 Z"/><path class="w1" d="M96 48 C90 42 98 36 106 39 C108 31 122 30 126 37 C134 34 144 40 138 47 Z"/><path class="w2" d="M108 47 C106 43 112 41 116 43 C118 39 126 40 127 45 Z"/><path class="st" d="M30 40 C34 33 44 33 46 39 C47 44 40 46 38 42"/><path class="st" d="M62 36 C66 30 74 31 75 37"/><path class="st" d="M108 44 C111 39 118 40 119 44"/><path class="ms" d="M4 52 C40 49 70 54 110 51 C130 50 150 53 166 51"/><path class="ms" d="M30 55 C60 53 90 56 130 54"/></g>';
 const CLOUD='<svg class="cloudline" viewBox="0 0 170 58" aria-hidden="true">'+CLOUD_IN+'</svg>';
 function pageHead(c,extra=''){
-  return `<div class="page-h"><div class="in"><div class="chno" aria-hidden="true"><span>第</span><b>${NUM[CATS.indexOf(c)]}</b><span>章</span></div>${CLOUD}<div class="bighj" aria-hidden="true">${c.h}</div><div class="crumb"><a href="#home">홈</a> › ${c.n}</div><h1>${c.n}<small>${hk(c.e)}</small></h1><p>${c.d}</p>${extra}</div></div>`;
+  return `<div class="page-h"><div class="in"><div class="chno" aria-hidden="true"><span>第</span><b>${NUM[CATS.indexOf(c)]}</b><span>章</span></div>${CLOUD}<div class="bighj" aria-hidden="true">${c.h}</div><div class="crumb"><a href="#home">홈</a> › ${c.n}</div><h1>${c.n}<small>${hk(c.e,c.n)}</small></h1><p>${c.d}</p>${extra}</div></div>`;
 }
 function card(e){
-  if(isBoss(e))return `<a class="lcard secret env" href="#${e.id}" aria-label="${esc(e.name)} — 기밀 문서"><svg class="envsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="eb" points="0,100 50,50 100,100"/><polyline class="es" points="0,0 47,53"/><polyline class="es" points="100,0 53,53"/><polygon class="ef" points="0,0 100,0 100,5 50,29 0,5"/></svg><span class="btn1" aria-hidden="true"></span><span class="btn2" aria-hidden="true"></span><svg class="string" viewBox="0 0 70 130" aria-hidden="true"><path d="M21 20 A14 14 0 0 1 49 20 L21 66 A14 14 0 0 0 49 66 L21 20 M49 66 C 58 80, 46 88, 52 100" fill="none" stroke="#f3ecda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="stampk" aria-hidden="true">機密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}</h3><p class="hid" aria-hidden="true">${e.sub.replace(/[^\s—·,.]/g,'■')}</p><div class="open">끈을 풀고 열람 ▸</div></div></a>`;
+  if(isBoss(e))return `<a class="lcard secret env" href="#${e.id}" aria-label="${esc(e.name)} — 기밀 문서"><span class="fl" aria-hidden="true"></span><span class="bt b1" aria-hidden="true"></span><span class="bt b2" aria-hidden="true"></span><svg class="str" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C 10 55, 55 95, 100 100 M0 0 C 45 5, 90 45, 100 100 M100 100 C 112 112, 96 128, 108 150" fill="none" stroke="#d9cdb2" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><span class="stampk" aria-hidden="true">機密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}</h3><p class="hid" aria-hidden="true">${e.sub.replace(/[^\s—·,.]/g,'■')}</p><div class="open">끈을 풀고 열람 ▸</div></div></a>`;
   return `<a class="lcard${isScr(e)?' scr':''}" href="#${e.id}">
     ${e.order?`<span class="ord">${e.order}</span>`:''}
     ${thumb(e)}<div class="tx"><div class="code">${codeKo(e.code)}${e.layer&&e.cat.includes('regions')?` ${layerChip(e.layer)}`:''}</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}${e.alias?`<small>${e.alias}</small>`:''}</h3><p>${e.sub}</p></div></a>`;
