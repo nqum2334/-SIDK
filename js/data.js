@@ -38,7 +38,7 @@ const E=[
   Q('「놓아야 오른다」 — 이 세계의 가장 오래된 이치.'),
  ],rel:['w-barrier','s-gokrak','s-jiok','w-end']},
 
-{id:'w-barrier',cat:['world'],code:'HR-W-002',name:'결계',hanja:'結界',sub:'이승의 위아래를 감싸며 문(門)을 지키는 하나의 결계',layer:'iseung',img:null,seal:'結',sealLabel:'이미지 대기',
+{id:'w-barrier',cat:['world'],code:'HR-W-002',name:'결계',hanja:'結界',sub:'이승의 위아래를 감싸며 문(門)을 지키는 하나의 결계',layer:'iseung',img:'w_barrier',
  meta:[['범위','이승의 위와 아래 전체'],['역할','저승의 영혼이 이승에 닿지 못하게 막는다'],['수호','[[매구|r-fox]]'],['중심','[[신당|l-sindang]]의 [[신목|w-tree]]']],
  body:[
   P('결계는 이승의 위아래를 감싸며 문(門)을 지키는 하나의 결계다. 평소에는 저승의 영혼이 이승에 닿지 못한다. 이 결계를 지키는 것은 매구다.'),
@@ -71,7 +71,7 @@ const E=[
   UL(['**초반 · [[낙성원|l-nakseongwon]]** — 꽃비와 저승의 기운이 아직 따로 보인다.','**중반 · [[사궁|l-sagung]] 부근** — 극락의 꽃과 썩은 줄기가 같은 자리에 핀다.','**후반 · [[구품연지|l-gupum]]** — 연꽃밭 전체를 썩은 줄기가 뒤덮는다. 가장 아름다운 곳이 가장 위험한 곳이 된다.']),
  ],rel:['w-barrier','w-cause','l-gupum','l-nakseongwon']},
 
-{id:'w-cause',cat:['world'],code:'HR-W-006',name:'종말의 이유',hanja:'',sub:'소원을 믿은 자들의 금단의 주술',layer:'iseung',img:null,seal:'彼',sealLabel:'서장 · 이미지 대기',
+{id:'w-cause',cat:['world'],code:'HR-W-006',name:'종말의 이유',hanja:'',sub:'소원을 믿은 자들의 금단의 주술',layer:'iseung',img:'w_cause',
  meta:[['원인','금단의 주술로 이무기의 영혼을 불러내려 함'],['실행자','[[돌연변이|r-mutant]]'],['결과','결계에 큰 결함 — 저승의 영혼이 이승으로'],['게임 내','서장']],
  body:[
   P('매구와 산군이 섞인 돌연변이 종족은 차별과 박해에서 벗어나고자 했다. 이무기가 소원을 들어준다는 소문을 믿은 그들은 금단의 주술로 이무기의 영혼을 불러오려 했고, 그 과정에서 저승과 이승을 가르던 결계에 큰 결함을 냈다.'),
@@ -437,6 +437,7 @@ function buildGloss(){
 const CHO=['ㄱ','ㄱ','ㄴ','ㄷ','ㄷ','ㄹ','ㅁ','ㅂ','ㅂ','ㅅ','ㅅ','ㅇ','ㅈ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const initial=s=>{const c=s.charCodeAt(0);return (c>=0xAC00&&c<=0xD7A3)?CHO[Math.floor((c-0xAC00)/588)]:'기타'};
 const ART=[
+ {s:'w_barrier',c:'결계',g:'세계관',id:'w-barrier'},{s:'w_repair',c:'결계 복구',g:'세계관',id:'w-repair'},{s:'w_cause',c:'종말의 이유',g:'세계관',id:'w-cause'},
  {s:'sindang',c:'신당',g:'지역',id:'l-sindang'},{s:'nakseongwon',c:'낙성원',g:'지역',id:'l-nakseongwon'},
  {s:'heuksu',c:'흑수 나루',g:'지역',id:'l-heuksu'},{s:'heoul',c:'허울 공방',g:'지역',id:'l-heoul'},
  {s:'cheolsan',c:'철산',g:'지역',id:'l-cheolsan'},{s:'sagung',c:'사궁',g:'지역',id:'l-sagung'},
