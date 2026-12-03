@@ -1351,3 +1351,4 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .hero .vt.fu::after{inset:22px!important}
 @media(max-width:600px){.hero .vt.fu{padding:44px 38px!important}.hero .vt.fu::after{inset:16px!important}}
 .hero .vt.fu{padding:46px 52px 78px!important}@media(max-width:600px){.hero .vt.fu{padding:34px 38px 54px!important}}
+.npc .im img{object-fit:contain}
