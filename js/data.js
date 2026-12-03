@@ -449,5 +449,21 @@ const ART=[
  {s:'npc_hwang',c:'황령',g:'신당의 매구',id:'c-hwang'},{s:'npc_baek',c:'백령',g:'신당의 매구',id:'c-baek'},
  {s:'maegu_items',c:'매구의 법구 — 부채 · 비단 주머니',g:'법구',id:'c-hyeonryeong'},{s:'sanun_items',c:'산운의 법구 — 월도 · 두루마리',g:'법구',id:'c-sanun'}
 ];
-const REF_CATS=[['雰圍氣','분위기','색감 · 톤 · 연출'],['建築 · 空間','건축 · 공간','당집 · 궁전 · 공방 · 연못'],['衣裳 · 服飾','의상 · 복식','한복 · 갓 · 가면 · 법구'],['自然 · 植物','자연 · 식물','연꽃 · 신목 · 썩은 줄기'],['紋樣 · 象徵','문양 · 상징','단청 · 부적 · 매듭'],['其他','기타','']];
-const REFS=[]; // 예: {cat:'건축 · 공간', src:'img/ref/xxx.jpg', title:'제목', from:'출처'}
+const REF_CATS=[['畵風','그림체 · 화풍','선 · 채색 · 족자'],['雰圍氣','배경 · 분위기','산수 · 공간 · 연출'],['人物 · 衣裳','인물 · 의상','가면 · 모자 · 무구'],['色 · 紋樣','색 · 문양','팔레트 · 오방색']];
+const REFS=[
+ {cat:'그림체 · 화풍',src:'img/ref/art1.jpg',title:'그림체'},
+ {cat:'그림체 · 화풍',src:'img/ref/art2.jpg',title:'인물 스타일'},
+ {cat:'그림체 · 화풍',src:'img/ref/art3.jpg',title:'족자 그림'},
+ {cat:'배경 · 분위기',src:'img/ref/bg1.jpg',title:'수묵 산수 배경'},
+ {cat:'배경 · 분위기',src:'img/ref/bg2.jpg',title:'배경 스타일'},
+ {cat:'배경 · 분위기',src:'img/ref/mood1.jpg',title:'분위기 — 굿판'},
+ {cat:'배경 · 분위기',src:'img/ref/mood2.jpg',title:'분위기 — 구름 문양'},
+ {cat:'인물 · 의상',src:'img/ref/hr_mask.jpg',title:'현령 가면'},
+ {cat:'인물 · 의상',src:'img/ref/sn_mask.jpg',title:'산군 가면'},
+ {cat:'인물 · 의상',src:'img/ref/sn_style.jpg',title:'산군 스타일'},
+ {cat:'인물 · 의상',src:'img/ref/sn_weapon.jpg',title:'산군 무기 — 월도'},
+ {cat:'인물 · 의상',src:'img/ref/yr_hat1.jpg',title:'유라 모자'},
+ {cat:'인물 · 의상',src:'img/ref/yr_hat2.jpg',title:'유라 모자 — 장식'},
+ {cat:'색 · 문양',src:'img/ref/pal1.jpg',title:'색 팔레트'},
+ {cat:'색 · 문양',src:'img/ref/pal2.jpg',title:'오방정색 · 오방간색'}
+];

@@ -1352,3 +1352,11 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 @media(max-width:600px){.hero .vt.fu{padding:44px 38px!important}.hero .vt.fu::after{inset:16px!important}}
 .hero .vt.fu{padding:46px 52px 78px!important}@media(max-width:600px){.hero .vt.fu{padding:34px 38px 54px!important}}
 .npc .im img{object-fit:contain}
+/* 참고 자료 */
+.ref-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.refc{display:flex;flex-direction:column;padding:0;border:1px solid var(--line2);background:#f4eedf;cursor:zoom-in;font:inherit;color:inherit;text-align:left;transition:.2s}
+.refc:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(60,45,25,.14)}
+.refc .ri{display:block;aspect-ratio:1/1;overflow:hidden;background:#e7dfcb;border-bottom:1px solid var(--line)}
+.refc .ri img{width:100%;height:100%;object-fit:cover;display:block}
+.refc .rt2{padding:10px 12px;font-size:14.5px}
+.ref-c{margin-top:34px}

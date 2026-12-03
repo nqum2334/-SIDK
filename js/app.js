@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204k';
+const IMGV='?v=20261204l';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -404,11 +404,10 @@ function archivePage(h){
     <div class="gal">${ART.map((a,i)=>`<button class="gi" data-i="${i}" data-g="${a.g}" aria-label="${esc(a.c)} 확대"><img src="${img(a.s)}" alt="${esc(a.c)}" loading="lazy"><div class="cap"><span>${a.c}</span><i>${a.g}</i></div></button>`).join('')}</div>
     <p class="sec-lead">그림을 누르면 크게 볼 수 있습니다. 좌우 방향키로 넘기고 Esc 키로 닫습니다.</p>`;
   } else {
-    body=`<div class="intro-box" style="margin-top:22px"><b>참고 자료함.</b> 아직 비어 있습니다. 게임 제작에 참고한 자료를 모아 둘 칸만 먼저 마련해 두었습니다.</div>`+
+    body=`<p class="sec-lead" style="margin-top:22px">게임을 만들며 참고한 자료입니다. 그림을 누르면 크게 볼 수 있습니다.</p>`+
       REF_CATS.map(([hj,n,d])=>{
-        const items=REFS.filter(r=>r.cat===n||r.cat===(n+(d?'':'')));
-        const cells=items.length?items.map(r=>`<a class="refc" href="${r.src}" target="_blank" rel="noopener"><img src="${r.src}" alt="${esc(r.title||'')}"><div>${r.title||''}${r.from?`<br><small style="color:var(--ink3)">${r.from}</small>`:''}</div></a>`).join(''):[1,2,3,4].map(()=>`<div class="slot"><b>空</b>자료 대기</div>`).join('');
-        return `<section class="ref-c"><h3>${n}<span class="rhj">${hj}</span><small>${d}</small></h3><div class="ref-g">${cells}</div></section>`;
+        const items=REFS.filter(r=>r.cat===n);if(!items.length)return '';
+        return `<section class="ref-c"><h3>${n}<span class="rhj">${hj}</span><small>${d}</small></h3><div class="ref-g">${items.map(r=>`<button type="button" class="refc" data-src="${r.src}${IMGV}" data-cap="${esc(r.title)}"><span class="ri"><img src="${r.src}${IMGV}" alt="${esc(r.title)}" loading="lazy"></span><span class="rt2">${r.title}</span></button>`).join('')}</div></section>`;
       }).join('');
   }
   return pageHead(c,'')+`<div class="wrap">${tabs}${body}${chapterNext(c)}</div>`;
@@ -432,6 +431,7 @@ function afterRender(h){
     q.addEventListener('input',apply);
     document.querySelectorAll('.gl-chips button').forEach(bt=>bt.addEventListener('click',()=>{tag=bt.dataset.t;document.querySelectorAll('.gl-chips button').forEach(x=>x.classList.toggle('on',x===bt));apply()}));
   }
+  if(h==='archive-ref')document.querySelectorAll('.refc').forEach(b=>b.addEventListener('click',()=>openSrc(b.dataset.src,b.dataset.cap)));
   if(h==='archive-art'){
     document.querySelectorAll('.gal-f button').forEach(b=>b.addEventListener('click',()=>{
       document.querySelectorAll('.gal-f button').forEach(x=>x.classList.toggle('on',x===b));
