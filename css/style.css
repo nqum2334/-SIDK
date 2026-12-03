@@ -1346,3 +1346,8 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .hero .vt.fu{box-shadow:none!important;background-image:none!important;background-color:#a3232b}
 .hero .vt.fu::before{display:none}
 .hero .vt.fu span{background:none;-webkit-text-fill-color:#d6b25e;color:#d6b25e;text-shadow:none}
+/* 玄輪 부적 가운데 정렬: 테두리·글자 여백 상하좌우 동일 */
+.hero .vt.fu{padding:62px 52px!important}
+.hero .vt.fu::after{inset:22px!important}
+@media(max-width:600px){.hero .vt.fu{padding:44px 38px!important}.hero .vt.fu::after{inset:16px!important}}
+.hero .vt.fu{padding:46px 52px 78px!important}@media(max-width:600px){.hero .vt.fu{padding:34px 38px 54px!important}}
