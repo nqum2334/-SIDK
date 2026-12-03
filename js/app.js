@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204d';
+const IMGV='?v=20261204e';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -111,7 +111,7 @@ function home(){
       <div class="band jiok"><div class="bg" style="background-image:url(${img('cheolsan')})"></div><div class="ov"></div>
         <div class="lab"><span class="big">지옥</span><span class="hj">地獄</span></div>
         <div class="body"><div class="bmeta"><span class="soul"><i style="background:#2f5a47"></i>영혼 · 흑록색</span><span class="seal">저승</span></div>
-          <p>미련과 원한에 붙잡힌 영혼이 가는 곳. 쓰레기장 같은 역할.</p><div class="rchips">${chips('jiok')}</div></div></div>
+          <p>미련과 원한에 붙잡힌 영혼이 가는 곳. 쓰레기장 같은 곳.</p><div class="rchips">${chips('jiok')}</div></div></div>
     </div>
     <p class="layers-note">극락과 지옥은 반대편이 아니라 같은 저승의 두 면이다. 미련을 놓은 영혼만이 위로 오른다 — 이 세계에서 가장 오래된 이치, 「놓아야 오른다」. <a class="ref" href="#w-layers">자세히 보기</a></p>
   </section>
@@ -193,7 +193,7 @@ function catPage(id){
     body=`<div class="list">${list.map(card).join('')}</div>`;
   }
   if(id==='endings'){
-    extra=`<div class="intro-box" style="margin-top:22px"><b>갈림길.</b> 승천문에서 이무기 영혼체를 어떻게 하느냐에 따라 결말이 세 갈래로 갈린다. 이무기 안에는 현령의 친우의 영혼이 깃들어 있으므로, 어느 선택이든 친우를 향한 현령의 선택과 이어진다.</div>`;
+    extra=`<div class="intro-box" style="margin-top:22px"><b>갈림길.</b> 승천문에서 이무기 영혼체를 어떻게 하느냐에 따라 결말이 세 갈래로 갈린다. 이무기 안에는 현령 친우의 영혼이 깃들어 있으므로, 어느 선택이든 친우를 향한 현령의 선택과 이어진다.</div>`;
   }
   return pageHead(c,'')+`<div class="wrap">${(id==='regions'||id==='endings')?extra:''}${id==='world'?worldTop():''}${body}${chapterNext(c)}</div>`;
 }
@@ -519,7 +519,7 @@ function ostInit(){
   function paintRow(i){
     const r=rows[i];if(!r||!$i('odu'+i))return;
     r.classList.toggle('off',bad.has(i));
-    $i('odu'+i).textContent=bad.has(i)?'音源 대기':fmt(dur[i]);
+    $i('odu'+i).textContent=bad.has(i)?'음원 대기':fmt(dur[i]);
   }
   function show(){
     if(!$i('ostNo'))return;   // 다른 페이지로 이동한 뒤 늦게 도착한 이벤트 무시
@@ -530,7 +530,7 @@ function ostInit(){
     $i('ostD').innerHTML=o.d?esc(o.d):'<span class="wait">기록 대기</span>';
     rows.forEach((r,i)=>{r.classList.toggle('on',i===cur);if(i===cur)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current')});
     $i('ostPlay').disabled=bad.has(cur);
-    $i('ostDur').textContent=bad.has(cur)?'音源 대기':fmt(dur[cur]);
+    $i('ostDur').textContent=bad.has(cur)?'음원 대기':fmt(dur[cur]);
     $i('ostCur').textContent='0:00';$i('ostSeek').value=0;
   }
   function load(i,play){

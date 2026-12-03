@@ -1323,3 +1323,22 @@ main::before{transform:none;opacity:.7;background-position:center top;
 .hero .vt.fu{padding:66px 52px 58px;font-size:clamp(96px,12.5vw,176px)}
 .skl{color:var(--zhu);background:none;border:0;padding:0;font-weight:600}.skl:hover,.skl:focus-visible{background:none;text-decoration:underline;text-underline-offset:3px}
 .chip{border:0;background:none;padding:0;gap:5px}.chip i{border:0;border-radius:50%;width:8px;height:8px}.seal{background:none;border:0;color:#e9a08f;padding:0;font-weight:600}
+
+/* 가독성 정리 (12/4) */
+:root{--ink3:#57503f}
+body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.e-body p,.e-body li{font-size:17px;line-height:1.9;letter-spacing:-.003em}
+.e-body li{margin-bottom:4px}
+.e-body h2,.e-body h3{line-height:1.35;letter-spacing:.02em}
+.e-body .tbl td{font-size:15.5px;line-height:1.75}
+.meta td{line-height:1.7}
+.chip{font-size:13px}
+.lcard p,.rcard p{font-size:15px;line-height:1.65;color:var(--ink2)}
+.crumb{font-size:14px}
+.fold em{font-size:14.5px;color:var(--ink2)}
+.mo-cap,.fig-wide small,.frame figcaption{font-size:13px}
+.rel-g small{font-size:13.5px}
+.sec-lead,.layers-note{color:var(--ink2);line-height:1.75}
+.intro-box{line-height:1.85}
+.e-title .sub{color:var(--ink2)}
+@media(max-width:700px){.e-body p,.e-body li{font-size:16px;line-height:1.85}.e-body .tbl td{font-size:14.5px}}
