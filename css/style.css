@@ -1291,3 +1291,17 @@ main::before{transform:none;opacity:.7;background-position:center top;
 .cat.book .cnt{position:static;margin:0;align-self:flex-start;font-size:12px;letter-spacing:.06em}
 .cat.book:focus-visible{outline:2px solid #c9a24a;outline-offset:3px}
 .cat.book p{word-break:keep-all}
+
+/* 玄輪 부적 — 괴황지(누런 종이)에 경면주사(붉은 먹)로 쓴 부적. 눈에 너무 띄지 않게 바랜 색 */
+.hero .vt.fu{background-color:#d8bb72;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .05  0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.015 .1' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .35  0 0 0 0 .1  0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 40%,rgba(255,240,190,.35),transparent 70%),linear-gradient(180deg,rgba(120,80,20,.08),rgba(120,80,20,.18));
+  background-blend-mode:multiply,multiply,normal,normal;color:#a52a1c;padding:46px 26px 70px;
+  box-shadow:5px 6px 0 rgba(28,27,24,.55),0 10px 24px rgba(80,55,15,.18);
+  clip-path:polygon(0 .8%,6% 0,46% .5%,78% 0,100% 1%,99.3% 24%,100% 58%,99.2% 100%,64% 99.4%,30% 100%,.7% 99.2%,0 66%,.6% 30%);position:relative}
+.hero .vt.fu::after{inset:9px;border:2px solid rgba(165,42,28,.75);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(165,42,28,.5)}
+.hero .vt.fu span{opacity:.92;text-shadow:0 0 1px rgba(165,42,28,.6);filter:url(#none);font-weight:400}
+.hero .vt.fu .fu-top{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--disp);font-size:18px;letter-spacing:.4em;padding-left:.4em;color:#a52a1c;opacity:.85;white-space:nowrap}
+.hero .vt.fu .fu-scr{position:absolute;left:22%;right:22%;bottom:16px;height:44px;width:56%;fill:none;stroke:#a52a1c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8;vector-effect:non-scaling-stroke}
+.hero .vt.fu .fu-scr path{vector-effect:non-scaling-stroke}
+.hero .vt.fu .fu-seal{position:absolute;right:16px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-weight:400;font-family:var(--disp);font-size:12px;letter-spacing:.2em;color:#a52a1c;opacity:.55}
+@media(max-width:600px){.hero .vt.fu{padding:40px 30px 56px}.hero .vt.fu .fu-seal{display:none}}
+.hero .vt.fu{background-color:#dfc684;padding-bottom:84px}.hero .vt.fu .fu-scr{left:32%;right:32%;width:36%;height:58px;bottom:18px}

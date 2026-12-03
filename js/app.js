@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203x';
+const IMGV='?v=20261203z';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -83,7 +83,7 @@ function home(){
   <section class="hero">
     <svg class="cloud" style="right:-40px;bottom:-26px;width:560px" viewBox="0 0 170 58" aria-hidden="true">${CLOUD_IN}</svg>
     <div class="hero-in">
-      <div class="vt" aria-hidden="true"><span>玄</span><span>輪</span></div>
+      <div class="vt fu" aria-hidden="true"><i class="fu-top">勅令</i><span>玄</span><span>輪</span><svg class="fu-scr" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 2 V14 M50 14 C 30 14, 22 26, 38 30 C 52 34, 64 22, 50 18 M50 30 V40 M28 44 H72 M34 44 C 30 52, 40 56, 44 50 M66 44 C 70 52, 60 56, 56 50 M50 40 C 46 48, 54 52, 50 58"/></svg><b class="fu-seal">急急如律令</b></div>
       <div class="txt">
         <div class="k">設定 記錄所 · 현륜 설정 기록소</div>
         <h1>극락과 지옥 사이,<br>결계를 깁는 서사</h1>
