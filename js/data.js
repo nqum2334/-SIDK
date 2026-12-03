@@ -7,11 +7,11 @@ const LAY={
   jiok:{n:'지옥',h:'地獄',c:'#1d3a2f',soul:'흑록색'}
 };
 const CATS=[
-  {id:'world',n:'세계관',h:'世界',e:'世界觀',d:'세 개의 층, 결계, 신목, 종말의 이유'},
+  {id:'world',n:'세계관',h:'世界',e:'世界觀',d:'세 개의 세상, 결계, 신목, 종말의 이유'},
   {id:'regions',n:'지역',h:'地',e:'地域',d:'신당에서 승천문까지, 아홉 개의 땅'},
   {id:'races',n:'종족',h:'族',e:'種族',d:'여우 · 호랑이 · 거미, 세 가문의 당주와 신당의 여우들, 그리고 돌연변이'},
   {id:'spirits',n:'영혼 · 보스',h:'魂',e:'靈魂',d:'극락 영혼, 지옥 영혼, 길을 막는 자들'},
-  {id:'story',n:'스토리',h:'傳',e:'敍事',d:'프롤로그부터 엔딩 분기까지'},
+  {id:'story',n:'이야기',h:'傳',e:'敍事',d:'프롤로그부터 엔딩 분기까지'},
   {id:'endings',n:'엔딩',h:'結',e:'結末',d:'이무기를 어떻게 할 것인가'},
   {id:'ost',n:'음악집',h:'音',e:'音樂',d:'현륜의 소리 — 곡마다 남긴 짧은 기록'},
   {id:'archive',n:'자료실',h:'庫',e:'資料',d:'낱말 풀이 · 그림 자료 · 참고 자료'}
@@ -25,7 +25,7 @@ const P=v=>({t:'p',v}), H=v=>({t:'h',v}), UL=v=>({t:'ul',v}), Q=v=>({t:'q',v}),
 
 const E=[
 /* ================= 세계관 ================= */
-{id:'w-layers',cat:['world'],code:'HR-W-001',name:'세 개의 층',hanja:'',sub:'극락 · 이승 · 지옥 — 위에서 아래로 이어지는 수직 세계',layer:'iseung',img:'w_layers',
+{id:'w-layers',cat:['world'],code:'HR-W-001',name:'세 개의 세상',hanja:'三界',sub:'극락 · 이승 · 지옥 — 위에서 아래로 이어지는 수직 세계',layer:'iseung',img:'w_layers',
  meta:[['구조','상단 극락 / 중단 이승 / 하단 지옥'],['공통점','극락과 지옥은 모두 [[저승|w-layers]]에 속한다'],['원칙','영혼은 억지로 흐르게 해서는 안 된다']],
  body:[
   P('세계는 위에서부터 극락, 이승, 지옥의 세 층으로 나뉜다. 극락과 지옥은 성질이 서로 다르지만 둘 다 저승이라는 같은 뿌리를 가진다. 반대편에 놓인 두 세계가 아니라, **같은 저승의 두 면**이다.'),
@@ -79,7 +79,7 @@ const E=[
  ],rel:['r-mutant','b-imugi','w-barrier','p-story']},
 
 /* ================= 종족 ================= */
-{id:'r-fox',cat:['races'],scroll:'scroll_fox',zk:'狐',code:'HR-R-001',name:'여우',hanja:'',alias:'매구',sub:'주술사 — 신당을 지은 결계의 수호자',layer:'iseung',img:'hyeonryeong',imgPos:'12% 40%',ptr:true,
+{id:'r-fox',cat:['races'],scroll:'scroll_fox',zk:'狐',code:'HR-R-001',name:'여우',hanja:'魅坵',alias:'매구',sub:'주술사 — 신당을 지은 결계의 수호자',layer:'iseung',img:'hyeonryeong',imgPos:'12% 40%',ptr:true,
  meta:[['호칭','매구'],['역할','주술사'],['거점','[[신당|l-sindang]]'],['당주','[[현령|c-hyeonryeong]]'],['특징','꼬리 수 = 연륜과 영력의 성취']],
  body:[
   P('여우 종족은 중심 전각인 신당을 지었고, 신당은 결계의 심장이다. 주인공의 종족이며, 직접 움직이는 입장이다. 그 밖의 여우들은 신당에 머물며 결계가 무너지지 않도록 계속 보수한다.'),
@@ -96,10 +96,10 @@ const E=[
   P('호랑이 종족은 퇴마사다. 지옥 영혼은 거침없이 베지만, 극락 영혼 앞에서는 망설인다. 퇴마사는 다른 존재를 해치는 영혼만 퇴마하는데, 극락 영혼은 누구도 해치지 않기 때문이다.'),
   H('외형'),
   UL(['작은 호랑이 귀와 줄무늬가 섞인 꼬리를 지닌 인간형 외관.','호랑이의 줄무늬와 山 문양이 어우러진 반가면.','엽전과 매듭 장식이 달린 넓은 갓.']),
-  P('이 망설임은 스토리 중반 [[사궁|l-sagung]]에서 처음 모습을 드러낸다.'),
+  P('이 망설임은 이야기 중반 [[사궁|l-sagung]]에서 처음 모습을 드러낸다.'),
  ],rel:['c-sanun','s-gokrak','s-jiok','r-fox']},
 
-{id:'r-spider',cat:['races'],scroll:'scroll_spider',zk:'蛛',code:'HR-R-003',name:'거미',hanja:'',alias:'유라',sub:'인형술사 — 영혼을 붙잡는 줄',layer:'iseung',img:'yura',imgPos:'15% 45%',ptr:true,
+{id:'r-spider',cat:['races'],scroll:'scroll_spider',zk:'蛛',code:'HR-R-003',name:'거미',hanja:'紐羅',alias:'유라',sub:'인형술사 — 영혼을 붙잡는 줄',layer:'iseung',img:'yura',imgPos:'15% 45%',ptr:true,
  meta:[['호칭','유라'],['역할','인형술사'],['당주','[[이름 미정|c-spider-head]]'],['관련 지역','[[사궁|l-sagung]], [[허울 공방|l-heoul]]']],
  body:[
   P('거미 종족은 인형술사다. 영혼을 인형에 붙잡아 이승에 떠돌게 한다. 이는 극락행을 막고 지옥을 만드는 일이지만, 거미는 이를 모른다.'),
@@ -224,7 +224,7 @@ const E=[
   ]),
  ],rel:['r-tiger','c-hyeonryeong','s-gokrak','l-sagung']},
 
-{id:'c-spider-head',cat:['characters'],code:'HR-C-003',name:'거미의 당주',hanja:'',alias:'초주',sub:'유라 가문을 이끄는 영물',layer:'iseung',img:'yura',
+{id:'c-spider-head',cat:['characters'],code:'HR-C-003',name:'초주',hanja:'招蛛',alias:'',sub:'거미의 당주 — 유라 가문을 이끄는 영물',layer:'iseung',img:'yura',
  meta:[['이름','초주'],['종족','[[거미(유라)|r-spider]]'],['성별 · 나이','<span class="wait">기록 대기</span>'],['직책','유라 가문의 당주'],['법구','가위, 방울, 붉은 문양의 책']],
  body:[
   P('유라 가문의 당주 초주. 상세 설정은 아직 기록되지 않았다. 갓 아래로 거미의 다리가 뻗어 나온 모습이며, 가위와 방울, 붉은 문양의 책을 법구로 쓴다.'),
@@ -322,7 +322,7 @@ const E=[
 {id:'l-heuksu',cat:['regions'],code:'HR-L-003',name:'흑수 나루',hanja:'黑水',sub:'칠흑 같은 어둠 속, 썩은 뿌리로 덮인 쓰레기장의 입구',layer:'jiok',img:'heuksu',order:3,
  meta:[['층','지옥'],['진행','3'],['출현','첫 [[지옥 영혼|s-jiok]]들 / 하층 입구']],
  body:[P('칠흑 같은 어둠 속에서 썩은 줄기와 뿌리가 물가를 뒤덮은 쓰레기장의 입구. 고인 물이 검게 썩어 있다. 처음으로 지옥 영혼들과 마주하는 곳이며, 아래층으로 향하는 길목이다.')],rel:['s-jiok','l-nakseongwon','l-heoul','l-cheolsan']},
-{id:'l-heoul',cat:['regions'],code:'HR-L-004',name:'허울 공방',hanja:'',sub:'영혼이 들어갈 빈 몸을 깎는 공방',layer:'iseung',img:'heoul',order:4,
+{id:'l-heoul',cat:['regions'],code:'HR-L-004',name:'허울 공방',hanja:'虛殼工房',sub:'영혼이 들어갈 빈 몸을 깎는 공방',layer:'iseung',img:'heoul',order:4,
  meta:[['층','이승'],['진행','4'],['출현','[[인형술사|b-maker]] (허울 공방의 보스 · 거미 종족)']],
  body:[P('영혼이 들어갈 빈 몸을 깎는 공방. 천장에 매달린 인형들과 부적, 늘어진 천이 공방을 메운다. 이곳의 보스 인형술사를 쓰러뜨리면 거미가 영혼을 인형에 붙잡고 있다는 사실이 드러난다.')],rel:['b-maker','r-spider','l-heuksu','l-cheolsan']},
 {id:'l-cheolsan',cat:['regions'],code:'HR-L-005',name:'철산',hanja:'鐵山',sub:'버려진 법구와 쇠붙이가 쌓여 산이 된 쓰레기 더미',layer:'jiok',img:'cheolsan',order:5,
@@ -339,7 +339,7 @@ const E=[
  body:[P('하늘로 열린 거대한 문. 여정의 끝이며, 이무기 영혼체와 마주하는 곳이다. 이곳에서 엔딩 루트가 갈린다.')],rel:['b-imugi','e-slay','e-deify','e-ascend','l-gupum']},
 {id:'l-mugan',cat:['regions'],code:'HR-L-009',name:'무간',hanja:'無間',sub:'지옥 최하층 — 가장 깊은 곳',layer:'jiok',img:'mugan',order:null,
  meta:[['층','지옥 최하층'],['진행','<span class="wait">선택 (히든 지역)</span>'],['상세','<span class="wait">기록 대기</span>']],
- body:[P('지옥의 가장 깊은 곳. 진행 경로에 포함되지 않는 히든 지역이며, 들어갈지는 선택에 달려 있다.')],rel:['l-heuksu','l-cheolsan','s-jiok']},
+ body:[P('지옥의 가장 깊은 곳. 여정에 포함되지 않는 히든 지역이며, 들어갈지는 선택에 달려 있다.')],rel:['l-heuksu','l-cheolsan','s-jiok']},
 
 /* ================= 엔딩 ================= */
 {id:'e-slay',cat:['endings'],code:'HR-E-001',name:'이무기 처단',hanja:'',sub:'이무기를 쓰러뜨린다',layer:'gokrak',img:null,seal:'斬',sealLabel:'엔딩 이미지 대기',
@@ -354,7 +354,7 @@ const E=[
 ];
 
 const BY=Object.fromEntries(E.map(e=>[e.id,e]));
-const LABEL={ 'p-story':'스토리' };
+const LABEL={ 'p-story':'이야기' };
 
 /* story */
 const STORY=[
@@ -385,7 +385,7 @@ const CLK={hr:['main'],sn:['main'],yr:['main']};
 function cluster(id,mode){
   const c=CL[id]; if(!c)return '';
   const lay=c[mode];
-  return `<div class="cl cl-${mode}" data-hj="${c.hj}">${CLK[c.k].map(n=>`<img src="img/cut/${c.k}_${n}.jpg" alt="" loading="lazy" style="${lay[n]}">`).join('')}</div>`;
+  return `<div class="cl cl-${mode} ck-${c.k}" data-hj="${c.hj}">${CLK[c.k].map(n=>`<img src="img/cut/${c.k}_${n}.jpg" alt="" loading="lazy" style="${lay[n]}">`).join('')}</div>`;
 }
 
 const GLOSS_BASE=[
@@ -418,7 +418,7 @@ const GLOSS_BASE=[
  ['매구','','여우 종족의 호칭. 주술사로서 신당을 짓고 결계를 지킨다.','r-fox','종족 · 직분'],
  ['산군','山君','호랑이 종족의 호칭. 퇴마사로서 다른 존재를 해치는 영혼만 벤다.','r-tiger','종족 · 직분'],
  ['유라','','거미 종족의 호칭. 인형술사로서 영혼을 인형에 붙잡아 이승에 떠돌게 한다.','r-spider','종족 · 직분'],
- ['당주','當主','세 종족 가문의 우두머리. 현령(매구), 산운(산군), 거미의 당주 초주(유라).','races','종족 · 직분'],
+ ['당주','當主','세 종족 가문의 우두머리. 현령(매구), 산운(산군), 초주(유라).','races','종족 · 직분'],
  ['주술사','','여우 종족의 역할. 법구로 주술을 다루며 결계를 돌본다.','r-fox','종족 · 직분'],
  ['퇴마사','','호랑이 종족의 역할. 해치는 영혼은 거침없이 베지만 극락 영혼 앞에서는 망설인다.','r-tiger','종족 · 직분'],
  ['꼬리','','여우 종족의 연륜과 영력의 성취를 나타내는 표지. 영력을 쌓을수록 하나씩 늘며 고정된 최대치가 없다.','r-fox','종족 · 직분'],
@@ -445,7 +445,7 @@ const ART=[
  {s:'gupum1',c:'구품연지',g:'지역',id:'l-gupum'},
  {s:'ascension',c:'승천문',g:'지역',id:'l-ascension'},{s:'mugan',c:'무간',g:'지역',id:'l-mugan'},
  {s:'hyeonryeong',c:'현령 — 캐릭터 시트',g:'당주',id:'c-hyeonryeong'},{s:'sanun',c:'산운 — 캐릭터 시트',g:'당주',id:'c-sanun'},
- {s:'yura',c:'거미의 당주 — 캐릭터 시트',g:'당주',id:'c-spider-head'},
+ {s:'yura',c:'초주 — 캐릭터 시트',g:'당주',id:'c-spider-head'},
  {s:'npc_cheong',c:'청령',g:'신당의 여우',id:'c-cheong'},{s:'npc_jeok',c:'적령',g:'신당의 여우',id:'c-jeok'},
  {s:'npc_hwang',c:'황령',g:'신당의 여우',id:'c-hwang'},{s:'npc_baek',c:'백령',g:'신당의 여우',id:'c-baek'},
  {s:'maegu_items',c:'매구의 법구 — 부채 · 비단 주머니',g:'법구',id:'c-hyeonryeong'},{s:'sanun_items',c:'산운의 법구 — 월도 · 두루마리',g:'법구',id:'c-sanun'}
