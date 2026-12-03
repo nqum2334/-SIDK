@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203l';
+const IMGV='?v=20261203m';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',

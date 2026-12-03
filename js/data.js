@@ -322,7 +322,7 @@ const E=[
 {id:'l-heuksu',cat:['regions'],code:'HR-L-003',name:'흑수 나루',hanja:'黑水',sub:'칠흑 같은 어둠 속, 썩은 뿌리로 덮인 쓰레기장의 입구',layer:'jiok',img:'heuksu',order:3,
  meta:[['층','지옥'],['진행','3'],['출현','첫 [[지옥 영혼|s-jiok]]들 / 하층 입구']],
  body:[P('칠흑 같은 어둠 속에서 썩은 줄기와 뿌리가 물가를 뒤덮은 쓰레기장의 입구. 고인 물이 검게 썩어 있다. 처음으로 지옥 영혼들과 마주하는 곳이며, 아래층으로 향하는 길목이다.')],rel:['s-jiok','l-nakseongwon','l-heoul','l-cheolsan']},
-{id:'l-heoul',cat:['regions'],code:'HR-L-004',name:'허울 공방',hanja:'工房',sub:'영혼이 들어갈 빈 몸을 깎는 공방',layer:'iseung',img:'heoul',order:4,
+{id:'l-heoul',cat:['regions'],code:'HR-L-004',name:'허울 공방',hanja:'虛殼工房',sub:'영혼이 들어갈 빈 몸을 깎는 공방',layer:'iseung',img:'heoul',order:4,
  meta:[['층','이승'],['진행','4'],['출현','[[인형술사|b-maker]] (허울 공방의 보스 · 거미 종족)']],
  body:[P('영혼이 들어갈 빈 몸을 깎는 공방. 천장에 매달린 인형들과 부적, 늘어진 천이 공방을 메운다. 이곳의 보스 인형술사를 쓰러뜨리면 거미가 영혼을 인형에 붙잡고 있다는 사실이 드러난다.')],rel:['b-maker','r-spider','l-heuksu','l-cheolsan']},
 {id:'l-cheolsan',cat:['regions'],code:'HR-L-005',name:'철산',hanja:'鐵山',sub:'버려진 법구와 쇠붙이가 쌓여 산이 된 쓰레기 더미',layer:'jiok',img:'cheolsan',order:5,
