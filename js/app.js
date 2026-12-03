@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203r';
+const IMGV='?v=20261203u';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -142,7 +142,7 @@ function home(){
     <div class="sec-h"><span class="no">伍</span><h2>기록 분류</h2><span class="en">記錄 分類</span></div>
     <p class="sec-lead">아래 여덟 갈래의 기록은 장(章) 순서대로 이어져 있습니다. 어느 곳에서 시작해도 끝에서 다음 장으로 넘어갈 수 있습니다.</p>
     <div class="cat-grid">
-      ${CATS.map(c=>`<a class="cat book" href="#${c.id}"><span class="bind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="slip${c.n.length>4?' long':''}"><b>${c.n}</b>${c.e?`<small>${c.e}</small>`:''}<em aria-hidden="true">${c.h}</em></span><div class="cv"><div class="n">第${NUM[CATS.indexOf(c)]}章</div><p>${c.d}</p><span class="cnt">${count(c.id)}</span></div></a>`).join('')}
+      ${CATS.map(c=>`<a class="cat book" href="#${c.id}"><span class="bind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="slip${c.n.length>4?' long':''}"><b>${c.n}</b>${c.e?`<small>${c.e}</small>`:''}<em aria-hidden="true">${[...c.h][0]}</em></span><div class="cv"><div class="n">第${NUM[CATS.indexOf(c)]}章</div><p>${c.d}</p><span class="cnt">${count(c.id)}</span></div></a>`).join('')}
     </div>
   </section>
   </div>`;

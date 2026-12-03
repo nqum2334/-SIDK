@@ -1259,3 +1259,17 @@ main::before{transform:none;opacity:.7;background-position:center top;
 @media(max-width:900px){.cat.book .slip b{font-size:18px}}
 /* 안내 문구 여백 */
 .sec-h+.sec-lead{margin:0 0 28px;text-align:left}
+/* 아까 비율(가로 카드)로 되돌리기 */
+.cat.book{aspect-ratio:auto;min-height:200px}
+.cat.book .slip{top:14px;bottom:14px;height:auto;right:18px;width:54px;min-width:0}
+.cat.book .slip em{bottom:12px}
+.cat.book .cv{left:38px;right:88px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:16px}
+.cat.book .cnt{position:static;margin-top:6px}
+.cat.book p{-webkit-line-clamp:3}
+.cat.book .slip{padding:14px 0 38px;gap:6px}
+.cat.book .slip em{font-size:13px;padding:2px 3px;bottom:11px}
+.cat.book .slip.long b{font-size:15px;letter-spacing:0}
+.cat.book .slip.long small{display:none}
+.cat.book .slip{padding:12px 0 34px;gap:5px}
+.cat.book .slip b{font-size:20px;letter-spacing:.06em;white-space:nowrap}
+.cat.book .slip small{font-size:10.5px;letter-spacing:.04em;white-space:nowrap}
