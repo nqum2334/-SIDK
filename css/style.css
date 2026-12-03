@@ -1342,3 +1342,7 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .intro-box{line-height:1.85}
 .e-title .sub{color:var(--ink2)}
 @media(max-width:700px){.e-body p,.e-body li{font-size:16px;line-height:1.85}.e-body .tbl td{font-size:14.5px}}
+/* 玄輪 부적: 입체 효과 제거 — 평면 인쇄처럼 */
+.hero .vt.fu{box-shadow:none!important;background-image:none!important;background-color:#a3232b}
+.hero .vt.fu::before{display:none}
+.hero .vt.fu span{background:none;-webkit-text-fill-color:#d6b25e;color:#d6b25e;text-shadow:none}
