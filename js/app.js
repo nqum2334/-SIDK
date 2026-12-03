@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261202g';
+const IMGV='?v=20261203a';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
@@ -605,15 +605,24 @@ function initZk(){
   zkList=[];
   if(zkIO){zkIO.disconnect();zkIO=null}
   if(REDUCE)return;
-  const io=zkIO=new IntersectionObserver(ents=>{
-    const shown=ents.filter(en=>en.isIntersecting).map(en=>en.target);
-    shown.forEach((z,i)=>{io.unobserve(z);zkPlay(z,300+i*260)});   // 나란히 보이면 왼쪽부터 차례로
-  },{threshold:.18});
+  // 나란히 놓인 족자들(여우·호랑이·거미)은 한 묶음으로 보고, 묶음이 화면에 들어오면 왼쪽(여우)부터 차례로 연다
+  const groups=new Map();
   document.querySelectorAll('#app .zk').forEach(z=>{
-    const b=z.querySelector('.zk-body');b.style.height='0px';         // 그림이 오기 전에도 말린 상태로
-    const go=()=>{if(z.isConnected&&zkPrep(z))io.observe(z)};
-    const im=z.querySelector('img');
-    if(im&&!im.complete){im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true})}else go();
+    const box=z.closest('.rfeat')||z.parentElement;
+    if(!groups.has(box))groups.set(box,[]);groups.get(box).push(z);
+    z.querySelector('.zk-body').style.height='0px';                  // 그림이 오기 전에도 말린 상태로
+  });
+  const io=zkIO=new IntersectionObserver(ents=>{
+    ents.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+      (groups.get(en.target)||[]).forEach((z,i)=>z._ready.then(()=>zkPlay(z,300+i*700)));});
+  },{threshold:.12});
+  groups.forEach((zs,box)=>{
+    zs.forEach(z=>{z._ready=new Promise(res=>{
+      const go=()=>{if(z.isConnected)zkPrep(z);res()};
+      const im=z.querySelector('img');
+      if(im&&!im.complete){im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true})}else go();
+    })});
+    io.observe(box);
   });
 }
 addEventListener('scroll',()=>{if(zkList.length&&!zkTick){zkTick=true;requestAnimationFrame(zkUpdate)}},{passive:true});
