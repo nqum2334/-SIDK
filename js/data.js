@@ -11,7 +11,7 @@ const CATS=[
   {id:'regions',n:'지역',h:'地',e:'地域',d:'신당에서 승천문까지, 아홉 개의 땅'},
   {id:'races',n:'종족',h:'族',e:'種族',d:'매구 · 산군 · 유라, 세 가문의 당주와 신당의 매구들, 그리고 돌연변이'},
   {id:'spirits',n:'영혼 · 보스',h:'魂',e:'靈魂',d:'극락 영혼, 지옥 영혼, 길을 막는 자들'},
-  {id:'story',n:'이야기',h:'傳',e:'',d:'프롤로그부터 결말 분기까지'},
+  {id:'story',n:'서사',h:'傳',e:'敍事',d:'프롤로그부터 결말 분기까지'},
   {id:'endings',n:'결말',h:'結',e:'結末',d:'이무기를 어떻게 할 것인가'},
   {id:'ost',n:'악장',h:'樂',e:'樂章',d:'음악으로 남긴 현륜의 발자취'},
   {id:'archive',n:'자료실',h:'庫',e:'資料室',d:'낱말 풀이 · 그림 자료 · 참고 자료'}
@@ -94,7 +94,7 @@ const E=[
  meta:[['본디 모습','호랑이'],['역할','퇴마사'],['당주','[[산운|c-sanun]]'],['기운','금(金)']],
  body:[
   P('산군은 퇴마사다. 지옥 영혼은 거침없이 베지만, 극락 영혼 앞에서는 망설인다. 퇴마사는 다른 존재를 해치는 영혼만 퇴마하는데, 극락 영혼은 누구도 해치지 않기 때문이다.'),
-  P('이 망설임은 이야기 중반 [[사궁|l-sagung]]에서 처음 모습을 드러낸다.'),
+  P('이 망설임은 서사 중반 [[사궁|l-sagung]]에서 처음 모습을 드러낸다.'),
  ],rel:['c-sanun','s-gokrak','s-jiok','r-fox']},
 
 {id:'r-spider',cat:['races'],scroll:'scroll_spider',zk:'蛛',code:'HR-R-003',name:'거미',hanja:'紐羅',alias:'유라',sub:'인형술사 — 영혼을 붙잡는 줄',layer:'iseung',img:'yura',imgPos:'15% 45%',ptr:true,
@@ -113,7 +113,7 @@ const E=[
  ],rel:['c-hyeonryeong','b-imugi','w-cause','e-ascend']},
 
 /* ================= 인물 ================= */
-{id:'c-hyeonryeong',cat:['characters'],code:'HR-C-001',name:'현령',hanja:'玄鈴',sub:'쾌활한 가면을 쓴 매구의 당주 — 이 이야기의 주인공',layer:'iseung',img:'hyeonryeong',
+{id:'c-hyeonryeong',cat:['characters'],code:'HR-C-001',name:'현령',hanja:'玄鈴',sub:'쾌활한 가면을 쓴 매구의 당주 — 이 서사의 주인공',layer:'iseung',img:'hyeonryeong',
  meta:[['성별','남성'],['종족','[[매구|r-fox]]'],['나이','수백 겨울을 살아온 영물. 외형에는 나이가 드러나지 않는다.'],['기운','수(水) — 깊고 고요한 물의 성질'],['직책','매구의 당주 / [[신당|l-sindang]]의 주술사'],['법구','부채, 비단 주머니']],
  body:[
   H('법구'),
@@ -352,7 +352,7 @@ const E=[
 ];
 
 const BY=Object.fromEntries(E.map(e=>[e.id,e]));
-const LABEL={ 'p-story':'이야기' };
+const LABEL={ 'p-story':'서사' };
 
 /* story */
 const STORY=[

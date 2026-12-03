@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203w';
+const IMGV='?v=20261203x';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -86,7 +86,7 @@ function home(){
       <div class="vt" aria-hidden="true"><span>玄</span><span>輪</span></div>
       <div class="txt">
         <div class="k">設定 記錄所 · 현륜 설정 기록소</div>
-        <h1>극락과 지옥 사이,<br>결계를 깁는 이야기</h1>
+        <h1>극락과 지옥 사이,<br>결계를 깁는 서사</h1>
         <p>이승의 위아래를 감싼 하나의 결계에 금이 갔다. 위에서는 극락의 영혼이 꽃비로 떨어지고, 아래에서는 지옥의 영혼이 썩은 줄기로 솟아오른다. 매구 · 산군 · 유라 세 가문이 사는 이승에서, 현령은 영혼을 거두어 결계를 복구한다.</p>
         <div class="btns"><a class="btn" href="#world">기록 열람</a><a class="btn ghost" href="#regions">지역 지도</a></div>
       </div>
