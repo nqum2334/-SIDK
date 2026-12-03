@@ -1068,3 +1068,35 @@ a.ref:hover{background:rgba(155,74,62,.09);color:var(--zhu)}
 /* 후반 침식: 그림이 보일 만큼만 어둡게 */
 .ero-card.e3 .im img{filter:saturate(.6) brightness(.8) sepia(.2) hue-rotate(-10deg) contrast(1.05)}
 .ero-card.e3 .im::after{background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(55,8,5,.62) 92%),linear-gradient(0deg,rgba(120,20,12,.35),transparent 65%)}
+
+/* 보스 — 끈 단추 크라프트 봉투 (v9) */
+.lcard.secret.env{background:#c4a271;background-image:linear-gradient(180deg,rgba(255,240,210,.18),rgba(90,60,25,.12)),repeating-linear-gradient(97deg,rgba(90,60,25,.05) 0 2px,transparent 2px 5px);
+  border:1px solid #8c6a3e;color:#2b2118;min-height:270px;box-shadow:0 8px 18px rgba(60,40,15,.2);overflow:hidden}
+.env .flap{height:96px;background:linear-gradient(180deg,#d2b383,#c19d6a);clip-path:polygon(0 0,100% 0,100% 30%,50% 100%,0 30%);filter:none;
+  box-shadow:none;border-bottom:0}
+.env .flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(80,50,20,.18))}
+.env .tie,.env .wax{display:none}
+.env .string{position:absolute;left:50%;top:0;width:60px;height:150px;margin-left:-30px;z-index:3;overflow:visible}
+.env .btn1,.env .btn2{position:absolute;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 50% 50%,#7a5a33 0 3px,#c9a674 4px,#b38c58 100%);box-shadow:0 1px 2px rgba(60,35,10,.45),inset 0 0 0 1px rgba(80,50,20,.35)}
+.env .btn1{top:20px}.env .btn2{top:73px}
+.env .stampk{display:block!important;position:absolute;right:16px;top:112px;font-family:var(--disp);font-size:17px;letter-spacing:.12em;color:rgba(150,35,25,.78);
+  border:2px solid rgba(150,35,25,.62);padding:2px 9px;transform:rotate(-6deg);background:transparent}
+.env .tx{padding:150px 20px 18px}
+.env .code{color:#6b4a26!important}
+.env h3{color:#2b2118!important;font-size:24px}
+.env .hid{color:rgba(30,20,10,.62)}
+.env .open{color:#7a3a22;opacity:.85}
+.lcard.secret.env:hover .flap{transform:none}
+.lcard.secret.env:hover .string{transform:rotate(-4deg);transform-origin:50% 0;transition:transform .3s}
+.lcard.secret.env:hover .open{opacity:1}
+
+/* 인물 카드: 전체를 칠하지 않고, 인물 뒤에만 은은하게 색을 깐다 */
+.cl.ck-hr,.cl.ck-sn,.cl.ck-yr{background:var(--paper3)}
+.cl.ck-hr{background-image:radial-gradient(ellipse 46% 58% at 50% 56%,rgba(110,150,110,.32),rgba(110,150,110,.12) 60%,transparent 78%)}
+.cl.ck-sn{background-image:radial-gradient(ellipse 46% 58% at 50% 56%,rgba(190,110,90,.3),rgba(190,110,90,.11) 60%,transparent 78%)}
+.cl.ck-yr{background-image:radial-gradient(ellipse 46% 58% at 50% 56%,rgba(140,115,170,.32),rgba(140,115,170,.12) 60%,transparent 78%)}
+.cl.ck-hr::before,.cl.ck-sn::before,.cl.ck-yr::before{color:var(--ink);opacity:.055}
+.lcard.secret.env .tx{padding:150px 20px 18px}
+.env .string{width:70px;height:160px;margin-left:-35px;top:0;filter:drop-shadow(0 1px 1px rgba(60,35,10,.4))}
+.env .btn1{top:20px}.env .btn2{top:73px}

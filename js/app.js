@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203d';
+const IMGV='?v=20261203f';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -140,7 +140,7 @@ function pageHead(c,extra=''){
   return `<div class="page-h"><div class="in"><div class="chno" aria-hidden="true"><span>第</span><b>${NUM[CATS.indexOf(c)]}</b><span>章</span></div>${CLOUD}<div class="bighj" aria-hidden="true">${c.h}</div><div class="crumb"><a href="#home">홈</a> › ${c.n}</div><h1>${c.n}<small>${hk(c.e)}</small></h1><p>${c.d}</p>${extra}</div></div>`;
 }
 function card(e){
-  if(isBoss(e))return `<a class="lcard secret env" href="#${e.id}" aria-label="${esc(e.name)} — 기밀 문서"><span class="flap" aria-hidden="true"></span><span class="tie" aria-hidden="true"></span><span class="wax" aria-hidden="true">密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}</h3><p class="hid" aria-hidden="true">${e.sub.replace(/[^\s—·,.]/g,'■')}</p><div class="open">봉인을 뜯고 열람 ▸</div></div></a>`;
+  if(isBoss(e))return `<a class="lcard secret env" href="#${e.id}" aria-label="${esc(e.name)} — 기밀 문서"><span class="flap" aria-hidden="true"></span><svg class="string" viewBox="0 0 70 160" aria-hidden="true"><path d="M35 88 C 12 74, 12 46, 35 35 C 58 46, 58 74, 35 88 C 14 96, 16 70, 35 35 M35 88 C 50 104, 26 120, 44 150" fill="none" stroke="#efe6d0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn1" aria-hidden="true"></span><span class="btn2" aria-hidden="true"></span><span class="stampk" aria-hidden="true">機密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}</h3><p class="hid" aria-hidden="true">${e.sub.replace(/[^\s—·,.]/g,'■')}</p><div class="open">끈을 풀고 열람 ▸</div></div></a>`;
   return `<a class="lcard${isScr(e)?' scr':''}" href="#${e.id}">
     ${e.order?`<span class="ord">${e.order}</span>`:''}
     ${thumb(e)}<div class="tx"><div class="code">${codeKo(e.code)}${e.layer&&e.cat.includes('regions')?` ${layerChip(e.layer)}`:''}</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}${e.alias?`<small>${e.alias}</small>`:''}</h3><p>${e.sub}</p></div></a>`;
@@ -350,7 +350,7 @@ function branchDoc(id){
   return `<div class="br-paper"><div class="br-ph"><span class="sg">${e.seal}</span><div><small>${codeKo(e.code)}</small><h4>${e.name}</h4><p>${e.sub}</p></div></div>
     <table class="meta">${(e.meta||[]).map(([k,v])=>`<tr><th>${k}</th><td>${rich(v)}</td></tr>`).join('')}</table>
     <div class="e-body">${(e.body||[]).map(block).join('')}</div>
-    <a class="btn" href="#${e.id}">이 결말의 기록 열기 ▸</a></div>`;
+</div>`;
 }
 document.addEventListener('click',ev=>{
   const b=ev.target.closest&&ev.target.closest('.br-leaf');if(!b)return;
@@ -467,7 +467,6 @@ function ostPage(){
     </div>
   </div>
   <div class="ostl" id="ostl">${OST.map(row).join('')}</div>
-  <div class="intro-box"><b>안내.</b> 이 페이지에서 곡을 재생하는 동안에는 사이트 배경음이 잠시 멈추고, 페이지를 나가거나 재생을 멈추면 다시 이어집니다. 각 지역의 기록을 열면 그 지역의 곡이 배경음으로 흐릅니다.</div>
   </div>`;
 }
 function ostInit(){
@@ -750,7 +749,7 @@ window.addEventListener('hashchange',route);
 /* search */
 const idx=E.map(e=>({e,t:[e.name,e.hanja,e.alias,e.sub,e.code,(e.body||[]).map(b=>typeof b.v==='string'?b.v:'').join(' ')].join(' ').replace(/\[\[([^\]|]+)\|[\w-]+\]\]/g,'$1').toLowerCase()}));
 buildGloss().forEach(g=>idx.push({e:{id:'archive',code:'용어집',name:g.t,hanja:g.h},t:(g.t+' '+g.h+' '+g.d).toLowerCase()}));
-OST.forEach(o=>{if(o.t)idx.push({e:{id:'ost',code:'音 · 음악집',name:o.t,hanja:o.h},t:(o.t+' '+o.h+' '+o.d).toLowerCase()})});
+OST.forEach(o=>{if(o.t)idx.push({e:{id:'ost',code:'音 · 현륜의 소리',name:o.t,hanja:o.h},t:(o.t+' '+o.h+' '+o.d).toLowerCase()})});
 const q=$('#q'),res=$('#res');
 q.addEventListener('input',()=>{
   const v=q.value.trim().toLowerCase();
