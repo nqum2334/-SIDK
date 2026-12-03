@@ -1100,3 +1100,44 @@ a.ref:hover{background:rgba(155,74,62,.09);color:var(--zhu)}
 .lcard.secret.env .tx{padding:150px 20px 18px}
 .env .string{width:70px;height:160px;margin-left:-35px;top:0;filter:drop-shadow(0 1px 1px rgba(60,35,10,.4))}
 .env .btn1{top:20px}.env .btn2{top:73px}
+
+/* 보스 봉투 v10 — 봉투 뒷면의 접힌 날개가 보이게, 단추는 덮개 끝에 */
+.lcard.secret.env{min-height:300px;background:#c7a571;background-image:repeating-linear-gradient(97deg,rgba(90,60,25,.045) 0 2px,transparent 2px 5px);text-align:center}
+.env .flap{display:none}
+.env .envsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.env .envsvg .eb{fill:rgba(120,85,40,.12);stroke:rgba(95,65,30,.45);stroke-width:1;vector-effect:non-scaling-stroke}
+.env .envsvg .es{fill:none;stroke:rgba(95,65,30,.35);stroke-width:1;vector-effect:non-scaling-stroke}
+.env .envsvg .ef{fill:#d4b686;stroke:rgba(95,65,30,.6);stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 3px 3px rgba(80,50,20,.25))}
+.env .btn1,.env .btn2{width:34px;height:34px;margin-left:-17px;background:radial-gradient(circle,#5e4222 0 2.5px,#c8a46f 3.5px 12px,#a98250 13px 17px);box-shadow:0 2px 3px rgba(60,35,10,.45),inset 0 0 0 1px rgba(70,45,15,.4)}
+.env .btn1{top:calc(34% - 17px)}.env .btn2{top:calc(34% + 29px)}
+.env .string{left:50%;width:70px;height:130px;margin-left:-35px;top:calc(34% - 20px)}
+.lcard.secret.env .tx{position:absolute;left:0;right:0;bottom:0;padding:0 20px 20px}
+.env .stampk{top:16px;right:16px}
+.env .hid{text-align:center}
+
+/* 검색창: 索 글자와 입력 글자의 높이를 정확히 맞춤 */
+.search{display:flex;align-items:center}
+.search::before{top:0;bottom:0;transform:none;display:flex;align-items:center;font-size:14px;line-height:1}
+.search input{line-height:1.4}
+
+/* 분류 머리말: 第柒章 상자를 제목 덩어리의 세로 가운데에 */
+.page-h .in{display:flex;flex-direction:column;justify-content:center;min-height:170px}
+.chno{top:50%;transform:translateY(-50%)}
+.page-h h1 small{letter-spacing:.12em;margin-left:14px}
+.page-h .crumb{margin-bottom:2px}
+
+/* 자간 정리: 한글이 들어간 작은 글씨는 넓은 자간을 줄인다 */
+.btn{letter-spacing:.1em}
+.rcard .c,.lcard .code,.ch .card .t .k,.ero-card .st,.cat .n{letter-spacing:.08em}
+.ostp h2 small,.ot .tt b small,.tabs a small{letter-spacing:.1em}
+.sec-h .en{letter-spacing:.2em}
+.br-h span{letter-spacing:.12em}
+.music{letter-spacing:.06em}
+/* 행간 정리 */
+.lcard p,.rcard p,.ero-card p,.cat p,.rel-g small,.gl-i p{line-height:1.65}
+.e-body p,.intro-box,.ch .card .t p{line-height:1.85}
+.lcard h3,.rcard h3,.ero-card h3{line-height:1.3}
+.lcard.secret.env{min-height:330px}
+.env .btn1{top:calc(29% - 17px)}.env .btn2{top:calc(29% + 29px)}
+.env .string{top:calc(29% - 20px)}
+.env .envsvg .eb{fill:rgba(120,85,40,.1)}

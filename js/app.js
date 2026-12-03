@@ -10,7 +10,7 @@ function rich(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203f';
+const IMGV='?v=20261203h';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -37,7 +37,7 @@ function thumb(e){
    VIEWS
 ===================================================== */
 function nav(active){
-  $('#nav').innerHTML=[['home','홈','']].concat(CATS.map(c=>[c.id,c.n,c.h])).map(([id,n,h])=>`<a href="#${id}" class="${active===id?'on':''}">${n}${h?`<small>${h}</small>`:''}</a>`).join('');
+  $('#nav').innerHTML=[['home','홈','']].concat(CATS.filter(c=>c.id!=='endings').map(c=>[c.id,c.n,c.h])).map(([id,n,h])=>`<a href="#${id}" class="${active===id?'on':''}">${n}${h?`<small>${h}</small>`:''}</a>`).join('');
 }
 
 /* 족자 — 표구 천 + 상·하축. 펼쳐지는 애니메이션은 .big 에서만 */
@@ -140,7 +140,7 @@ function pageHead(c,extra=''){
   return `<div class="page-h"><div class="in"><div class="chno" aria-hidden="true"><span>第</span><b>${NUM[CATS.indexOf(c)]}</b><span>章</span></div>${CLOUD}<div class="bighj" aria-hidden="true">${c.h}</div><div class="crumb"><a href="#home">홈</a> › ${c.n}</div><h1>${c.n}<small>${hk(c.e)}</small></h1><p>${c.d}</p>${extra}</div></div>`;
 }
 function card(e){
-  if(isBoss(e))return `<a class="lcard secret env" href="#${e.id}" aria-label="${esc(e.name)} — 기밀 문서"><span class="flap" aria-hidden="true"></span><svg class="string" viewBox="0 0 70 160" aria-hidden="true"><path d="M35 88 C 12 74, 12 46, 35 35 C 58 46, 58 74, 35 88 C 14 96, 16 70, 35 35 M35 88 C 50 104, 26 120, 44 150" fill="none" stroke="#efe6d0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn1" aria-hidden="true"></span><span class="btn2" aria-hidden="true"></span><span class="stampk" aria-hidden="true">機密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}</h3><p class="hid" aria-hidden="true">${e.sub.replace(/[^\s—·,.]/g,'■')}</p><div class="open">끈을 풀고 열람 ▸</div></div></a>`;
+  if(isBoss(e))return `<a class="lcard secret env" href="#${e.id}" aria-label="${esc(e.name)} — 기밀 문서"><svg class="envsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="eb" points="0,100 50,50 100,100"/><polyline class="es" points="0,0 47,53"/><polyline class="es" points="100,0 53,53"/><polygon class="ef" points="0,0 100,0 100,5 50,29 0,5"/></svg><span class="btn1" aria-hidden="true"></span><span class="btn2" aria-hidden="true"></span><svg class="string" viewBox="0 0 70 130" aria-hidden="true"><path d="M21 20 A14 14 0 0 1 49 20 L21 66 A14 14 0 0 0 49 66 L21 20 M49 66 C 58 80, 46 88, 52 100" fill="none" stroke="#f3ecda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="stampk" aria-hidden="true">機密</span><div class="tx"><div class="code">${codeKo(e.code)} · 열람 제한</div><h3>${e.name}</h3><p class="hid" aria-hidden="true">${e.sub.replace(/[^\s—·,.]/g,'■')}</p><div class="open">끈을 풀고 열람 ▸</div></div></a>`;
   return `<a class="lcard${isScr(e)?' scr':''}" href="#${e.id}">
     ${e.order?`<span class="ord">${e.order}</span>`:''}
     ${thumb(e)}<div class="tx"><div class="code">${codeKo(e.code)}${e.layer&&e.cat.includes('regions')?` ${layerChip(e.layer)}`:''}</div><h3>${e.name}${e.hanja?`<small>${e.hanja}</small>`:''}${e.alias?`<small>${e.alias}</small>`:''}</h3><p>${e.sub}</p></div></a>`;
