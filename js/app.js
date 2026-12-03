@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204c';
+const IMGV='?v=20261204d';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -104,7 +104,7 @@ function home(){
           <p>미련을 놓은 영혼이 오르는 곳. 연꽃, 향, 햇빛.</p><div class="rchips">${chips('gokrak')}</div></div></div>
       <div class="barrier"><a href="#w-barrier">結 界</a></div>
       <div class="band iseung"><div class="bg" style="background-image:url(${img('sindang')})"></div><div class="ov"></div>
-        <div class="lab"><span class="big">이승</span></div>
+        <div class="lab"><span class="big">이승</span><span class="hj">此世</span></div>
         <div class="body"><div class="bmeta"><span class="soul"><i style="background:#c88a2e"></i>영혼 · 호박색</span></div>
           <p>세 종족이 사는 땅. 죽은 영혼이 위나 아래로 흘러가는 길목.</p><div class="rchips">${chips('iseung')}</div></div></div>
       <div class="barrier"><a href="#w-barrier">結 界</a></div>
