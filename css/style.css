@@ -1273,3 +1273,21 @@ main::before{transform:none;opacity:.7;background-position:center top;
 .cat.book .slip{padding:12px 0 34px;gap:5px}
 .cat.book .slip b{font-size:20px;letter-spacing:.06em;white-space:nowrap}
 .cat.book .slip small{font-size:10.5px;letter-spacing:.04em;white-space:nowrap}
+
+/* 기록 분류 책 v16 — 글 정렬 통일 + 책 질감 */
+.cat.book{background-color:#5c6738;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .12  0 0 0 0 .04  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23c)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 .85  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='400' height='300' filter='url(%23m)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(0,0,0,.14),transparent 9%,transparent 92%,rgba(0,0,0,.1)),linear-gradient(180deg,rgba(255,255,235,.08),rgba(0,0,0,.12));
+  background-size:220px 220px,400px 300px,auto,auto;background-repeat:repeat,repeat,no-repeat,no-repeat;
+  border-radius:1px 3px 3px 1px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,230,.12),
+    2px 2px 0 #f1ead6,3px 3px 0 #d9cfb4,5px 5px 0 #ece4cc,6px 6px 0 #cfc4a6,7px 7px 0 rgba(0,0,0,.08),0 14px 22px rgba(40,40,15,.25)}
+.cat.book:hover{box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),2px 2px 0 #f1ead6,3px 3px 0 #d9cfb4,5px 5px 0 #ece4cc,6px 6px 0 #cfc4a6,0 20px 30px rgba(40,40,15,.3)}
+.cat.book::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at 100% 0,rgba(255,255,230,.12),transparent 18%),radial-gradient(circle at 100% 100%,rgba(0,0,0,.18),transparent 16%)}
+.cat.book .slip{background:#f4f0e3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 .85  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='400' height='300' filter='url(%23m)'/%3E%3C/svg%3E")}
+/* 글: 모두 왼쪽 정렬, 한 덩어리로 세로 가운데 */
+.cat.book .cv{left:40px;right:92px;top:0;bottom:0;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:8px}
+.cat.book .n{margin:0;padding-bottom:6px;border-bottom:1px solid rgba(240,240,210,.3);width:100%}
+.cat.book p{margin:0;font-size:14px;line-height:1.6;-webkit-line-clamp:3}
+.cat.book .cnt{position:static;margin:0;align-self:flex-start;font-size:12px;letter-spacing:.06em}
+.cat.book:focus-visible{outline:2px solid #c9a24a;outline-offset:3px}
+.cat.book p{word-break:keep-all}

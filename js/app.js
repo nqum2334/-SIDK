@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261203u';
+const IMGV='?v=20261203v';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -193,7 +193,7 @@ function catPage(id){
     body=`<div class="list">${list.map(card).join('')}</div>`;
   }
   if(id==='endings'){
-    extra=`<div class="intro-box" style="margin-top:22px"><b>갈림길.</b> 승천문에서 이무기 영혼체를 어떻게 하느냐에 따라 엔딩이 세 갈래로 갈린다. 이무기 안에는 현령의 친우의 영혼이 깃들어 있으므로, 어느 선택이든 친우를 향한 현령의 선택과 이어진다.</div>`;
+    extra=`<div class="intro-box" style="margin-top:22px"><b>갈림길.</b> 승천문에서 이무기 영혼체를 어떻게 하느냐에 따라 결말이 세 갈래로 갈린다. 이무기 안에는 현령의 친우의 영혼이 깃들어 있으므로, 어느 선택이든 친우를 향한 현령의 선택과 이어진다.</div>`;
   }
   return pageHead(c,'')+`<div class="wrap">${(id==='regions'||id==='endings')?extra:''}${id==='world'?worldTop():''}${body}${chapterNext(c)}</div>`;
 }
@@ -234,7 +234,7 @@ function redact(html){
     return seg.replace(/[+-]?\d+(?:\.\d+)?(?:%|초|스택|미터|회|개)?/g,m=>RD(m));
   }).join('');
 }
-/* 엔딩 봉인 — 결말 기록 위에 부적을 붙여 두고, 눌러서 떼면 드러난다 (한 번 뗀 엔딩은 이 브라우저에서 계속 열림) */
+/* 결말 봉인 — 결말 기록 위에 부적을 붙여 두고, 눌러서 떼면 드러난다 (한 번 뗀 결말은 이 브라우저에서 계속 열림) */
 const UNSEAL_KEY='hr_unsealed';
 const unsealed=()=>{try{return new Set(JSON.parse(localStorage.getItem(UNSEAL_KEY)||'[]'))}catch(e){return new Set()}};
 function markUnsealed(id){try{const s=unsealed();s.add(id);localStorage.setItem(UNSEAL_KEY,JSON.stringify([...s]))}catch(e){}}
@@ -261,7 +261,7 @@ function entryPage(e){
   const prev=siblings[i-1],next=siblings[i+1];
   const waiting=e.sealed||(!e.img&&e.seal);
   const hasFig=true;
-  const swapBtn=(own==='endings'&&siblings.length>1)?(()=>{const nx=siblings[(i+1)%siblings.length];return `<button type="button" class="end-swap" data-to="${nx.id}" aria-label="다음 엔딩 보기: ${esc(nx.name)}" title="${esc(nx.name)}"><i class="ar" aria-hidden="true">▶</i><span class="tx">다음 엔딩</span><em>${i+1}/${siblings.length}</em></button>`})():'';
+  const swapBtn=(own==='endings'&&siblings.length>1)?(()=>{const nx=siblings[(i+1)%siblings.length];return `<button type="button" class="end-swap" data-to="${nx.id}" aria-label="다음 결말 보기: ${esc(nx.name)}" title="${esc(nx.name)}"><i class="ar" aria-hidden="true">▶</i><span class="tx">다음 결말</span><em>${i+1}/${siblings.length}</em></button>`})():'';
   const fig = e.scroll ? scrollArt(e,'big') : CL[e.id]
     ? `<figure class="frame" style="background-color:var(--paper3)"><div class="clbox">${cluster(e.id,'L')}</div><figcaption>${e.name}${e.hanja?` ${e.hanja}`:''}</figcaption></figure>`
     : e.img
@@ -356,10 +356,10 @@ function storyPage(){
   }).join('')+`</div>
   ${branchTree()}${chapterNext(c)}</div>`;
 }
-/* 엔딩 분기 — 승천문에서 세 갈래로 갈라지는 대진표. 갈래를 누르면 아래에 그 결말 문서가 펼쳐지고, 다시 누르면 접힌다 */
+/* 결말 분기 — 승천문에서 세 갈래로 갈라지는 대진표. 갈래를 누르면 아래에 그 결말 문서가 펼쳐지고, 다시 누르면 접힌다 */
 function branchTree(){
   const ends=['e-slay','e-deify','e-ascend'].map(id=>BY[id]);
-  return `<section class="branch"><div class="br-h"><span>結末 分岐 · 결말 분기</span><h3>엔딩 분기</h3><p>승천문의 <a class="ref" href="#b-imugi">이무기 영혼체</a>를 어떻게 하느냐에 따라 세 갈래로 갈린다. 갈래를 눌러 문서를 펼쳐 보자.</p></div>
+  return `<section class="branch"><div class="br-h"><span>結末 分岐</span><h3>결말 분기</h3><p>승천문의 <a class="ref" href="#b-imugi">이무기 영혼체</a>를 어떻게 하느냐에 따라 세 갈래로 갈린다. 갈래를 눌러 문서를 펼쳐 보자.</p></div>
   <div class="br-tree"><div class="br-root"><b>승천문</b><small>이무기 영혼체 앞에서</small></div>
     <div class="br-lines" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="br-leaves">${ends.map(e=>`<button type="button" class="br-leaf ly-${e.layer}" data-end="${e.id}" aria-expanded="false"><b>${e.name.replace('이무기 ','')}</b><span class="sgh">${{'e-slay':'處斷','e-deify':'神','e-ascend':'昇天'}[e.id]}</span><small>${e.sub}</small></button>`).join('')}</div></div>
@@ -392,8 +392,8 @@ function archivePage(h){
   let body='';
   if(sub==='gloss'){
     const G=buildGloss();
-    const ORDER=['세계','전투','종족 · 직분','법구','지명','인물','존재','엔딩'];
-    const HJ={'세계':'世界','전투':'戰鬪','종족 · 직분':'種族 · 職分','법구':'法具','지명':'地名','인물':'人物','존재':'存在','엔딩':''};
+    const ORDER=['세계','전투','종족 · 직분','법구','지명','인물','존재','결말'];
+    const HJ={'세계':'世界','전투':'戰鬪','종족 · 직분':'種族 · 職分','법구':'法具','지명':'地名','인물':'人物','존재':'存在','결말':''};
     const tags=ORDER.filter(t=>G.some(x=>x.tag===t));
     body=`<div class="gl-tools"><input id="glq" type="search" placeholder="낱말 찾기" autocomplete="off" aria-label="낱말 찾기"><span class="n" id="gln">${G.length} 낱말</span></div>
     <div class="gl-chips"><button type="button" class="on" data-t="">모두</button>${tags.map(t=>`<button type="button" data-t="${t}">${t}${HJ[t]?` ${HJ[t]}`:''}</button>`).join('')}</div>
@@ -735,7 +735,7 @@ function route(){
   const my=++navBusy,xy=navXY||[innerWidth/2,innerHeight*.4];navXY=null;
   inkIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();inkOut()});
 }
-/* 엔딩 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
+/* 결말 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
 let swapBusy=false;
 const preload=src=>new Promise(r=>{if(!src)return r();const im=new Image();let done=false;const f=()=>{if(!done){done=true;r()}};im.onload=im.onerror=f;im.src=src;setTimeout(f,700)});
 function swapEnding(id){
