@@ -451,7 +451,7 @@ const ART=[
 ];
 const REF_CATS=[['畵風','그림체 · 화풍','선 · 채색 · 족자'],['雰圍氣','배경 · 분위기','산수 · 공간 · 연출'],['人物 · 衣裳','인물 · 의상','가면 · 모자 · 무구'],['色 · 紋樣','색 · 문양','팔레트 · 오방색']];
 const REFS=[
- {cat:'그림체 · 화풍',src:'img/ref/art1.jpg',title:'그림체'},
+ {cat:'그림체 · 화풍',src:'img/ref/art1.jpg',title:'그림체 — 할로우 나이트'},
  {cat:'그림체 · 화풍',src:'img/ref/art2.jpg',title:'인물 스타일'},
  {cat:'그림체 · 화풍',src:'img/ref/art3.jpg',title:'족자 그림'},
  {cat:'배경 · 분위기',src:'img/ref/bg1.jpg',title:'수묵 산수 배경'},
