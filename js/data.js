@@ -383,7 +383,7 @@ const CLK={hr:['main'],sn:['main'],yr:['main']};
 function cluster(id,mode){
   const c=CL[id]; if(!c)return '';
   const lay=c[mode];
-  return `<div class="cl cl-${mode} ck-${c.k}" data-hj="${c.hj}">${CLK[c.k].map(n=>`<img src="img/cut/${c.k}_${n}.jpg" alt="" loading="lazy" style="${lay[n]}">`).join('')}</div>`;
+  return `<div class="cl cl-${mode} ck-${c.k}" data-hj="${c.hj}">${CLK[c.k].map(n=>`<img src="img/cut/${c.k}_${n}.png" alt="" loading="lazy" style="${lay[n]}">`).join('')}</div>`;
 }
 
 const GLOSS_BASE=[

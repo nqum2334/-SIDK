@@ -1373,3 +1373,5 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .ero-card .crack{display:none}
 .ero-card.e2 .im::before,.ero-card.e3 .im::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../img/crack2.svg) center/cover no-repeat}
 .ero-card.e3 .im::before{background-image:url(../img/crack3.svg)}
+/* 인물 카드: 색 레이어는 캐릭터 뒤로만 */
+.cl.ck-hr img,.cl.ck-sn img,.cl.ck-yr img,.frame .cl img,.cl img{mix-blend-mode:normal}
