@@ -16,7 +16,7 @@ function linkSkills(html){
   const S=skills();let inA=0;
   return html.split(/(<[^>]+>)/).map(seg=>{
     if(seg.startsWith('<')){if(/^<a\b/.test(seg)||/^<button\b/.test(seg))inA++;else if(/^<\/(a|button)>/.test(seg))inA=Math.max(0,inA-1);return seg}
-    return inA?seg:seg.replace(SK_RE,m=>S[m]?`<button type="button" class="skl" data-sk="${m}">${m}</button>`:m);
+    return inA?seg:seg.replace(SK_RE,m=>S[m]?`<button type="button" class="skl" data-sk="${m}">${m}${S[m].h?`<small class="skh">${S[m].h}</small>`:''}</button>`:m);
   }).join('');
 }
 function rich(t,noSk){
@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204q';
+const IMGV='?v=20261204r';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
