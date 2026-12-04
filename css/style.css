@@ -1413,3 +1413,4 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 #app.pg-out{opacity:0;transform:translateX(-28px);transition:opacity .2s ease-in,transform .2s ease-in}
 #app.pg-in{animation:pgIn .36s cubic-bezier(.2,.7,.3,1)}
 @keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.ostp::before{background:linear-gradient(90deg,rgba(14,13,11,.25),rgba(14,13,11,.5) 40%,rgba(14,13,11,.62)),var(--ostbg,none) var(--ostpos,center)/var(--ostsz,cover) no-repeat}

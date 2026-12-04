@@ -8,7 +8,7 @@
    ※ 곡 설명은 지역 설정을 바탕으로 쓴 임시 문구입니다. 직접 고쳐 주세요.
 ===================================================== */
 const OST=[
-  {no:'壹', col:'#7a2a24', t:'현륜', h:'玄輪', file:'audio/bgm.mp3', ref:'w-layers', im:'ost_hyeonryun',
+  {no:'壹', col:'#7a2a24', t:'현륜', h:'玄輪', file:'audio/bgm.mp3', ref:'w-layers', im:'ost_hyeonryun', pos:'22% 39%', sz:'106% auto',
    d:'가야금과 거문고의 선율을 활용해 오묘하면서도 암울함을 표현한 현륜의 대표곡.'},
   {no:'貳', col:'#8a5a1e', t:'신당', h:'神堂', file:'audio/ost02.mp3', ref:'l-sindang',
    d:'매구가 지은 중심 당집, 결계의 심장이자 여정의 거점. 신목 앞에서 흐르는 쉼터의 곡.'},
