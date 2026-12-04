@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205p';
+const IMGV='?v=20261205q';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -524,7 +524,7 @@ function ostInit(){
   function show(){
     if(!$i('ostNo'))return;   // 다른 페이지로 이동한 뒤 늦게 도착한 이벤트 무시
     const o=OST[cur];
-    $i('ostNo').textContent=o.no;{const r=o.ref&&E.find(x=>x.id===o.ref),cv=$i('ostCov');if(cv){const bg=cv.closest('.ostp');cv.hidden=true;const dc=$i('ostDisc');dc&&dc.style.setProperty('--disc',o.col||'#7a2a24');if(r&&r.img){bg&&bg.style.setProperty('--ostbg',`url("${new URL(img(r.img),location.href).href}")`)}else{bg&&bg.style.removeProperty('--ostbg')}}}
+    $i('ostNo').textContent=o.no;{const r=o.ref&&E.find(x=>x.id===o.ref),cv=$i('ostCov');if(cv){const bg=cv.closest('.ostp');cv.hidden=true;const dc=$i('ostDisc');dc&&dc.style.setProperty('--disc',o.col||'#7a2a24');const im=o.im||(r&&r.img);if(im){bg&&bg.style.setProperty('--ostbg',`url("${new URL(img(im),location.href).href}")`)}else{bg&&bg.style.removeProperty('--ostbg')}}}
     $i('ostT').innerHTML=o.t?`${o.t}${o.h?`<small>${o.h}</small>`:''}`:'<span class="wait">제목 미정</span>';
     const rf=o.ref&&BY[o.ref];$i('ostLk').innerHTML=rf?`<a class="ref" href="#${rf.id}">${rf.name} 기록으로 가기 ▸</a>`:'';
     $i('ostD').innerHTML=o.d?esc(o.d):'<span class="wait">기록 대기</span>';
