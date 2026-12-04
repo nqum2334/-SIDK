@@ -1375,3 +1375,7 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .ero-card.e3 .im::before{background-image:url(../img/crack3.svg)}
 /* 인물 카드: 색 레이어는 캐릭터 뒤로만 */
 .cl.ck-hr img,.cl.ck-sn img,.cl.ck-yr img,.frame .cl img,.cl img{mix-blend-mode:normal}
+/* 인물 카드 배경색 진하게 */
+.cl.ck-hr{background-image:radial-gradient(ellipse 48% 60% at 50% 56%,rgba(100,145,100,.46),rgba(100,145,100,.18) 60%,transparent 80%)}
+.cl.ck-sn{background-image:radial-gradient(ellipse 48% 60% at 50% 56%,rgba(190,100,80,.42),rgba(190,100,80,.16) 60%,transparent 80%)}
+.cl.ck-yr{background-image:radial-gradient(ellipse 50% 62% at 50% 56%,rgba(125,95,165,.62),rgba(125,95,165,.26) 60%,transparent 82%)}
