@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205n';
+const IMGV='?v=20261205o';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -577,10 +577,10 @@ function ostInit(){
 ===================================================== */
 /* ---------- 화면 전환 ---------- */
 const REDUCE=false;   // 이 사이트는 연출이 핵심이라 기기의 '애니메이션 줄이기' 설정과 관계없이 움직임을 보여 준다
-/* 두루마리 전환 — 족자가 위에서 아래로 펼쳐져 화면을 덮고, 새 장이 놓이면 다시 말려 올라간다 */
-function scrlEl(){let d=document.getElementById('scrl');if(!d){d=document.createElement('div');d.id='scrl';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="pp"></div><div class="rod top"></div><div class="rod mv"></div>';document.body.appendChild(d)}return d}
-function scrlShut(done){const d=scrlEl();d.className='on';void d.offsetWidth;d.classList.add('down');setTimeout(done,620)}
-function scrlOpen(){const d=scrlEl();setTimeout(()=>{d.classList.add('up');d.classList.remove('down');setTimeout(()=>{d.className=''},640)},120)}
+/* 안개 전환 — 화면이 흐려지며 안개에 잠겼다가, 새 장이 안개 속에서 맑게 떠오른다 */
+function mistEl(){let d=document.getElementById('mist');if(!d){d=document.createElement('div');d.id='mist';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i>';document.body.appendChild(d)}return d}
+function mistIn(done){const d=mistEl();d.className='on';void d.offsetWidth;d.classList.add('in');setTimeout(done,460)}
+function mistOut(){const d=mistEl();setTimeout(()=>{d.classList.remove('in');setTimeout(()=>{if(!d.classList.contains('in'))d.className=''},720)},60)}
 let navCur=0,navFirst=true,navBusy=0,navXY=null;
 document.addEventListener('pointerdown',ev=>{navXY=[ev.clientX,ev.clientY]},true);
 const curHash=()=>(location.hash||'#home').slice(1)||'home';
@@ -695,7 +695,7 @@ function route(){
   const run=()=>{render(h);updateBack()};
   if(navFirst||REDUCE){navFirst=false;run();return}
   const my=++navBusy,xy=navXY||[innerWidth/2,innerHeight*.4];navXY=null;
-  scrlShut(()=>{if(my!==navBusy)return;run();scrlOpen()});   // 모든 화면 전환은 두루마리
+  mistIn(()=>{if(my!==navBusy)return;run();mistOut()});   // 모든 화면 전환은 안개
 }
 /* 결말 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
 let swapBusy=false;
