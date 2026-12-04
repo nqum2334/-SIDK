@@ -249,13 +249,13 @@ const E=[
  body:[P('달빛으로 영혼을 정화하는 신당의 매구. [[결계 복구|w-repair]]의 세 번째 걸음을 맡는다.')],rel:['w-repair','c-cheong','c-jeok','c-hwang']},
 
 /* ================= 영혼 · 보스 ================= */
-{id:'s-gokrak',cat:['spirits'],code:'HR-S-001',name:'극락 영혼',hanja:'',sub:'승천을 바라는 존재 — 누구도 해치지 않는다',layer:'gokrak',img:'gupum2',
+{id:'s-gokrak',cat:['spirits'],code:'HR-S-001',name:'극락 영혼',hanja:'',sub:'승천을 바라는 존재 — 누구도 해치지 않는다',layer:'gokrak',img:'spirit_gokrak',
  meta:[['소속','저승 — 극락'],['색','청백색'],['성질','승천을 바라는 존재'],['대표','[[이무기 영혼체|b-imugi]]']],
  body:[
   P('극락 영혼은 승천을 바라는 존재다. 최종 보스인 이무기가 여기에 속한다.'),
   P('극락 영혼은 누구도 해치지 않기 때문에, 퇴마사인 [[산군|r-tiger]]은 그 앞에서 망설인다. 그러나 결계가 무너지면 극락의 영혼은 꽃비와 별똥별로 이승에 떨어지고, 그 향과 빛에 취한 존재는 정신을 잃는다. 해치지 않는 존재가 해가 되는 모순이 극락 구간의 위험이다.'),
  ],rel:['b-imugi','l-gupum','r-tiger','s-jiok']},
-{id:'s-jiok',cat:['spirits'],code:'HR-S-002',name:'지옥 영혼',hanja:'',sub:'원한을 품은 적대적 존재 — 일반적으로 만나는 적',layer:'jiok',img:'heuksu',
+{id:'s-jiok',cat:['spirits'],code:'HR-S-002',name:'지옥 영혼',hanja:'',sub:'원한을 품은 적대적 존재 — 일반적으로 만나는 적',layer:'jiok',img:'spirit_jiok',
  meta:[['소속','저승 — 지옥'],['색','흑록색'],['성질','원한을 품은 적대적 존재'],['처리','처치 → [[비단 주머니|c-hyeonryeong]] → 정화']],
  body:[
   P('지옥 영혼은 원한을 품은 적대적 존재로, 게임 내에서 일반적으로 등장한다. 산군은 이들을 거침없이 벤다.'),

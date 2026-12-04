@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205s';
+const IMGV='?v=20261205t';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -38,7 +38,7 @@ const hk=(h,title)=>{const r=HJ_KR[h]||'';return (!r||(title&&title.replace(/\s/
 const CODE_K={W:'세계',R:'종족',C:'인물',S:'영혼',B:'보스',L:'지역',E:'결말'};
 function codeKo(c){const m=/^HR-(\w)-(\d+)$/.exec(c||'');return m?`${CODE_K[m[1]]||m[1]} 제${+m[2]}호`:(c||'')}
 /* 게임 화면(도트) 그림 — 나무 창살 액자로 구분 */
-const SCR=new Set(['sindang','nakseongwon','heuksu','heoul','cheolsan','sagung','gupum1','gupum2','ascension','mugan','w_layers','w_tree','w_barrier','w_repair','w_cause','story_pro','story_ch2','story_ch3','story_ch4']);
+const SCR=new Set(['sindang','nakseongwon','heuksu','heoul','cheolsan','sagung','gupum1','gupum2','ascension','mugan','w_layers','w_tree','w_barrier','w_repair','w_cause','story_pro','story_ch2','story_ch3','story_ch4','spirit_gokrak','spirit_jiok']);
 const isScr=e=>!!e&&SCR.has(e.img);
 /* 종족은 한자가 가문 이름(매구·산군·유라)의 것이므로 가문 이름을 앞에 쓴다 */
 const nm=e=>(e.alias&&e.cat.includes('races'))?{n:e.alias,s:e.name}:{n:e.name,s:e.alias||''};
