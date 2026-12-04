@@ -1366,3 +1366,10 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .band .bmeta .seal{box-shadow:none!important;outline:0;border:0;background:none;padding:0;transform:none;font-size:13px;font-weight:400;letter-spacing:.1em;color:#d9b9a8;opacity:.9}
 .band .bmeta .seal::before{content:"·";margin-right:8px;color:var(--paper3);opacity:.6}
 .band .bmeta{gap:8px}
+/* 침식 균열 v2 — 유리처럼 방사형으로 깨진 금 */
+.ero-card .crack{aspect-ratio:auto;top:0;bottom:auto;height:auto;inset:0 0 auto 0}
+.ero-card .im{position:relative}
+.ero-card.e2 .crack,.ero-card.e3 .crack{background:none!important}
+.ero-card .crack{display:none}
+.ero-card.e2 .im::before,.ero-card.e3 .im::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../img/crack2.svg) center/cover no-repeat}
+.ero-card.e3 .im::before{background-image:url(../img/crack3.svg)}
