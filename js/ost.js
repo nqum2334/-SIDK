@@ -8,12 +8,12 @@
    ※ 곡 설명은 지역 설정을 바탕으로 쓴 임시 문구입니다. 직접 고쳐 주세요.
 ===================================================== */
 const OST=[
-  {no:'壹', t:'현륜', h:'玄輪', file:'audio/bgm.mp3', ref:'w-layers',
+  {no:'壹', col:'#7a2a24', t:'현륜', h:'玄輪', file:'audio/bgm.mp3', ref:'w-layers',
    d:'가야금과 거문고의 선율을 활용해 오묘하면서도 암울함을 표현한 현륜의 대표곡.'},
-  {no:'貳', t:'신당', h:'神堂', file:'audio/ost02.mp3', ref:'l-sindang',
+  {no:'貳', col:'#8a5a1e', t:'신당', h:'神堂', file:'audio/ost02.mp3', ref:'l-sindang',
    d:'매구가 지은 중심 당집, 결계의 심장이자 여정의 거점. 신목 앞에서 흐르는 쉼터의 곡.'},
-  {no:'參', t:'낙성', h:'落星', file:'audio/ost03.mp3', ref:'l-nakseongwon',
+  {no:'參', col:'#3b3f6e', t:'낙성', h:'落星', file:'audio/ost03.mp3', ref:'l-nakseongwon',
    d:'별똥별과 꽃비가 떨어지는 들판. 첫 보스 수집자가 기다리는 낙성원의 곡.'},
-  {no:'肆', t:'흑수 나루', h:'黑水', file:'audio/ost04.mp3', ref:'l-heuksu',
+  {no:'肆', col:'#23443f', t:'흑수 나루', h:'黑水', file:'audio/ost04.mp3', ref:'l-heuksu',
    d:'칠흑 같은 물가와 썩은 뿌리. 처음으로 지옥 영혼들과 마주치는 쓰레기장 입구의 곡.'}
 ];
