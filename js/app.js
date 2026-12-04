@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205t';
+const IMGV='?v=20261205u';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -359,7 +359,7 @@ function storyPage(){
 /* 결말 분기 — 승천문에서 세 갈래로 갈라지는 대진표. 갈래를 누르면 아래에 그 결말 문서가 펼쳐지고, 다시 누르면 접힌다 */
 function branchTree(){
   const ends=['e-slay','e-deify','e-ascend'].map(id=>BY[id]);
-  return `<section class="branch"><div class="br-h"><span>結末 分岐</span><h3>결말 분기</h3><p>승천문의 <a class="ref" href="#b-imugi">이무기 영혼체</a>를 어떻게 하느냐에 따라 세 갈래로 갈린다. 갈래를 눌러 문서를 펼쳐 보자.</p></div>
+  return `<section class="branch"><div class="br-h"><span>結末 分岐</span><h3>결말 분기</h3><p>승천문의 <a class="ref" href="#b-imugi">이무기 영혼체</a>를 어떻게 하느냐에 따라 결말이 세 갈래로 갈린다. 갈래를 누르면 문서를 펼쳐 볼 수 있습니다.</p></div>
   <div class="br-tree"><div class="br-root"><b>승천문</b><small>이무기 영혼체 앞에서</small></div>
     <div class="br-lines" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="br-leaves">${ends.map(e=>`<button type="button" class="br-leaf ly-${e.layer}" data-end="${e.id}" aria-expanded="false"><b>${e.name.replace('이무기 ','')}</b><span class="sgh">${{'e-slay':'處斷','e-deify':'神','e-ascend':'昇天'}[e.id]}</span><small>${e.sub}</small></button>`).join('')}</div></div>
@@ -893,8 +893,8 @@ document.addEventListener('click',ev=>{
     '이승과 저승을 가르던 문 앞에, 한 사람이 섰다.',
     '매구도 산군도 아닌 자.',
     '어느 쪽에서도 받아들여지지 못한 자.',
-    '이무기가 소원을 들어준다는 소문 하나에, 그는 금단의 주문을 외웠다.',
-    '그리고 —　금이 갔다.'
+    '이무기가 소원을 들어준다는 소문 하나에, 그녀는 금단의 주술을 행했다.',
+    '그리고 — 금이 갔다.'
   ];
   const timers=[];let done=false,ps=[],gi=-1,phase='';
   const groups=[[0],[1,2],[3,4]];
