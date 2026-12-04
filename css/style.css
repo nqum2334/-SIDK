@@ -1379,3 +1379,10 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .cl.ck-hr{background-image:radial-gradient(ellipse 48% 60% at 50% 56%,rgba(100,145,100,.46),rgba(100,145,100,.18) 60%,transparent 80%)}
 .cl.ck-sn{background-image:radial-gradient(ellipse 48% 60% at 50% 56%,rgba(190,100,80,.42),rgba(190,100,80,.16) 60%,transparent 80%)}
 .cl.ck-yr{background-image:radial-gradient(ellipse 50% 62% at 50% 56%,rgba(125,95,165,.62),rgba(125,95,165,.26) 60%,transparent 82%)}
+/* OST 원반: 곡에 맞는 그림 */
+.ostp .disc{overflow:hidden;background:#0e0d0b;box-shadow:0 0 0 5px #0e0d0b,0 0 0 6px rgba(196,154,42,.45)}
+.ostp .disc .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;animation:ostspin 24s linear infinite;animation-play-state:paused;filter:saturate(.9) brightness(.85)}
+.ostp .disc.playing .cov{animation-play-state:running}
+.ostp .disc .cov[hidden]{display:none}
+.ostp .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(14,13,11,.0) 30%,rgba(14,13,11,.35) 100%);pointer-events:none}
+.ostp .disc .no{z-index:1;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#16140f;border:1px solid var(--hwang);font-size:28px;line-height:1}

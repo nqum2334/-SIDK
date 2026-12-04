@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205c';
+const IMGV='?v=20261205d';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -492,7 +492,7 @@ function ostPage(){
   const row=(o,i)=>{const rf=o.ref&&BY[o.ref];return `<div class="ot-row"><button class="ot" data-i="${i}" type="button"><span class="no" aria-hidden="true">${o.no}</span><span class="tt"><b>${o.t?`${o.t}${o.h?`<small>${o.h}</small>`:''}`:'<span class="wait">제목 미정</span>'}</b><em>${o.d?esc(o.d):'<span class="wait">기록 대기</span>'}</em></span><span class="du" id="odu${i}">--:--</span></button>${rf?`<a class="ot-go" href="#${rf.id}"><small>${rf.cat.includes('regions')?'이 곡이 흐르는 곳':'이어지는 기록'}</small>${rf.name}${rf.hanja?` ${rf.hanja}`:''} ▸</a>`:''}</div>`};
   return pageHead(c)+`<div class="wrap">
   <div class="ostp" id="ostp">
-    <div class="disc" id="ostDisc" aria-hidden="true"><span class="ring">玄輪</span><span class="no" id="ostNo">壹</span></div>
+    <div class="disc" id="ostDisc" aria-hidden="true"><img class="cov" id="ostCov" alt=""><span class="no" id="ostNo">壹</span></div>
     <div class="np">
       <div class="k">지금 고른 곡<span class="lk" id="ostLk"></span></div>
       <h2 id="ostT"></h2>
@@ -524,7 +524,7 @@ function ostInit(){
   function show(){
     if(!$i('ostNo'))return;   // 다른 페이지로 이동한 뒤 늦게 도착한 이벤트 무시
     const o=OST[cur];
-    $i('ostNo').textContent=o.no;
+    $i('ostNo').textContent=o.no;{const r=o.ref&&E.find(x=>x.id===o.ref),cv=$i('ostCov');if(cv){if(r&&r.img){cv.src=img(r.img);cv.hidden=false}else cv.hidden=true}}
     $i('ostT').innerHTML=o.t?`${o.t}${o.h?`<small>${o.h}</small>`:''}`:'<span class="wait">제목 미정</span>';
     const rf=o.ref&&BY[o.ref];$i('ostLk').innerHTML=rf?`<a class="ref" href="#${rf.id}">${rf.name} 기록으로 가기 ▸</a>`:'';
     $i('ostD').innerHTML=o.d?esc(o.d):'<span class="wait">기록 대기</span>';
