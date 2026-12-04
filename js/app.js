@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204v';
+const IMGV='?v=20261204u';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -100,7 +100,7 @@ function home(){
     <div class="layers">
       <div class="band gokrak"><div class="bg" style="background-image:url(${img('gupum2')})"></div><div class="ov"></div>
         <div class="lab"><span class="big">극락</span><span class="hj">極樂</span></div>
-        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#bcd6dd"></i>영혼 · 청백색</span></div>
+        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#bcd6dd"></i>영혼 · 청백색</span><span class="seal">저승</span></div>
           <p>미련을 놓은 영혼이 오르는 곳. 연꽃, 향, 햇빛.</p><div class="rchips">${chips('gokrak')}</div></div></div>
       <div class="barrier"><a href="#w-barrier">結 界</a></div>
       <div class="band iseung"><div class="bg" style="background-image:url(${img('sindang')})"></div><div class="ov"></div>
@@ -110,7 +110,7 @@ function home(){
       <div class="barrier"><a href="#w-barrier">結 界</a></div>
       <div class="band jiok"><div class="bg" style="background-image:url(${img('cheolsan')})"></div><div class="ov"></div>
         <div class="lab"><span class="big">지옥</span><span class="hj">地獄</span></div>
-        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#2f5a47"></i>영혼 · 흑록색</span></div>
+        <div class="body"><div class="bmeta"><span class="soul"><i style="background:#2f5a47"></i>영혼 · 흑록색</span><span class="seal">저승</span></div>
           <p>미련과 원한에 붙잡힌 영혼이 가는 곳. 쓰레기장 같은 곳.</p><div class="rchips">${chips('jiok')}</div></div></div>
     </div>
     <p class="layers-note">극락과 지옥은 반대편이 아니라 같은 저승의 두 면이다. 미련을 놓은 영혼만이 위로 오른다 — 이 세계에서 가장 오래된 이치, 「놓아야 오른다」. <a class="ref" href="#w-layers">자세히 보기</a></p>
