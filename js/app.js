@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205l';
+const IMGV='?v=20261205m';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -575,55 +575,12 @@ function ostInit(){
 /* =====================================================
    ROUTER
 ===================================================== */
-/* ---------- 먹 번짐 전환 (canvas) ---------- */
-let inkTok=0;
-let INK='26,24,20';const INK_N='26,24,20',INK_R='46,16,16';
-function inkBlob(g,x,y,r,a){if(!(r>0))return;const k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,`rgba(${INK},${a})`);k.addColorStop(.6,`rgba(${INK},${a*.75})`);k.addColorStop(1,`rgba(${INK},0)`);g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()}
-function inkIn(x,y,done){                       // 눌린 자리에서 먹이 번져 화면을 덮는다
-  const tok=++inkTok,c=$('#wash'),g=c.getContext('2d');
-  c.width=Math.ceil(innerWidth/2);c.height=Math.ceil(innerHeight/2);c.style.display='block';c.style.opacity='1';
-  const W=c.width,H=c.height,ox=x/2,oy=y/2,rnd=Math.random;
-  const maxR=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))*1.05;
-  const bl=Array.from({length:64},()=>({a:rnd()*6.2832,f:.35+rnd()*.65,s:.14+rnd()*.24}));      // 울퉁불퉁한 번짐
-  const dr=Array.from({length:30},()=>({a:rnd()*6.2832,f:.95+rnd()*.4,s:.004+rnd()*.014}));     // 튀는 먹방울
-  const sp=Array.from({length:170},()=>({a:rnd()*6.2832,f:.95+rnd()*.35,s:1+rnd()*3.5}));       // 갈필 결
-  const T=560,t0=performance.now();
-  (function step(now){
-    if(tok!==inkTok)return;
-    const p=Math.min(1,(now-t0)/T),R=maxR*(1-Math.pow(1-p,2.4));
-    g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
-    inkBlob(g,ox,oy,R*.92,1);
-    bl.forEach(b=>inkBlob(g,ox+Math.cos(b.a)*R*b.f*.82,oy+Math.sin(b.a)*R*b.f*.82,R*b.s+6,.9));
-    if(p<.85)dr.forEach(d=>inkBlob(g,ox+Math.cos(d.a)*R*d.f,oy+Math.sin(d.a)*R*d.f,maxR*d.s*(1-p)+2,.85));
-    if(p<1){g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.55)';
-      sp.forEach(s=>{g.beginPath();g.arc(ox+Math.cos(s.a)*R*s.f,oy+Math.sin(s.a)*R*s.f,s.s,0,6.2832);g.fill()});
-      g.globalCompositeOperation='source-over'}
-    if(p<1)requestAnimationFrame(step);else{g.fillStyle=`rgb(${INK})`;g.fillRect(0,0,W,H);done()}
-  })(t0);
-}
-function inkOut(){                              // 먹이 여기저기서 마르듯 걷히며 새 화면이 드러난다
-  const tok=++inkTok,c=$('#wash'),g=c.getContext('2d'),W=c.width,H=c.height,rnd=Math.random;
-  const maxR=Math.hypot(W,H)*.42;
-  const hs=Array.from({length:11},()=>({x:rnd()*W,y:rnd()*H,d:rnd()*.35,lump:Array.from({length:5},()=>({a:rnd()*6.2832,f:.2+rnd()*.5,s:.5+rnd()*.5}))}));
-  const T=900,t0=performance.now();
-  (function step(now){
-    if(tok!==inkTok)return;
-    const p=Math.min(1,(now-t0)/T);
-    g.globalCompositeOperation='destination-out';
-    hs.forEach(h=>{const q=Math.max(0,(p-h.d)/(1-h.d));if(q<=0)return;const r=maxR*q*q*.9+1;
-      [{a:0,f:0,s:1}].concat(h.lump).forEach(l=>{const x=h.x+Math.cos(l.a)*r*l.f,y=h.y+Math.sin(l.a)*r*l.f,rr=Math.max(.5,r*l.s*.9+2),k=g.createRadialGradient(x,y,0,x,y,rr);
-        k.addColorStop(0,'rgba(0,0,0,.28)');k.addColorStop(.7,'rgba(0,0,0,.2)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.beginPath();g.arc(x,y,rr,0,6.2832);g.fill()})});
-    g.globalCompositeOperation='source-over';
-    c.style.opacity=p>.72?String(Math.max(0,1-(p-.72)/.28)):'1';
-    if(p<1)requestAnimationFrame(step);else{c.style.display='none';c.style.opacity='1';g.clearRect(0,0,W,H)}
-  })(t0);
-}
+/* ---------- 화면 전환 ---------- */
 const REDUCE=false;   // 이 사이트는 연출이 핵심이라 기기의 '애니메이션 줄이기' 설정과 관계없이 움직임을 보여 준다
-/* 미닫이 전환 — 침식·지옥 기록으로 갈 때: 창호문이 양쪽에서 닫혔다가 열린다 */
+/* 미닫이 전환 — 모든 화면 이동: 창호문이 양쪽에서 닫혔다가 열린다 */
 function doorEl(){let d=document.getElementById('door');if(!d){d=document.createElement('div');d.id='door';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="l"></i><i class="r"></i>';document.body.appendChild(d)}return d}
 function doorShut(done){const d=doorEl();d.className='on';void d.offsetWidth;d.classList.add('shut');setTimeout(done,560)}
 function doorOpen(){const d=doorEl();setTimeout(()=>{d.classList.remove('shut');setTimeout(()=>{d.className=''},620)},140)}
-const isBurn=h=>{const e=BY[h];return !!(e&&(e.ero>1||(e.layer==='jiok'&&(e.cat||[]).includes('regions'))))};
 let navCur=0,navFirst=true,navBusy=0,navXY=null;
 document.addEventListener('pointerdown',ev=>{navXY=[ev.clientX,ev.clientY]},true);
 const curHash=()=>(location.hash||'#home').slice(1)||'home';
@@ -738,8 +695,7 @@ function route(){
   const run=()=>{render(h);updateBack()};
   if(navFirst||REDUCE){navFirst=false;run();return}
   const my=++navBusy,xy=navXY||[innerWidth/2,innerHeight*.4];navXY=null;
-  if(isBurn(h)){doorShut(()=>{if(my!==navBusy)return;run();doorOpen()});return}
-  inkIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();inkOut()});
+  doorShut(()=>{if(my!==navBusy)return;run();doorOpen()});   // 모든 화면 전환은 미닫이
 }
 /* 결말 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
 let swapBusy=false;
