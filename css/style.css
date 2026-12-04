@@ -1398,3 +1398,5 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .ostp h2,.ostp p,.ostp .k,.ostp .bar,.ostp .vol{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
 .ostp p{color:#d6ccb4}
 .ostp .ctl button:not(.main){background:rgba(14,13,11,.55)}
+/* 침식 균열 v3 — 그림 자체를 깨뜨림 */
+.ero-card.e2 .im::before,.ero-card.e3 .im::before{content:none;display:none}

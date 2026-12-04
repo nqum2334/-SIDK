@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205g';
+const IMGV='?v=20261205h';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -127,7 +127,7 @@ function home(){
   <section class="sec">
     <div class="sec-h"><span class="no">參</span><h2>결계의 침식</h2><span class="en">結界 浸蝕</span></div>
     <div class="erosion">
-      ${ero.map((r,i)=>`<a class="ero-card e${i+1}" href="#${r.id}"><span class="crack" aria-hidden="true"></span><div class="im"><img src="${img(r.img)}" alt="${r.name}"></div><div class="tx"><div class="st">${eroLbl[i]}</div><h3>${r.name} <small style="font-size:13px;color:var(--ink3)">${r.hanja}</small></h3><p>${eroTxt[i]}</p><div class="gauge ${i===2?'g3':''}">${[0,1,2].map(j=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div></div></a>`).join('')}
+      ${ero.map((r,i)=>`<a class="ero-card e${i+1}" href="#${r.id}"><span class="crack" aria-hidden="true"></span><div class="im"><img src="${img(i?r.img+'_cr':r.img)}" alt="${r.name}"></div><div class="tx"><div class="st">${eroLbl[i]}</div><h3>${r.name} <small style="font-size:13px;color:var(--ink3)">${r.hanja}</small></h3><p>${eroTxt[i]}</p><div class="gauge ${i===2?'g3':''}">${[0,1,2].map(j=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div></div></a>`).join('')}
     </div>
   </section>
 
