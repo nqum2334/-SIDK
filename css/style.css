@@ -1393,3 +1393,8 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .ostp .disc{background:radial-gradient(circle,transparent 38%,rgba(0,0,0,.18) 39%,transparent 40%,transparent 55%,rgba(0,0,0,.18) 56%,transparent 57%,transparent 72%,rgba(0,0,0,.18) 73%,transparent 74%),var(--disc,#7a2a24);transition:background-color .5s}
 .ostp .disc .cov{display:none!important}
 .ostp .disc::after{background:none}
+/* OST 배경 더 보이게 */
+.ostp::before{background:linear-gradient(90deg,rgba(14,13,11,.25),rgba(14,13,11,.5) 40%,rgba(14,13,11,.62)),var(--ostbg,none) center/cover no-repeat}
+.ostp h2,.ostp p,.ostp .k,.ostp .bar,.ostp .vol{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
+.ostp p{color:#d6ccb4}
+.ostp .ctl button:not(.main){background:rgba(14,13,11,.55)}
