@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205j';
+const IMGV='?v=20261205k';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -619,7 +619,10 @@ function inkOut(){                              // 먹이 여기저기서 마르
   })(t0);
 }
 const REDUCE=false;   // 이 사이트는 연출이 핵심이라 기기의 '애니메이션 줄이기' 설정과 관계없이 움직임을 보여 준다
-/* 침식·지옥 기록으로 갈 때는 같은 먹 번짐을 검붉은 먹으로 */
+/* 미닫이 전환 — 침식·지옥 기록으로 갈 때: 창호문이 양쪽에서 닫혔다가 열린다 */
+function doorEl(){let d=document.getElementById('door');if(!d){d=document.createElement('div');d.id='door';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="l"></i><i class="r"></i>';document.body.appendChild(d)}return d}
+function doorShut(done){const d=doorEl();d.className='on';void d.offsetWidth;d.classList.add('shut');setTimeout(done,560)}
+function doorOpen(){const d=doorEl();setTimeout(()=>{d.classList.remove('shut');setTimeout(()=>{d.className=''},620)},140)}
 const isBurn=h=>{const e=BY[h];return !!(e&&(e.ero>1||(e.layer==='jiok'&&(e.cat||[]).includes('regions'))))};
 let navCur=0,navFirst=true,navBusy=0,navXY=null;
 document.addEventListener('pointerdown',ev=>{navXY=[ev.clientX,ev.clientY]},true);
@@ -735,7 +738,7 @@ function route(){
   const run=()=>{render(h);updateBack()};
   if(navFirst||REDUCE){navFirst=false;run();return}
   const my=++navBusy,xy=navXY||[innerWidth/2,innerHeight*.4];navXY=null;
-  INK=isBurn(h)?INK_R:INK_N;   // 침식·지옥 기록으로 갈 때는 검붉은 먹
+  if(isBurn(h)){doorShut(()=>{if(my!==navBusy)return;run();doorOpen()});return}
   inkIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();inkOut()});
 }
 /* 결말 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
