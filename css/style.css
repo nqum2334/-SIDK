@@ -1400,3 +1400,12 @@ body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antiali
 .ostp .ctl button:not(.main){background:rgba(14,13,11,.55)}
 /* 침식 균열 v3 — 그림 자체를 깨뜨림 */
 .ero-card.e2 .im::before,.ero-card.e3 .im::before{content:none;display:none}
+/* 기술 팝업 정렬 */
+.skp-in{padding:26px 30px 24px}
+.skp-in small{display:block;line-height:1.4;margin-bottom:6px;padding-right:30px}
+.skp-in h4{display:flex;align-items:baseline;gap:10px;line-height:1.25;margin:0 0 12px}
+.skp-in h4 span{margin-left:0}
+.skp-inp{display:inline-flex;align-items:center;line-height:1.4;padding:5px 12px 4px;margin:0 0 14px}
+.skp-in p{margin:0 0 14px}
+.skp-in .ref{display:inline-block;line-height:1.5}
+.skp-x{top:20px;right:18px;width:28px;height:28px;display:grid;place-items:center;padding:0;line-height:1}

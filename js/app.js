@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261205h';
+const IMGV='?v=20261205i';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
@@ -619,6 +619,48 @@ function inkOut(){                              // 먹이 여기저기서 마르
   })(t0);
 }
 const REDUCE=false;   // 이 사이트는 연출이 핵심이라 기기의 '애니메이션 줄이기' 설정과 관계없이 움직임을 보여 준다
+/* 불탐 전환 — 침식·지옥 기록으로 갈 때: 종이가 그을며 타들어 가고, 타 뚫린 구멍으로 새 장이 드러난다 */
+function burnShape(n){const r=Math.random;return Array.from({length:n},()=>({f:1+r()*5|0,a:r()*.16,p:r()*6.28}))}
+function burnR(sh,R,a,t){let k=1;sh.forEach(h=>k+=h.a*Math.sin(h.f*a+h.p+t*.004));return R*k}
+function burnPath(g,x,y,sh,R,t){g.beginPath();for(let i=0;i<=96;i++){const a=i/96*6.2832,r=burnR(sh,R,a,t)*(1+(Math.random()-.5)*.025);i?g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r):g.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
+function burnIn(x,y,done){
+  const tok=++inkTok,c=$('#wash'),g=c.getContext('2d');
+  c.width=Math.ceil(innerWidth/2);c.height=Math.ceil(innerHeight/2);c.style.display='block';c.style.opacity='1';
+  const W=c.width,H=c.height,ox=x/2,oy=y/2,sh=burnShape(9);
+  const maxR=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))*1.5,T=720,t0=performance.now();
+  (function step(now){
+    if(tok!==inkTok)return;
+    const p=Math.min(1,(now-t0)/T),R=maxR*(p*p*(3-2*p))+4;
+    g.clearRect(0,0,W,H);
+    burnPath(g,ox,oy,sh,R*1.12+10,now);g.fillStyle='rgba(92,52,22,.42)';g.fill();          // 그을음
+    burnPath(g,ox,oy,sh,R*1.04+5,now);g.fillStyle='rgba(60,28,12,.55)';g.fill();
+    burnPath(g,ox,oy,sh,R,now);g.fillStyle='#120a07';g.fill();                             // 탄 자리
+    g.save();g.shadowColor='rgba(255,120,30,.9)';g.shadowBlur=10;g.lineWidth=2.4;g.strokeStyle='rgba(255,150,60,.95)';g.stroke();
+    g.lineWidth=1;g.strokeStyle='rgba(255,230,160,.9)';g.stroke();g.restore();             // 불씨 테두리
+    if(p<1)requestAnimationFrame(step);else{g.fillStyle='#120a07';g.fillRect(0,0,W,H);done()}
+  })(t0);
+}
+function burnOut(){
+  const tok=++inkTok,c=$('#wash'),g=c.getContext('2d'),W=c.width,H=c.height,rnd=Math.random;
+  const maxR=Math.hypot(W,H)*.5;
+  const hs=Array.from({length:7},(_,i)=>({x:(i+.5)/7*W+(rnd()-.5)*W*.12,y:H*(.2+rnd()*.6),d:rnd()*.3,sh:burnShape(7)}));
+  const T=900,t0=performance.now();
+  (function step(now){
+    if(tok!==inkTok)return;
+    const p=Math.min(1,(now-t0)/T);
+    g.globalCompositeOperation='source-over';g.fillStyle='#120a07';g.fillRect(0,0,W,H);
+    g.globalCompositeOperation='destination-out';
+    const rs=hs.map(h=>{const q=Math.max(0,(p-h.d)/(1-h.d));return maxR*q*q+(q>0?2:0)});
+    hs.forEach((h,i)=>{if(rs[i]>0){burnPath(g,h.x,h.y,h.sh,rs[i],now);g.fill()}});
+    g.globalCompositeOperation='source-atop';
+    g.shadowColor='rgba(255,120,30,.9)';g.shadowBlur=8;
+    hs.forEach((h,i)=>{if(rs[i]>0){burnPath(g,h.x,h.y,h.sh,rs[i]+1.5,now);g.lineWidth=3;g.strokeStyle='rgba(255,140,50,.95)';g.stroke()}});
+    g.shadowBlur=0;g.globalCompositeOperation='source-over';
+    c.style.opacity=p>.8?String(Math.max(0,1-(p-.8)/.2)):'1';
+    if(p<1)requestAnimationFrame(step);else{c.style.display='none';c.style.opacity='1';g.clearRect(0,0,W,H)}
+  })(t0);
+}
+const isBurn=h=>{const e=BY[h];return !!(e&&(e.ero>1||(e.layer==='jiok'&&(e.cat||[]).includes('regions'))))};
 let navCur=0,navFirst=true,navBusy=0,navXY=null;
 document.addEventListener('pointerdown',ev=>{navXY=[ev.clientX,ev.clientY]},true);
 const curHash=()=>(location.hash||'#home').slice(1)||'home';
@@ -733,7 +775,8 @@ function route(){
   const run=()=>{render(h);updateBack()};
   if(navFirst||REDUCE){navFirst=false;run();return}
   const my=++navBusy,xy=navXY||[innerWidth/2,innerHeight*.4];navXY=null;
-  inkIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();inkOut()});
+  if(isBurn(h))burnIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();burnOut()});
+  else inkIn(xy[0],xy[1],()=>{if(my!==navBusy)return;run();inkOut()});
 }
 /* 결말 전환 — 사진이 맞바뀌듯 넘어간다 (해시 이동·먹 전환 없이 제자리 교체) */
 let swapBusy=false;
