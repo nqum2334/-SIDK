@@ -11,7 +11,7 @@ function skills(){
   (e&&e.body||[]).forEach(b=>{if(b.t==='tb'&&b.head[0]==='기술')b.rows.forEach(([n,inp,d])=>{const [k,h]=n.split(' ');SKILLS[k]={k,h:h||'',inp,d,who:'현령'}})});
   return SKILLS;
 }
-const SK_RE=/(파문|수막|거둠|흡령|파랑|정수)/g;
+const SK_RE=/(파문|수막|수혼|흡령|파랑|정수)/g;
 function linkSkills(html){
   const S=skills();let inA=0;
   return html.split(/(<[^>]+>)/).map(seg=>{
@@ -29,7 +29,7 @@ function rich0(t){
     return `<a class="ref" href="#${target}">${txt}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 }
-const IMGV='?v=20261204r';
+const IMGV='?v=20261204s';
 const img=(n)=>(/\.(gif|png|jpe?g|webp)$/i.test(n)?`img/${n}`:`img/${n}.jpg`)+IMGV;
 /* 한자 표기 옆에 한글 읽기를 함께 붙인다 */
 const HJ_KR={'三界':'삼계','旅程':'여정','浸蝕':'침식','三族':'삼족','分類':'분류','極樂':'극락','此世':'이승','地獄':'지옥','三家 當主':'삼가 당주',
